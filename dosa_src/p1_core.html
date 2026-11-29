@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새벽, 도사 — 水墨淡彩 극장판 애니메이션</title>
+<style>
+html,body{margin:0;height:100%;background:#07080b;overflow:hidden;font-family:'Noto Serif KR','Nanum Myeongjo','Batang','Malgun Gothic',serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,200vh);height:min(50vw,100vh);display:block;background:#000}
+#hud{position:fixed;left:0;right:0;bottom:8px;text-align:center;color:#e8dcc0;font-size:12px;letter-spacing:.2em;opacity:0;transition:opacity 1.5s;pointer-events:none;text-shadow:0 0 6px #000}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#07080b;color:#d8ccb0;letter-spacing:.6em;font-size:18px;transition:opacity 1.4s}
+</style></head><body>
+<div id="stage"><canvas id="c" width="1600" height="800"></canvas></div>
+<div id="load">먹 을 &nbsp;갈 고 &nbsp;있 습 니 다</div>
+<div id="hud">클릭 · 처음부터 다시 &nbsp;&nbsp;|&nbsp;&nbsp; 스페이스 · 일시정지</div>
+<script>
+'use strict';
+const W=1600,H=800,OY=50,TAU=Math.PI*2,T_END=29;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function rng(seed){let a=(seed*2654435761)>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PERM=new Uint8Array(512);(function(){const r=rng(7);const p=[];for(let i=0;i<256;i++)p.push(i);for(let i=255;i>0;i--){const j=Math.floor(r()*(i+1));const t=p[i];p[i]=p[j];p[j]=t}for(let i=0;i<512;i++)PERM[i]=p[i&255]})();
+const h2=(x,y)=>PERM[(PERM[x&255]+y)&511]/255;
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=h2(xi,yi),b=h2(xi+1,yi),c=h2(xi,yi+1),d=h2(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y,o=4){let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vnoise(x*f,y*f);f*=2;a*=.5}return s}
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function ch(keys,t){if(t<=keys[0][0])return keys[0][1];for(let i=1;i<keys.length;i++){if(t<keys[i][0]){const a=keys[i-1],b=keys[i];const u=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],u*u*(3-2*u))}}return keys[keys.length-1][1]}
+
+/* ---- Catmull-Rom smoothing ---- */
+function cr(P,seg=5,closed=false){const n=P.length,out=[];if(n<2)return P.slice();
+ const g=i=>closed?P[((i%n)+n)%n]:P[i<0?0:i>n-1?n-1:i];const m=closed?n:n-1;
+ for(let i=0;i<m;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+  for(let k=0;k<seg;k++){const t=k/seg,t2=t*t,t3=t2*t;
+   out.push([.5*(2*p1[0]+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+             .5*(2*p1[1]+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}}
+ if(!closed)out.push(P[n-1]);return out}
+function tracePath(c,d){c.beginPath();c.moveTo(d[0][0],d[0][1]);for(let i=1;i<d.length;i++)c.lineTo(d[i][0],d[i][1]);c.closePath()}
+function fillSmooth(c,pts,col,seg=5){const d=cr(pts,seg,true);tracePath(c,d);c.fillStyle=col;c.fill();return d}
+
+/* ---- ink line with pressure (hand-drawn brush/pen line) ---- */
+const LIGHT=[.8,-.45];
+function inkLine(c,pts,o={}){
+ const w=o.w||2,closed=!!o.closed;let d=o.raw?pts:cr(pts,o.seg||5,closed);if(closed)d=d.concat([d[0]]);
+ const n=d.length;if(n<2)return;const jit=o.jit||0,seed=o.seed||0,t0=o.t0===undefined?.18:o.t0,t1=o.t1===undefined?.3:o.t1,bias=o.bias||0,L=o.L||LIGHT;
+ let area=0;if(bias&&closed){for(let i=0;i<n-1;i++)area+=d[i][0]*d[i+1][1]-d[i+1][0]*d[i][1]}
+ const sg=area>0?1:-1;const left=[],right=[];
+ for(let i=0;i<n;i++){const a=d[i>0?i-1:0],b=d[i<n-1?i+1:n-1];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+  const nx=-ty,ny=tx,u=i/(n-1);
+  let pr=closed?1:Math.min(1,u/t0)*Math.min(1,(1-u)/t1);pr=Math.pow(Math.max(pr,0),.65);
+  let f=pr*(.78+.44*vnoise(i*.3+seed*7.1,seed*3.3));
+  if(bias){const ox=sg*ty,oy=-sg*tx;f*=1+bias*clamp(-(ox*L[0]+oy*L[1]),-1,1)}
+  const ww=Math.max(.2,w*f)/2;let x=d[i][0],y=d[i][1];
+  if(jit){x+=(vnoise(i*.18+seed,11.3)-.5)*2*jit;y+=(vnoise(i*.18+seed,57.1)-.5)*2*jit}
+  left.push([x+nx*ww,y+ny*ww]);right.push([x-nx*ww,y-ny*ww])}
+ c.beginPath();c.moveTo(left[0][0],left[0][1]);for(let i=1;i<n;i++)c.lineTo(left[i][0],left[i][1]);for(let i=n-1;i>=0;i--)c.lineTo(right[i][0],right[i][1]);c.closePath();
+ c.fillStyle=o.col||'#16121a';c.fill()}
+/* tapered ribbon with width function */
+function ribbon(c,pts,wf,col,o={}){const d=o.raw?pts:cr(pts,o.seg||4,false);const n=d.length;if(n<2)return;const L=[],R=[];
+ for(let i=0;i<n;i++){const a=d[i>0?i-1:0],b=d[i<n-1?i+1:n-1];let tx=b[0]-a[0],ty=b[1]-a[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+  let nx=-ty,ny=tx;const w=wf(i/(n-1))/2,off=(o.off||0)*wf(i/(n-1));
+  if(o.off){if(nx<0){nx=-nx;ny=-ny}}
+  L.push([d[i][0]+nx*(w+off),d[i][1]+ny*(w+off)]);R.push([d[i][0]-nx*(w-off),d[i][1]-ny*(w-off)])}
+ c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<n;i++)c.lineTo(L[i][0],L[i][1]);for(let i=n-1;i>=0;i--)c.lineTo(R[i][0],R[i][1]);c.closePath();c.fillStyle=col;c.fill();return {L,R}}
+/* dry-brush stroke with bristle gaps */
+function dry(c,x0,y0,x1,y1,w,col,alpha,R,bristle=6){const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;c.strokeStyle=col;c.lineCap='round';
+ for(let b=0;b<bristle;b++){const off=((b+.5)/bristle-.5)*w,s=R()*.3,e=1-R()*.3;c.globalAlpha=alpha*(.35+R()*.85);c.lineWidth=Math.max(.6,w/bristle*(.7+R()*1));
+  c.beginPath();c.moveTo(x0+dx*s+nx*off,y0+dy*s+ny*off);c.lineTo(x0+dx*e+nx*off,y0+dy*e+ny*off);c.stroke()}c.globalAlpha=1}

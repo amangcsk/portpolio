@@ -1,0 +1,11 @@
+import puppeteer from 'file:///D:/claude/my-song-mv/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import fs from 'fs';
+const [t,x,y,w,h,name]=process.argv.slice(2);
+const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--no-sandbox','--allow-file-access-from-files']});
+const p=await b.newPage();await p.setViewport({width:1600,height:800});
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file:///D:/claude/portpolio/dosa_sunrise.html');
+await p.waitForFunction('window.__ready===true',{timeout:60000});
+await p.keyboard.press('Space');
+const d=await p.evaluate((t,x,y,w,h)=>{window.__seek(+t);const s=document.getElementById('c');const o=document.createElement('canvas');const k=1200/ +w;o.width=1200;o.height=Math.round(h*k);o.getContext('2d').drawImage(s,+x,+y,+w,+h,0,0,o.width,o.height);return o.toDataURL('image/png')},t,x,y,w,h);
+fs.writeFileSync(`D:/claude/portpolio/dosa_src/shots/${name}.png`,Buffer.from(d.split(',')[1],'base64'));await b.close();

@@ -1,0 +1,12 @@
+import puppeteer from 'file:///D:/claude/my-song-mv/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import fs from 'fs';
+const [name,x,y,w,h,cols,...ts]=process.argv.slice(2);
+const b=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--no-sandbox','--allow-file-access-from-files']});
+const p=await b.newPage();await p.setViewport({width:1600,height:800});
+p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file:///D:/claude/portpolio/dosa_sunrise.html');
+await p.waitForFunction('window.__ready===true',{timeout:60000});
+await p.keyboard.press('Space');
+const d=await p.evaluate((x,y,w,h,cols,ts)=>{const s=document.getElementById('c');const sc=Math.min(1,1600/(cols*w));const cw=Math.round(w*sc),ch=Math.round(h*sc);const rows=Math.ceil(ts.length/cols);const o=document.createElement('canvas');o.width=cw*cols;o.height=ch*rows;const c=o.getContext('2d');
+ ts.forEach((t,i)=>{window.__seek(+t);c.drawImage(s,+x,+y,+w,+h,(i%cols)*cw,Math.floor(i/cols)*ch,cw,ch);c.fillStyle='#fff';c.font='16px sans-serif';c.fillText(t,(i%cols)*cw+6,Math.floor(i/cols)*ch+18)});return o.toDataURL('image/png')},x,y,w,h,+cols,ts);
+fs.writeFileSync(`D:/claude/portpolio/dosa_src/shots/${name}.png`,Buffer.from(d.split(',')[1],'base64'));await b.close();
