@@ -97,6 +97,14 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-10-29"
     },
     {
+        "file":  "musicvideos/회상1.mp4",
+        "date":  "2026-11-30"
+    },
+    {
+        "file":  "musicvideos/회상2_수채화_mv.mp4",
+        "date":  "2026-11-30"
+    },
+    {
         "file":  "audios/🎤 〈불꽃처럼 달려간다〉-디스코 .mp3",
         "date":  "2025-12-01"
     },
