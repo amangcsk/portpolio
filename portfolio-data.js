@@ -21,10 +21,6 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-12-17"
     },
     {
-        "file":  "gallery/dosa_sunrise.html",
-        "date":  "2026-11-29"
-    },
-    {
         "file":  "gallery/double exposure 3.png",
         "date":  "2025-11-22"
     },
@@ -103,10 +99,6 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "musicvideos/회상2_수채화_mv.mp4",
         "date":  "2026-11-30"
-    },
-    {
-        "file":  "audios/🎤 〈불꽃처럼 달려간다〉-디스코 .mp3",
-        "date":  "2025-12-01"
     },
     {
         "file":  "stories/High/데미안_헤르만 헤세_H.html",
@@ -355,177 +347,5 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "apps/트롯 생성기.html",
         "date":  "2025-12-01"
-    },
-    {
-        "file":  "dosa_src/p1_core.html",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c1.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c17.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c2.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c22.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c22b.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/c3.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/face1.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/face2.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/g1.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/g2.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/g3.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/g4.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/g5.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/h1.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n1.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n2.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n3.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n4.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n5.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/n6.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/s1.png",
-        "date":  "2026-11-29"
-    },
-    {
-        "file":  "dosa_src/shots/s2.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/s3.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/s4.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/s5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/s6.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t0_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t10_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t12_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t14_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t15.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t17_1.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t18.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t18_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t19_5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t21.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t23.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t24.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t28.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t3.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t5.png",
-        "date":  "2026-11-28"
-    },
-    {
-        "file":  "dosa_src/shots/t8_2.png",
-        "date":  "2026-11-28"
     }
 ];
