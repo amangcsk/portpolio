@@ -309,14 +309,6 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-20"
     },
     {
-        "file":  "apps/ai-image-studio.html",
-        "date":  "2026-11-19"
-    },
-    {
-        "file":  "apps/prism-video-player.html",
-        "date":  "2026-11-18"
-    },
-    {
         "file":  "apps/retro brickout 1.html",
         "date":  "2025-11-26"
     },
