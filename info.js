@@ -66,7 +66,7 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/꺼진 블씨를 잡고.mp4": {
-    title: "꺼진 불씨를 잡고",
+    title: "",
     description: "",
     youtube: "https://youtu.be/2Nj-OAC73mw"
   },
@@ -75,7 +75,7 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/소매 끝 미소.mp4": {
-    title: "소매 끝 미소",
+    title: "",
     description: "",
     youtube: ""
   },
@@ -84,13 +84,13 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/저물어가는 노을 바라보며.mp4": {
-    title: "저물어가는 노을 바라보며",
+    title: "",
     description: "",
     youtube: "https://youtu.be/Bm4V152HixQ"
   },
 
   "musicvideos/젊은 날의 사랑.mp4": {
-    title: "젊은 날의 사랑",
+    title: "",
     description: "",
     youtube: "https://youtu.be/QrcDQQ2pAVU"
   },
@@ -98,19 +98,9 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/한이 불이 되어.mp4": {
-    title: "한이 불이 되어",
+    title: "",
     description: "",
     youtube: "https://youtu.be/xZ-XK4TRslg"
-  },
-
-  "musicvideos/회상1.mp4": {
-    title: "회상 1",
-    description: ""
-  },
-
-  "musicvideos/회상2_수채화_mv.mp4": {
-    title: "회상 2 (수채화)",
-    description: ""
   },
 
   "musicvideos/Tears on the Horizon.mp4": {
