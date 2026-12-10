@@ -44,7 +44,7 @@ window.ARTWORK_INFO = {
 
   "musicvideos/그대는 내 운명-최종.mp4": {
     title: "그대는 내 운명",
-    description: "",
+    description: "돌고 돌아 결국 만난 단 한 사람, 운명 같은 사랑을 노래합니다",
     youtube: "https://youtu.be/V9D1NAwgQCw"
   },
 
@@ -66,8 +66,8 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/꺼진 블씨를 잡고.mp4": {
-    title: "",
-    description: "",
+    title: "꺼진 불씨를 붙잡고",
+    description: "꺼져 가는 마음의 불씨를 다시 붙잡고 일어서는 이야기",
     youtube: "https://youtu.be/2Nj-OAC73mw"
   },
 
@@ -75,48 +75,68 @@ window.ARTWORK_INFO = {
 
 
   "musicvideos/소매 끝 미소.mp4": {
-    title: "",
-    description: "",
-    youtube: ""
+    title: "소매 끝 미소",
+    description: "소매 끝에 살짝 묻어난 미소처럼, 수줍고 따뜻한 추억",
+    youtube: "https://youtu.be/8dYkw3pDMfc"
   },
 
 
 
 
   "musicvideos/저물어가는 노을 바라보며.mp4": {
-    title: "",
-    description: "",
+    title: "저물어가는 노을 바라보며",
+    description: "하루가 저물 듯 지나온 세월을 노을 앞에서 돌아봅니다",
     youtube: "https://youtu.be/Bm4V152HixQ"
   },
 
   "musicvideos/젊은 날의 사랑.mp4": {
-    title: "",
-    description: "",
+    title: "젊은 날의 사랑",
+    description: "다시 오지 않을 젊은 날, 가슴 뛰던 첫사랑의 기억",
     youtube: "https://youtu.be/QrcDQQ2pAVU"
   },
 
 
 
   "musicvideos/한이 불이 되어.mp4": {
-    title: "",
-    description: "",
+    title: "한이 불이 되어",
+    description: "가슴에 맺힌 한이 뜨거운 불꽃이 되어 타오르는 노래",
     youtube: "https://youtu.be/xZ-XK4TRslg"
   },
 
   "musicvideos/Tears on the Horizon.mp4": {
     title: "Tears on the Horizon",
-    description: "",
+    description: "수평선 너머로 번지는 눈물, 떠나보낸 이를 그리는 노래",
     youtube: "https://youtu.be/8l2DVuCpT-w"
   },
 
   "musicvideos/눈물의 항구.mp4": {
     title: "눈물의 항구",
-    description: "",
+    description: "떠나는 배를 바라보며 눈물짓던 항구의 이별 이야기",
     youtube: "https://youtu.be/xcYEyJxpAxI"
   },
 
 
 
+
+  "musicvideos/낙화연가.mp4": {
+    title: "낙화연가",
+    description: "꽃잎이 지듯 떠나간 사랑을 그리는 연가(사랑 노래)"
+  },
+
+  "musicvideos/달 그림자 아래.mp4": {
+    title: "달 그림자 아래",
+    description: "달 그림자 드리운 밤, 홀로 그리운 이를 떠올립니다"
+  },
+
+  "musicvideos/회상1.mp4": {
+    title: "회상 1",
+    description: "지난 시절을 하나씩 떠올려 보는 회상의 노래 첫 번째"
+  },
+
+  "musicvideos/회상2_수채화_mv.mp4": {
+    title: "회상 2 (수채화)",
+    description: "수채화처럼 번지는 그림으로 담은 회상의 노래 두 번째"
+  },
 
 };
 
@@ -130,112 +150,112 @@ window.EXTRA_WORKS = [
 
   {
     title: "타올라라, 나의 청춘",
-    description: "",
+    description: "아직 끝나지 않은 청춘, 다시 한번 힘차게 타오르자는 노래",
     youtube: "https://youtu.be/8nVkUN1KvoE",
     order: 10
   },
 
   {
     title: "오지 않을 길목",
-    description: "",
+    description: "오지 않을 줄 알면서도 그 길목에서 기다리는 마음",
     youtube: "https://youtu.be/eXZtFEb9WWc",
     order: 20
   },
 
   {
     title: "오늘은 주인공",
-    description: "",
+    description: "오늘만큼은 내가 주인공, 신나게 즐기는 흥겨운 노래",
     youtube: "https://youtu.be/IznWsxRuyCA",
     order: 30
   },
 
   {
     title: "어둑한 골목 끝에",
-    description: "",
+    description: "어둑한 골목 끝에 남아 있는 옛 추억과 그리움",
     youtube: "https://youtu.be/Xsqxk-wwitk",
     order: 50
   },
 
   {
     title: "물 흐르는대로",
-    description: "",
+    description: "억지 부리지 않고 물 흐르듯 살아가는 인생의 지혜",
     youtube: "https://youtu.be/yyjbZbPdqJI",
     order: 60
   },
 
   {
     title: "동백꽃 지던 밤",
-    description: "",
+    description: "붉은 동백꽃이 지던 밤, 가슴에 남은 이별의 기억",
     youtube: "https://youtu.be/3IvAkWLsfJk",
     order: 70
   },
 
   {
     title: "달빛 풍류가",
-    description: "",
+    description: "달빛 아래 멋과 흥을 즐기는 풍류의 노래",
     youtube: "https://youtu.be/PEh7lUbi908",
     order: 80
   },
 
   {
     title: "내 사랑 당신",
-    description: "",
+    description: "평생을 함께해 준 내 사랑 당신에게 바치는 노래",
     youtube: "https://youtu.be/pp73TDtKMzw",
     order: 90
   },
 
  {
     title: "내 이름을 불러줘",
-    description: "",
+    description: "잊히지 않도록 내 이름을 불러 달라는 간절한 마음",
     youtube: "https://youtu.be/GNUSC4KUns4",
     order: 100
   },
 
  {
     title: "시간이 멈춘 언덕에서",
-    description: "",
-    youtube: "https://youtu.be/pp73TDtKMzw",
+    description: "시간이 멈춘 듯한 언덕 위에서 되새기는 그리운 날들",
+    youtube: "https://youtu.be/ATAjShebhsA",
     order: 110
   },
 
  {
     title: "할머니의 보물 둘",
-    description: "",
+    description: "할머니에게 가장 소중한 보물, 사랑하는 손주들 이야기",
     youtube: "https://youtu.be/eSmeQSrFGvQ",
     order: 120
   },
 
  {
     title: "세월의 꽃",
-    description: "",
+    description: "세월 속에서 더 깊어지고 아름답게 피어난 인생의 꽃",
     youtube: "https://youtu.be/SNO5Eqr9thA",
     order: 130
   },
 
  {
     title: "빛으로 남을 이름",
-    description: "",
+    description: "떠난 뒤에도 빛으로 남을 소중한 이름을 기리는 노래",
     youtube: "https://youtu.be/URnWP5kmCE0",
     order: 140
   },
 
  {
     title: "빗속에 남은 이름",
-    description: "",
+    description: "빗속에 젖어 지워지지 않는 그리운 이름",
     youtube: "https://youtu.be/WaN1ot5R6OM",
     order: 150
   },
 
  {
     title: "꽃진 자리에",
-    description: "",
+    description: "꽃이 진 자리에 남은 향기처럼 오래 남는 그리움",
     youtube: "https://youtu.be/pNdz178YuI0",
     order: 160
   },
 
 {
     title: "가슴에 묻은 밤",
-    description: "",
+    description: "차마 꺼내지 못하고 가슴에 묻어 둔 밤의 이야기",
     youtube: "https://youtu.be/qRoKCh8Km5U",
     order: 170
   },
