@@ -9,3 +9,9 @@ musicvideos/Tears on the Horizon.mp4
 musicvideos/꺼진 블씨를 잡고.mp4
 musicvideos/한이 불이 되어.mp4
 musicvideos/눈물의 항구.mp4
+
+# Claude 작업 도구가 저절로 남기는 작업 일지 폴더는 올리지 않습니다
+.bkit/
+
+# 이름에 "_백업"이 붙은 파일은 올리지 않습니다 (내 컴퓨터에는 그대로 있습니다)
+*_백업.*
