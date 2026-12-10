@@ -53,32 +53,12 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-11-17"
     },
     {
-        "file":  "musicvideos/Tears on the Horizon.mp4",
-        "date":  "2026-10-01"
-    },
-    {
-        "file":  "musicvideos/그대는 내 운명-최종.mp4",
-        "date":  "2026-10-31"
-    },
-    {
-        "file":  "musicvideos/꺼진 블씨를 잡고.mp4",
-        "date":  "2026-10-30"
-    },
-    {
-        "file":  "musicvideos/낙화연가.mp4",
-        "date":  "2026-10-29"
-    },
-    {
-        "file":  "musicvideos/눈물의 항구.mp4",
-        "date":  "2026-10-30"
+        "file":  "musicvideos/꺽어 주세요.mp4",
+        "date":  "2026-12-11"
     },
     {
         "file":  "musicvideos/달 그림자 아래.mp4",
         "date":  "2026-11-11"
-    },
-    {
-        "file":  "musicvideos/소매 끝 미소.mp4",
-        "date":  "2026-10-30"
     },
     {
         "file":  "musicvideos/저물어가는 노을 바라보며.mp4",
@@ -89,8 +69,8 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-14"
     },
     {
-        "file":  "musicvideos/한이 불이 되어.mp4",
-        "date":  "2026-10-29"
+        "file":  "musicvideos/친구 그 동반자.mp4",
+        "date":  "2026-12-11"
     },
     {
         "file":  "musicvideos/회상1.mp4",
