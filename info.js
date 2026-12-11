@@ -138,6 +138,36 @@ window.ARTWORK_INFO = {
     description: "수채화처럼 번지는 그림으로 담은 회상의 노래 두 번째"
   },
 
+  /* ---- 갤러리 영상 (제목은 마음대로 고치세요) ---- */
+  "gallery/motion-graphic_2026-11-29_06-53-05.mp4": {
+    title: "한(恨) 모션그래픽",
+    description: "붉은 해와 먼 산, 한 글자로 담은 모션그래픽"
+  },
+
+  "gallery/미니어처.mp4": {
+    title: "미니어처 궁전 만들기",
+    description: "작은 사람들이 케이크 위에 궁전을 짓는 미니어처 영상"
+  },
+
+  "gallery/Palace_construction_time-lapse.mp4": {
+    title: "궁전 공사 타임랩스",
+    description: "들판에서 궁전이 올라가는 과정을 빠르게 감은 영상"
+  },
+
+  "gallery/dandelion 1.mp4": {
+    title: "민들레 홀씨",
+    description: "민들레 씨앗이 피어나는 순간을 가까이서 담은 영상"
+  },
+
+  "gallery/바위의 변신.mp4": {
+    title: "바위의 변신",
+    description: "바위가 다른 모습으로 바뀌는 변신 영상"
+  },
+
+  "gallery/ComfyUI_나윤 트럼프_.mp4": {
+    title: "나윤 트럼프",
+    description: "ComfyUI로 만든 영상"
+  },
 };
 
 /* ③ 파일 없이 유튜브 주소만으로 올리는 영상 (100MB 넘는 큰 뮤직 비디오는 여기에 적으세요)
