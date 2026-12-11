@@ -273,6 +273,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-19"
     },
     {
+        "file":  "storyboard/앵무새 죽이기_하퍼 리.html",
+        "date":  "2026-12-11"
+    },
+    {
         "file":  "storyboard/운영전_작자미상.html",
         "date":  "2026-11-16"
     },
