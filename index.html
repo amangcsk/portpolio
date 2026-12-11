@@ -76,8 +76,8 @@ select,input{font-family:inherit}
    ========================================================= */
 .shell{display:flex;align-items:flex-start;min-height:calc(100vh - var(--top))}
 .sidebar{
-  position:sticky;top:var(--top);flex:none;width:var(--side);
-  height:calc(100vh - var(--top));overflow-y:auto;overscroll-behavior:contain;
+  position:sticky;top:calc(var(--top) + 60px);flex:none;width:var(--side);
+  height:calc(100vh - var(--top) - 60px);overflow-y:auto;overscroll-behavior:contain;
   background:var(--bg-soft);border-right:1px solid var(--line);
   padding:14px 12px 24px;
 }
@@ -346,6 +346,64 @@ footer.page-foot{display:none}
   .nav-btn.prev{left:6px}.nav-btn.next{right:6px}
   input[type=range].vol{width:80px}
 }
+/* =========================================================
+   9. 홈 화면 : 첫인상 + 분류별 가로 스크롤 줄 + 위쪽 분류 탭
+   ========================================================= */
+.tabs{position:sticky;top:var(--top);z-index:35;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:rgba(27,26,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:#cfc8ba;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--wood);color:var(--text)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#1b1a19;font-weight:700}
+.tab small{margin-left:5px;font-size:12px;opacity:.65}
+#home{display:none}
+body.is-home #home{display:block}
+body.is-home .sidebar,body.is-home .menu-btn,body.is-home .bar,body.is-home #results,body.is-home .sentinel,body.is-home .more-btn,body.is-home .empty{display:none!important}
+body.is-home .content{padding:0 0 90px}
+.hero{padding:clamp(34px,6vw,72px) clamp(18px,5vw,64px) clamp(14px,2vw,22px);background:radial-gradient(120% 140% at 85% 0%,rgba(201,164,92,.16),transparent 60%),linear-gradient(180deg,#24211e,var(--bg))}
+.hero h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,6vw,52px);line-height:1.25;color:var(--gold-soft);letter-spacing:.02em;word-break:keep-all}
+.hero .tag{margin-top:10px;font-size:clamp(15px,2.4vw,19px);color:var(--text);word-break:keep-all}
+.hero .about{margin-top:12px;max-width:560px;font-family:var(--serif);font-size:clamp(14px,2vw,16px);line-height:1.9;color:var(--muted);white-space:pre-line;word-break:keep-all}
+.hero .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.stat{padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid rgba(201,164,92,.45);background:rgba(201,164,92,.08);color:var(--gold-soft);font-size:14.5px;transition:background-color .2s,color .2s}
+.stat:hover{background:var(--gold);color:#1b1a19}
+.stat b{margin-left:6px;font-variant-numeric:tabular-nums}
+.hsec{padding:clamp(18px,3vw,30px) 0 6px;scroll-margin-top:calc(var(--top) + 56px)}
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 clamp(16px,5vw,64px);margin-bottom:12px}
+.hhead h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,3.4vw,26px);color:var(--text)}
+.hhead p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.hall{flex:none;min-height:40px;padding:8px 4px;color:var(--gold);font-size:14.5px;white-space:nowrap}
+.hall:hover{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
+.hrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px clamp(16px,5vw,64px) 14px;scroll-padding-left:clamp(16px,5vw,64px);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#47423c transparent}
+.hrow::-webkit-scrollbar{height:8px}
+.hrow::-webkit-scrollbar-thumb{background:#47423c;border-radius:8px}
+.hc{flex:none;width:200px;scroll-snap-align:start;display:block;border-radius:var(--radius);transition:transform .2s}
+.hc:hover{transform:translateY(-3px)}
+.hc.wide{width:300px}
+.hc .tt{aspect-ratio:4/3}
+.hc.wide .tt{aspect-ratio:16/9}
+.hc .tn{font-size:15px;margin-top:8px}
+.hc .tm{font-size:12.5px}
+.hrow .more-card{flex:none;width:120px;display:grid;place-items:center;align-content:center;gap:6px;border:1px dashed var(--wood);border-radius:var(--radius);color:var(--gold-soft);font-size:14.5px;text-align:center;scroll-snap-align:start}
+.hrow .more-card:hover{background:rgba(201,164,92,.1)}
+.hrow .more-card span{font-size:26px;line-height:1}
+.home-foot{margin:34px clamp(16px,5vw,64px) 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+@media (max-width:900px){
+  .topbar{position:static}
+  .tabs{top:0;padding:8px 12px}
+}
+@media (max-width:640px){
+  :root{--top:0px}
+  .topbar{padding:10px 12px 8px}
+  .brand h1{font-size:19px}
+  .hc{width:140px}
+  .hc.wide{width:76vw;max-width:320px}
+  .hc .tn{font-size:14px}
+  .hrow{gap:10px}
+  .hero{padding-top:28px}
+  .hero .stats{gap:6px}
+  .stat{padding:7px 12px;font-size:13.5px}
+  .tab{padding:8px 14px;font-size:14.5px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -362,6 +420,9 @@ footer.page-foot{display:none}
   </div>
 </header>
 
+<!-- ============ 분류 탭 (홈 / 갤러리 / 뮤직 비디오 …) ============ -->
+<nav class="tabs" id="tabs" aria-label="작품 분류"></nav>
+
 <div class="shell">
   <div class="backdrop" id="backdrop"></div>
 
@@ -375,6 +436,7 @@ footer.page-foot{display:none}
 
   <!-- ============ 작품 영역 ============ -->
   <main class="content" id="content">
+    <div id="home"></div>
     <div class="bar">
       <div class="count" id="count"></div>
       <div class="ctrls">
@@ -558,6 +620,21 @@ function coverArt(glyph){
       <rect width="400" height="300" fill="url(#g)"/>
       <rect x="24" y="24" width="352" height="252" fill="none" stroke="#c9a45c" stroke-opacity=".45" stroke-width="2"/>
       <text x="200" y="175" text-anchor="middle" font-size="110" fill="#c9a45c" fill-opacity=".85" font-family="serif">${esc(glyph)}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+/* 그림이 없는 글·앱 : 제목을 큰 글씨로 넣은 표지 */
+function titleArt(title, glyph){
+  const t = String(title || "").replace(/\s*(이야기책|스토리북|그림책).*$/, "").trim() || String(title || "");
+  const words = t.split(/\s+/), lines = [""];
+  words.forEach(w => { const l = lines[lines.length - 1]; if((l + " " + w).trim().length > 9 && l) lines.push(w); else lines[lines.length - 1] = (l + " " + w).trim(); });
+  const ls = lines.slice(0, 4).map(x => x.length > 11 ? x.slice(0, 10) + "…" : x);
+  const y0 = 150 - (ls.length - 1) * 21;
+  const tx = ls.map((x, i) => `<text x="200" y="${y0 + i * 42}" text-anchor="middle" font-size="34" fill="#ebe5da" font-family="serif">${esc(x)}</text>`).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a342d"/><stop offset="1" stop-color="#1c1a18"/></linearGradient></defs>
+      <rect width="400" height="300" fill="url(#g)"/>
+      <rect x="18" y="18" width="364" height="264" fill="none" stroke="#c9a45c" stroke-opacity=".45" stroke-width="2"/>
+      <text x="200" y="62" text-anchor="middle" font-size="26" fill="#c9a45c" fill-opacity=".8" font-family="serif">${esc(glyph)}</text>${tx}</svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 function placeholderArt(label){
@@ -749,13 +826,13 @@ ARTWORKS.forEach((a, i) => {
 /* =====================================================================
    [C] 걸러내기 · 정렬
    ===================================================================== */
-const state = { cat:"all", kind:"", coll:"", tag:"", year:"", q:"", sort:"basic", view:"list" };
+const state = { cat:"all", kind:"", coll:"", tag:"", year:"", q:"", sort:"basic", view:"tiles" };
 try{
-  const sv = localStorage.getItem("pf_view"), ss = localStorage.getItem("pf_sort");
+  const sv = localStorage.getItem("pf_view2"), ss = localStorage.getItem("pf_sort");
   if(sv === "tiles" || sv === "list") state.view = sv;
   if(["basic","new","old","name","namer"].includes(ss)) state.sort = ss;
 }catch(e){}
-function savePrefs(){ try{ localStorage.setItem("pf_view", state.view); localStorage.setItem("pf_sort", state.sort); }catch(e){} }
+function savePrefs(){ try{ localStorage.setItem("pf_view2", state.view); localStorage.setItem("pf_sort", state.sort); }catch(e){} }
 
 function matches(a, skip){
   const s = new Set(skip || []);
@@ -980,7 +1057,13 @@ function thumbBox(item, cls){
     box.appendChild(imgTry([resolveSrc(item.cover, "image") || coverArt("\u25A4"), coverArt("\u25A4")], item.title));
   } else {
     const glyph = item.category === "book" ? "❝" : item.category === "app" ? "⚙" : "❖";
-    box.appendChild(imgTry([resolveSrc(item.cover, "image") || coverArt(glyph), coverArt(glyph)], item.title));
+    const srcs = [];
+    if(item.cover) srcs.push(resolveSrc(item.cover, "image"));
+    else if(item.file && !/^(data:|blob:|https?:|file:)/i.test(item.file)){
+      srcs.push(encodePath("_thumbs/" + item.file.replace(/\.[^./]+$/, "") + "_cover.webp"));   /* make-covers.py 가 만든 표지 */
+    }
+    srcs.push(titleArt(item.title, glyph));
+    box.appendChild(imgTry(srcs, item.title));
   }
   return box;
 }
@@ -1037,7 +1120,104 @@ const io = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
 }, { rootMargin:"700px" }) : null;
 $("#moreBtn").addEventListener("click", renderMore);
 
+/* ---------- 홈 화면 ---------- */
+const HOME_DESC = {
+  musicvideo:"직접 만든 노래와 영상", gallery:"그림 · 영상 작품", book:"그림과 함께 읽는 이야기책",
+  story:"고전 · 명작을 쉽게 풀어 쓴 글", study:"공부 · 참고 자료", music:"음악", app:"직접 만든 앱"
+};
+const HOME_MAX = 10;
+const HOME_ORDER = ["musicvideo","gallery","book","story","study","music","app"];
+function isHome(){ return !anyFilter(); }
+function makeCard(item, wide){
+  const el = document.createElement("button");
+  el.className = "hc tile" + (wide ? " wide" : "");
+  el.title = item.title + (item.description ? " - " + item.description : "");
+  const tt = thumbBox(item, "tt");
+  if(item.view !== "image"){
+    const k = document.createElement("span");
+    k.className = "kind";
+    k.textContent = item.category === "book" ? "책" : item.category === "app" ? "앱" : (SHORT_LABEL[item.view] || "");
+    tt.appendChild(k);
+  }
+  el.appendChild(tt);
+  const tn = document.createElement("div"); tn.className = "tn"; tn.textContent = item.title; el.appendChild(tn);
+  if(item.date){ const tm = document.createElement("div"); tm.className = "tm"; tm.textContent = item.date; el.appendChild(tm); }
+  el.addEventListener("click", () => openItem(item));
+  return el;
+}
+function goCat(cat){
+  state.cat = cat; state.kind = ""; state.coll = ""; state.tag = ""; state.year = ""; state.q = "";
+  $("#search").value = ""; refresh(); window.scrollTo({ top:0 });
+}
+function buildTabs(){
+  const box = $("#tabs");
+  box.innerHTML = "";
+  const add = (label, n, on, fn) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (on ? " on" : "");
+    b.innerHTML = esc(label) + (n != null ? `<small>${n}</small>` : "");
+    b.addEventListener("click", fn);
+    box.appendChild(b);
+  };
+  add("홈", null, isHome(), () => goCat("all"));
+  CAT_ORDER.forEach(cat => {
+    const n = ARTWORKS.filter(a => a.category === cat).length;
+    if(n) add(CATEGORY_LABEL[cat], n, state.cat === cat, () => goCat(cat));
+  });
+  const on = box.querySelector(".on");
+  if(on && on.scrollIntoView) box.scrollLeft = Math.max(0, on.offsetLeft - 16);
+}
+function buildHome(){
+  const home = $("#home");
+  home.innerHTML = "";
+  const present = c => ARTWORKS.some(a => a.category === c);
+  const cats = HOME_ORDER.filter(present).concat(CAT_ORDER.filter(c => !HOME_ORDER.includes(c) && present(c)));
+  const hero = document.createElement("section");
+  hero.className = "hero";
+  hero.innerHTML = `<h2>${esc(SITE.name)}</h2>` +
+    (SITE.tagline ? `<p class="tag">${esc(SITE.tagline)}</p>` : "") +
+    (SITE.about ? `<p class="about">${esc(SITE.about)}</p>` : "");
+  home.appendChild(hero);
+  cats.forEach(c => {
+    const all = ARTWORKS.filter(a => a.category === c).sort(SORTS.basic);
+    const sec = document.createElement("section");
+    sec.className = "hsec"; sec.id = "hs-" + c;
+    sec.innerHTML = `<div class="hhead"><div><h3>${esc(CATEGORY_LABEL[c])}</h3><p>${esc(HOME_DESC[c] || "")}</p></div>` +
+      `<button class="hall">전체 ${all.length}개 보기 ›</button></div>`;
+    $(".hall", sec).addEventListener("click", () => goCat(c));
+    const row = document.createElement("div"); row.className = "hrow";
+    const wide = c === "musicvideo";
+    all.slice(0, HOME_MAX).forEach(it => row.appendChild(makeCard(it, wide || (c === "gallery" && it.view === "video"))));
+    if(all.length > HOME_MAX){
+      const m = document.createElement("button"); m.className = "more-card";
+      m.innerHTML = `<span>›</span>${all.length - HOME_MAX}개 더 보기`;
+      m.addEventListener("click", () => goCat(c));
+      row.appendChild(m);
+    }
+    sec.appendChild(row);
+    home.appendChild(sec);
+  });
+  if(SITE.contact || SITE.footer){
+    const f = document.createElement("div"); f.className = "home-foot";
+    f.innerHTML = [SITE.contact, SITE.footer].filter(Boolean).map(esc).join("<br>");
+    home.appendChild(f);
+  }
+}
+
 function refresh(){
+  const home = isHome();
+  document.body.classList.toggle("is-home", home);
+  buildTabs();
+  if(home){
+    buildHome();
+    list = []; shown = 0;
+    $("#results").innerHTML = "";
+    $("#moreBtn").style.display = "none";
+    buildBar(ARTWORKS.length);
+    buildFacets();
+    savePrefs();
+    return;
+  }
   list = currentList();
   shown = 0;
   const res = $("#results");
