@@ -138,6 +138,42 @@ window.ARTWORK_INFO = {
     description: "수채화처럼 번지는 그림으로 담은 회상의 노래 두 번째"
   },
 
+  /* ---- 갤러리 그림 ---- */
+  "gallery/a_woman_with_long_black_hair_in_a_gold_painting.png": {
+    title: "황금빛 그림 속 여인",
+    description: "금빛 붓질이 번진 벽화 앞, 긴 검은 머리의 여인"
+  },
+
+  "gallery/an_urban_cowgirl_full_body_walk.png": {
+    title: "도시의 카우걸",
+    description: "먹으로 그린 듯한 흑백 스케치, 당당하게 걸어가는 카우걸"
+  },
+
+  "gallery/double exposure 3.png": {
+    title: "엄마와 아이 (이중 노출)",
+    description: "노을 진 놀이터의 벤치와 모자의 모습을 겹쳐 담은 이중 노출"
+  },
+
+  "gallery/내소사 UP 1.png": {
+    title: "내소사 전경",
+    description: "가을 소나무 사이로 내려다본 내소사"
+  },
+
+  "gallery/숲속의 근육맨.png": {
+    title: "숲속의 근육맨",
+    description: "단풍 숲 위로 우뚝 솟은 바위, 사람 모습을 닮았어요"
+  },
+
+  "gallery/한강둔치.png": {
+    title: "한강 둔치의 소풍",
+    description: "해 질 무렵 한강 둔치 돗자리 위, 한 잔 나누는 사람들"
+  },
+
+  "gallery/ComfyUI_나윤 트럼프_.png": {
+    title: "나윤 트럼프 (촬영장)",
+    description: "ComfyUI로 만든 그림, 그린 스크린 촬영장의 한 장면"
+  },
+
   /* ---- 갤러리 영상 (제목은 마음대로 고치세요) ---- */
   "gallery/motion-graphic_2026-11-29_06-53-05.mp4": {
     title: "한(恨) 모션그래픽",
