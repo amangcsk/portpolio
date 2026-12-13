@@ -53,12 +53,20 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-11-17"
     },
     {
+        "file":  "musicvideos/굽이굽이 돌아온 길목마다.mp4",
+        "date":  "2026-12-13"
+    },
+    {
         "file":  "musicvideos/꺽어 주세요.mp4",
         "date":  "2026-12-11"
     },
     {
         "file":  "musicvideos/달 그림자 아래.mp4",
         "date":  "2026-11-11"
+    },
+    {
+        "file":  "musicvideos/바람결에 부치노라.mp4",
+        "date":  "2026-12-13"
     },
     {
         "file":  "musicvideos/저물어가는 노을 바라보며.mp4",
