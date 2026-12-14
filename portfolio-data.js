@@ -234,7 +234,7 @@ window.PORTFOLIO_FILES = [
     },
     {
         "file":  "storyboard/gabby_ants_part2_storyboard.html",
-        "date":  "2026-11-16"
+        "date":  "2026-12-15"
     },
     {
         "file":  "storyboard/gabby_ants_part3_revolution.html",
@@ -247,6 +247,10 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "storyboard/werther_storybook_standalone.html",
         "date":  "2026-11-16"
+    },
+    {
+        "file":  "storyboard/광장_최인훈.html",
+        "date":  "2026-12-15"
     },
     {
         "file":  "storyboard/구운몽_김만중.html",
