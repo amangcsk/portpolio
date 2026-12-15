@@ -58,6 +58,10 @@ window.ARTWORK_INFO = {
     description: "그림과 함께 읽는 이야기책"
   },
 
+  "stories/High/정의란 무엇인가 — 스토리보드로 보는 해설.md": {
+    cover: "_thumbs/stories/High/정의란 무엇인가 — 스토리보드로 보는 해설_cover.webp"
+  },
+
   "apps/수노분석영상스튜디오.html": {
     title: "수노 분석 영상 스튜디오",
     description: "음원을 분석해 Suno 스타일·가사를 만들고, 장면 이미지와 가사 영상(MP4)까지 제작 (Gemini 키 필요)",
