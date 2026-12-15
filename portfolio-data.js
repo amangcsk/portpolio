@@ -249,6 +249,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-16"
     },
     {
+        "file":  "storyboard/감시와 처벌_미셸 푸코.html",
+        "date":  "2026-12-15"
+    },
+    {
         "file":  "storyboard/광장_최인훈.html",
         "date":  "2026-12-15"
     },
