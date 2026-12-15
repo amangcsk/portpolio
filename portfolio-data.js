@@ -305,6 +305,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-16"
     },
     {
+        "file":  "storyboard/자유론_존 스튜어트 밀.html",
+        "date":  "2026-12-15"
+    },
+    {
         "file":  "storyboard/총_균_쇠_jared_diamond.html",
         "date":  "2026-11-16"
     },
