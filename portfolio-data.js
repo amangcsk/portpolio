@@ -61,6 +61,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-11"
     },
     {
+        "file":  "musicvideos/꺽어 주세요-무대.mp4",
+        "date":  "2026-12-15"
+    },
+    {
         "file":  "musicvideos/달 그림자 아래.mp4",
         "date":  "2026-11-11"
     },

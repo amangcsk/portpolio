@@ -119,6 +119,12 @@ window.ARTWORK_INFO = {
     youtube: "https://youtu.be/xcYEyJxpAxI"
   },
 
+  "musicvideos/꺽어 주세요-무대.mp4": {
+    title: "꺽어 주세요 (무대)",
+    description: "〈꺽어 주세요〉를 무대에서 부르는 모습으로 담은 영상",
+    youtube: "https://youtu.be/2O14yBzxaqo"
+  },
+
 
 
 
