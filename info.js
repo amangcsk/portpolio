@@ -29,6 +29,18 @@ window.SITE_INFO = {
   name:    "나의 작품 전시관",                            // 맨 위 큰 제목
   tagline: "그림 · 글 · 영상 · 음악, 삶을 담은 기록",       // 제목 아래 한 줄
   about:   "오랜 세월 마음에 담아 두었던 이야기를\n하나씩 꺼내어 이곳에 걸어 둡니다.", // \n 은 줄바꿈
+  /* 홈 맨 위 '분류 안내' 단추들. 누르면 그 분류로 갑니다.
+     cat  : 분류 (musicvideo 뮤직비디오 / book 스토리북 / story 글 / app 앱 / gallery 갤러리 / study 공부·참고 / music 음악)
+     find : 적으면 그 분류 안에서 이 낱말로 찾아 줍니다 (예: 게임 이름) */
+  guide: [
+    { icon:"🎬", text:"눈귀가 즐거운",        name:"뮤비",      cat:"musicvideo" },
+    { icon:"📚", text:"나의 지식 가늠자",      name:"스토리북",  cat:"book" },
+    { icon:"✍️", text:"곱씹어 읽는 맛",        name:"글/이야기", cat:"story" },
+    { icon:"📱", text:"지금 무슨 영어학원?",   name:"앱",        cat:"app" },
+    { icon:"🎮", text:"나도 좀 놀자",          name:"간단 게임", cat:"app", find:"brickout" },
+    { icon:"🖼️", text:"심심풀이 땅콩",         name:"갤러리",    cat:"gallery" },
+    { icon:"📝", text:"시험 전날 몰래 펼치는", name:"공부·참고", cat:"study" }
+  ],
   footer:  "© 2026 나의 작품 전시관 · 모든 작품의 저작권은 작가에게 있습니다.",
   contact: "문의 : sungkwancho@gmail.com"
 };

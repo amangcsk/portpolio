@@ -76,6 +76,13 @@ select,input{font-family:inherit}
 .search::placeholder{color:#a0988a}
 .search{transition:border-color .2s,box-shadow .2s}
 .search:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+/* 찾기 : 평소엔 아이콘+찾기 버튼, 누르면 그 자리에서 입력창이 펼쳐짐 */
+.find-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg-soft);color:var(--gold-soft);font-size:14.5px;white-space:nowrap;transition:.2s}
+.find-btn:hover{background:var(--gold);color:#1b1a19;border-color:var(--gold)}
+.find-btn .ico{width:17px;height:17px}
+.search-wrap .search{display:none}
+.search-wrap.open .search{display:block}
+.search-wrap.open .find-btn{display:none}
 
 /* =========================================================
    3. 전체 배치 : 왼쪽 사이드바 + 오른쪽 작품 영역
@@ -135,7 +142,7 @@ select,input{font-family:inherit}
 /* =========================================================
    4. 작품 목록 : 촘촘한 그림 보기 / 목록 보기
    ========================================================= */
-#results.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px 10px}
+#results.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}
 .tile{display:block;width:100%;border-radius:var(--radius);transition:transform .2s;cursor:pointer}
 .tile:hover{transform:translateY(-3px)}
 .tt{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s;
@@ -339,7 +346,7 @@ footer.page-foot{display:none}
   .search{width:100%}
   .brand h1{font-size:18px}
   :root{--top:104px}
-  #results.tiles{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px 8px}
+  #results.tiles{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px 8px}
   .tn{font-size:12.5px}
   .row{grid-template-columns:60px 1fr 74px;gap:10px;padding:6px 10px 6px 6px}
   .row .rt{width:60px;height:45px}
@@ -370,6 +377,13 @@ body.is-home .content{padding:0 0 90px}
 .hero .tag{margin-top:10px;font-size:clamp(15px,2.4vw,19px);color:var(--text);word-break:keep-all}
 .hero .about{margin-top:12px;max-width:560px;font-family:var(--serif);font-size:clamp(14px,2vw,16px);line-height:1.9;color:var(--muted);white-space:pre-line;word-break:keep-all}
 .hero .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .gtitle{font-family:var(--serif);font-size:clamp(17px,2.4vw,21px);color:var(--gold-soft);margin-bottom:10px;letter-spacing:.02em}
+.guide{display:flex;flex-wrap:wrap;gap:8px}
+.gchip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgba(201,164,92,.35);background:rgba(201,164,92,.07);font-size:14px;color:var(--muted);transition:background-color .2s,border-color .2s,color .2s}
+.gchip i{font-style:normal;font-size:16px;line-height:1}
+.gchip b{color:var(--gold-soft);font-weight:700}
+.gchip:hover{background:var(--gold);border-color:var(--gold);color:#1b1a19}
+.gchip:hover b{color:#1b1a19}
 .stat{padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid rgba(201,164,92,.45);background:rgba(201,164,92,.08);color:var(--gold-soft);font-size:14.5px;transition:background-color .2s,color .2s}
 .stat:hover{background:var(--gold);color:#1b1a19}
 .stat b{margin-left:6px;font-variant-numeric:tabular-nums}
@@ -382,14 +396,14 @@ body.is-home .content{padding:0 0 90px}
 .hrow{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px clamp(16px,5vw,64px) 10px;scroll-padding-left:clamp(16px,5vw,64px);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#47423c transparent}
 .hrow::-webkit-scrollbar{height:8px}
 .hrow::-webkit-scrollbar-thumb{background:#47423c;border-radius:8px}
-.hc{flex:none;width:136px;scroll-snap-align:start;display:block;border-radius:var(--radius);transition:transform .2s}
+.hc{flex:none;width:112px;scroll-snap-align:start;display:block;border-radius:var(--radius);transition:transform .2s}
 .hc:hover{transform:translateY(-3px)}
-.hc.wide{width:200px}
+.hc.wide{width:164px}
 .hc .tt{aspect-ratio:4/3}
 .hc.wide .tt{aspect-ratio:16/9}
 .hc .tn{font-size:13px;margin-top:6px}
 .hc .tm{font-size:11.5px}
-.hrow .more-card{flex:none;width:96px;display:grid;place-items:center;align-content:center;gap:6px;border:1px dashed var(--wood);border-radius:var(--radius);color:var(--gold-soft);font-size:14.5px;text-align:center;scroll-snap-align:start}
+.hrow .more-card{flex:none;width:84px;display:grid;place-items:center;align-content:center;gap:6px;border:1px dashed var(--wood);border-radius:var(--radius);color:var(--gold-soft);font-size:14.5px;text-align:center;scroll-snap-align:start}
 .hrow .more-card:hover{background:rgba(201,164,92,.1)}
 .hrow .more-card span{font-size:26px;line-height:1}
 .home-foot{margin:34px clamp(16px,5vw,64px) 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
@@ -401,12 +415,19 @@ body.is-home .content{padding:0 0 90px}
   :root{--top:0px}
   .topbar{padding:10px 12px 8px}
   .brand h1{font-size:19px}
-  .hc{width:104px}
-  .hc.wide{width:40vw;max-width:180px}
+  .hc{width:88px}
+  .hc.wide{width:34vw;max-width:150px}
   .hc .tn{font-size:12.5px}
   .hrow{gap:8px}
-  .hero{padding-top:28px}
+  .hero{padding:14px 12px 6px}
   .hero .stats{gap:6px}
+  .hero .gtitle{margin-bottom:8px}
+  .guide{gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .guide::-webkit-scrollbar{display:none}
+  .gchip{flex:none}
+  .hero .gtitle{font-size:16px}
+  .gchip{min-height:34px;padding:5px 11px 5px 8px;font-size:13px}
+  .gchip i{font-size:14px}
   .stat{padding:7px 12px;font-size:13.5px}
   .tab{padding:8px 14px;font-size:14.5px}
 }
@@ -422,7 +443,8 @@ body.is-home .content{padding:0 0 90px}
   <div class="brand"><h1 id="siteName">나의 작품 전시관</h1><span id="siteTagline"></span></div>
   <div class="search-wrap">
     <button class="tree-btn" id="treeBtn" aria-label="폴더 구조 보기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 폴더 구조</button>
-    <input class="search" id="search" type="search" placeholder="제목·설명·꼬리표 검색  ( / 키 )" aria-label="작품 검색" autocomplete="off">
+    <button class="find-btn" id="findBtn" aria-label="작품 찾기" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>찾기</button>
+    <input class="search" id="search" type="search" placeholder="제목·단어·설명·꼬리표로 찾기" aria-label="작품 찾기" autocomplete="off">
   </div>
 </header>
 
@@ -678,7 +700,7 @@ function thumbPath(file){
 /* =====================================================================
    [B] 작품 목록 만들기 (폴더 속 파일 + info.js)
    ===================================================================== */
-const SITE = Object.assign({ name:"나의 작품 전시관", tagline:"", about:"", footer:"", contact:"" }, window.SITE_INFO || {});
+const SITE = Object.assign({ name:"나의 작품 전시관", tagline:"", about:"", guide:[], footer:"", contact:"" }, window.SITE_INFO || {});
 
 /* 폴더 이름 → 작품 분류 */
 const FOLDER_CATEGORY = {
@@ -691,7 +713,7 @@ const FOLDER_CATEGORY = {
   apps:"app"
 };
 const CATEGORY_LABEL = { gallery:"갤러리", musicvideo:"뮤직 비디오", story:"글/이야기", study:"공부·참고", music:"음악", book:"스토리북", app:"앱" };
-const CAT_ORDER = ["gallery","musicvideo","story","study","music","book","app"];
+const CAT_ORDER = ["musicvideo","book","app","story","gallery","study","music"];
 /* 하위 폴더 이름 → 화면에 보일 한글 이름 (실제 폴더 이름은 그대로 둡니다)
    info.js 에 window.SUB_LABELS = { "폴더이름":"보일 이름" }; 를 적으면 덮어쓸 수 있습니다. */
 const SUB_LABELS = Object.assign({ High:"고등학생용", Middle:"중학생용" }, window.SUB_LABELS || {});
@@ -832,13 +854,13 @@ ARTWORKS.forEach((a, i) => {
 /* =====================================================================
    [C] 걸러내기 · 정렬
    ===================================================================== */
-const state = { cat:"all", kind:"", coll:"", tag:"", year:"", q:"", sort:"basic", view:"tiles" };
+const state = { cat:"all", kind:"", coll:"", tag:"", year:"", q:"", sort:"basic", view:"list" };
 try{
-  const sv = localStorage.getItem("pf_view2"), ss = localStorage.getItem("pf_sort");
+  const sv = localStorage.getItem("pf_view3"), ss = localStorage.getItem("pf_sort");
   if(sv === "tiles" || sv === "list") state.view = sv;
   if(["basic","new","old","name","namer"].includes(ss)) state.sort = ss;
 }catch(e){}
-function savePrefs(){ try{ localStorage.setItem("pf_view2", state.view); localStorage.setItem("pf_sort", state.sort); }catch(e){} }
+function savePrefs(){ try{ localStorage.setItem("pf_view3", state.view); localStorage.setItem("pf_sort", state.sort); }catch(e){} }
 
 function matches(a, skip){
   const s = new Set(skip || []);
@@ -1129,7 +1151,7 @@ const HOME_DESC = {
   story:"고전 · 명작을 쉽게 풀어 쓴 글", study:"공부 · 참고 자료", music:"음악", app:"직접 만든 앱"
 };
 const HOME_MAX = 10;
-const HOME_ORDER = ["musicvideo","gallery","book","story","study","music","app"];
+const HOME_ORDER = ["musicvideo","book","app","story","gallery","study","music"];
 function isHome(){ return !anyFilter(); }
 function makeCard(item, wide){
   const el = document.createElement("button");
@@ -1177,9 +1199,29 @@ function buildHome(){
   const cats = HOME_ORDER.filter(present).concat(CAT_ORDER.filter(c => !HOME_ORDER.includes(c) && present(c)));
   const hero = document.createElement("section");
   hero.className = "hero";
-  hero.innerHTML = `<h2>${esc(SITE.name)}</h2>` +
-    (SITE.tagline ? `<p class="tag">${esc(SITE.tagline)}</p>` : "") +
-    (SITE.about ? `<p class="about">${esc(SITE.about)}</p>` : "");
+  const guide = (SITE.guide || []).filter(g => g && present(g.cat));
+  if(guide.length){
+    /* 분류 안내 : "눈귀가 즐거운 뮤비" 같은 단추. 누르면 그 분류(또는 그 안에서 찾기)로 이동 */
+    hero.innerHTML = `<p class="gtitle">오늘은 뭘 즐겨 볼까요?</p><div class="guide"></div>`;
+    guide.forEach(g => {
+      const b = document.createElement("button");
+      b.className = "gchip";
+      b.innerHTML = (g.icon ? `<i aria-hidden="true">${esc(g.icon)}</i>` : "") +
+        `<span>${esc(g.text || "")}</span> <b>${esc(g.name || CATEGORY_LABEL[g.cat] || "")}</b>`;
+      b.addEventListener("click", () => {
+        goCat(g.cat);
+        if(g.find){
+          state.q = g.find; $("#search").value = g.find;
+          $(".search-wrap").classList.add("open"); refresh();
+        }
+      });
+      $(".guide", hero).appendChild(b);
+    });
+  } else {
+    hero.innerHTML = `<h2>${esc(SITE.name)}</h2>` +
+      (SITE.tagline ? `<p class="tag">${esc(SITE.tagline)}</p>` : "") +
+      (SITE.about ? `<p class="about">${esc(SITE.about)}</p>` : "");
+  }
   home.appendChild(hero);
   cats.forEach(c => {
     const all = ARTWORKS.filter(a => a.category === c).sort(SORTS.basic);
@@ -1209,6 +1251,8 @@ function buildHome(){
 
 function refresh(){
   const home = isHome();
+  /* 검색어가 지워졌고 입력 중이 아니면 '찾기' 버튼으로 접기 */
+  if(!state.q && document.activeElement !== $("#search")) closeSearch();
   document.body.classList.toggle("is-home", home);
   buildTabs();
   if(home){
@@ -1286,7 +1330,7 @@ document.addEventListener("keydown", e => {
   }
   if(e.key === "Escape" && document.body.classList.contains("drawer-open")) closeDrawer();
   if(e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){
-    e.preventDefault(); $("#search").focus();
+    e.preventDefault(); openSearch();
   }
 });
 
@@ -1577,6 +1621,21 @@ $("#backdrop").addEventListener("click", closeDrawer);
 $("#applyBtn").addEventListener("click", () => { closeDrawer(); window.scrollTo({ top:0 }); });
 
 let searchTimer;
+function openSearch(){
+  $(".search-wrap").classList.add("open");
+  $("#findBtn").setAttribute("aria-expanded", "true");
+  $("#search").focus();
+}
+function closeSearch(){
+  $(".search-wrap").classList.remove("open");
+  $("#findBtn").setAttribute("aria-expanded", "false");
+}
+$("#findBtn").addEventListener("click", openSearch);
+/* 비어 있는 채로 다른 곳을 누르면 다시 '찾기' 버튼으로 접힘 (글자가 있으면 펼친 채로 둠) */
+$("#search").addEventListener("blur", () => { if(!$("#search").value.trim()) closeSearch(); });
+$("#search").addEventListener("keydown", e => {
+  if(e.key === "Escape"){ $("#search").value = ""; state.q = ""; refresh(); $("#search").blur(); closeSearch(); }
+});
 $("#search").addEventListener("input", e => {
   clearTimeout(searchTimer);
   const val = e.target.value;
