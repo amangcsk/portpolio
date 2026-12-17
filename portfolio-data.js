@@ -25,12 +25,24 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-11-22"
     },
     {
+        "file":  "gallery/mins-real.webp",
+        "date":  "2026-12-07"
+    },
+    {
+        "file":  "gallery/Mo3-mid.webp",
+        "date":  "2026-12-07"
+    },
+    {
         "file":  "gallery/motion-graphic_2026-11-29_06-53-05.mp4",
         "date":  "2026-11-29"
     },
     {
         "file":  "gallery/Palace_construction_time-lapse.mp4",
         "date":  "2026-09-08"
+    },
+    {
+        "file":  "gallery/singer-rock.webp",
+        "date":  "2026-12-17"
     },
     {
         "file":  "gallery/내소사 UP 1.png",
