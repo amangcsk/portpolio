@@ -45,6 +45,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-17"
     },
     {
+        "file":  "gallery/stage_master_261217.png",
+        "date":  "2026-12-17"
+    },
+    {
         "file":  "gallery/내소사 UP 1.png",
         "date":  "2025-11-26"
     },
