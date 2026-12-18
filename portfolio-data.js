@@ -295,6 +295,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-19"
     },
     {
+        "file":  "storyboard/듀얼 브레인 2.0_이선 몰릭.html",
+        "date":  "2026-12-19"
+    },
+    {
         "file":  "storyboard/듀얼 브레인_이선 몰릭.html",
         "date":  "2026-12-19"
     },
