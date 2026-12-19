@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>운수 좋은 날 - 현진건 이야기책</title>
+  <meta name="description" content="그림과 글로 읽는 이야기책 | 나의 작품 전시관">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="운수 좋은 날 - 현진건 이야기책">
+  <meta property="og:description" content="그림과 글로 읽는 이야기책 | 나의 작품 전시관">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg-cream:#FAF6EE;--bg-paper:#FFFDF9;--primary-color:#4a5d3a;--accent-color:#c28b38;--text-main:#2c2523;--border-warm:#E8DFC8;--shadow-book:0 20px 45px -10px rgba(74,52,28,.18);--font-story:'Nanum Myeongjo','Gowun Batang',serif;--font-body:'Gowun Batang',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-cream);color:var(--text-main);font-family:var(--font-body);min-height:100vh;display:flex;flex-direction:column}
+header{background:rgba(255,253,249,.96);border-bottom:1px solid var(--border-warm);position:sticky;top:0;z-index:100;padding:.75rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.brand-title{font-family:var(--font-story);font-size:1.35rem;font-weight:800}
+.nav-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{font-family:var(--font-body);font-size:1.05rem;padding:.55rem 1rem;border-radius:8px;border:1px solid var(--border-warm);background:#fff;cursor:pointer}
+.tts-btn{font-size:1.2rem;font-weight:700;background:#fff7e0;border:2px solid #c28b38}
+.btn.active{background:var(--primary-color);color:#fff;border-color:var(--primary-color)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.5rem 1rem 3rem;max-width:900px;margin:0 auto;width:100%}
+.book-container{width:100%}
+.book-spread{background:var(--bg-paper);border-radius:14px;box-shadow:var(--shadow-book);border:1px solid var(--border-warm);padding:2.6rem 3rem;min-height:600px;display:flex;flex-direction:column;justify-content:space-between}
+.scene-meta{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem;font-size:1rem;color:var(--accent-color);font-weight:700}
+.scene-number{background:var(--primary-color);color:#fff;border-radius:999px;padding:.2rem .8rem}
+.scene-heading{font-family:var(--font-story);font-size:2.1rem;font-weight:800;margin-bottom:1.3rem;line-height:1.4}
+.quote-label{font-size:.95rem;color:#9f1239;margin-bottom:.3rem;font-weight:700}
+.quote-box{background:#FFF1F2;border-left:4px solid #be123c;padding:1rem 1.2rem;border-radius:0 8px 8px 0;margin-bottom:1.6rem}
+.quote-text{font-family:var(--font-story);font-size:1.25rem;font-weight:700;color:#881337;line-height:1.7}
+.story-paragraph{font-size:1.35rem;line-height:2.1;color:#2f2a28;word-break:keep-all;white-space:pre-line}
+.page-footer{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem;font-size:1.05rem}
+.controls-panel{margin-top:1.6rem;display:flex;align-items:center;gap:1.2rem;background:rgba(255,253,249,.95);border:1px solid var(--border-warm);padding:.75rem 1.4rem;border-radius:999px}
+.nav-arrow{width:50px;height:50px;border-radius:50%;border:1px solid var(--border-warm);background:#fff;font-size:1.2rem;cursor:pointer}
+.slider-track{width:260px;max-width:50vw}
+.gallery-container{width:100%;display:flex;flex-direction:column;gap:2.5rem}
+.gallery-card{background:var(--bg-paper);border-radius:16px;border:1px solid var(--border-warm);padding:2rem 2.4rem}
+.gallery-title{font-family:var(--font-story);font-size:1.8rem;margin:.4rem 0 1rem}
+.gallery-quote{font-family:var(--font-story);font-weight:700;color:#881337;background:#FFF1F2;border-left:4px solid #be123c;padding:.8rem 1rem;margin-bottom:1rem;font-size:1.15rem}
+.gallery-text{font-size:1.3rem;line-height:2.05;white-space:pre-line;word-break:keep-all}
+.note{margin-top:1rem;font-size:.95rem;color:#7a6a58;text-align:center;max-width:760px;line-height:1.7}
+@media(max-width:640px){.book-spread{padding:1.6rem 1.2rem}.scene-heading{font-size:1.7rem}.story-paragraph{font-size:1.2rem}}
+</style></head><body>
+<header><div><span>📖</span> <span class="brand-title">현진건 · 운수 좋은 날</span></div>
+<div class="nav-actions">
+<button class="btn tts-btn" onclick="toggleTts()">🔊 읽어주기 (끝까지 이어서)</button>
+<button class="btn active" id="btnModeBook" onclick="switchMode('book')">📖 책으로 보기</button>
+<button class="btn" id="btnModeGallery" onclick="switchMode('gallery')">📜 쭉 이어 읽기</button>
+<button class="btn" id="btnMusic" onclick="toggleMusic()">🎵 오르골 소리</button></div></header>
+<main>
+<div class="book-container" id="bookView">
+<div class="book-spread"><div>
+<div class="scene-meta"><span class="scene-number" id="bookSceneNum"></span></div>
+<h1 class="scene-heading" id="bookTitle"></h1>
+<div class="quote-label">이 장면의 한마디</div>
+<div class="quote-box"><p class="quote-text" id="bookQuote"></p></div>
+<p class="story-paragraph" id="bookText"></p></div>
+<div class="page-footer"><span id="bookPageIndicator"></span><button class="btn tts-btn" onclick="toggleTts()">🔊 읽어주기 (끝까지 이어서)</button></div></div>
+<div style="display:flex;justify-content:center"><div class="controls-panel">
+<button class="nav-arrow" onclick="prevScene()">❮</button>
+<input type="range" class="slider-track" id="sceneSlider" min="1" max="28" value="1" oninput="onSliderChange(this.value)">
+<button class="nav-arrow" onclick="nextScene()">❯</button></div></div>
+<p class="note">※ 이 책은 현진건 선생님의 단편소설 「운수 좋은 날」을 줄거리 중심으로 쉽게 풀어 쓴 것입니다. 원문 그대로가 아니며, 세부 장면은 더하거나 줄인 곳이 있어 원작과 다를 수 있습니다. 정확한 문장은 꼭 원작 책으로 확인해 주세요.</p>
+</div>
+<div class="gallery-container" id="galleryView" style="display:none"></div>
+</main>
+<script>
+const SCENES = [
+{"title":"궂은 비 내리던 날","quote":"오늘따라 유난히 손님이 많았습니다.","text":"1920년대 어느 겨울, 추적추적 비가 내리는 서울 거리를 인력거를 끌며 살아가는 김 첨지라는 사내가 있었습니다. 하루 벌어 하루를 먹고사는 가난한 인력거꾼으로, 그날도 이른 아침부터 손님을 찾아 거리로 나섰습니다. 비가 오는 날은 인력거를 타려는 손님이 늘어나는 날이기도 해서, 김 첨지는 내심 반가운 마음이 들었습니다. 그러나 그의 마음 한구석에는 쉽게 떨쳐지지 않는 무거움이 자리 잡고 있었습니다.\n\n집에는 며칠째 자리에서 일어나지 못하는 아내가 누워 있었습니다. 기침이 심해지고 얼굴이 누렇게 뜬 아내를 두고 나오는 발걸음은 날마다 무거웠습니다. 그렇다고 일을 쉴 수도 없는 처지였으니, 김 첨지는 애써 마음을 다잡으며 인력거를 끌었습니다.\n\n그날따라 이상하게도 아침부터 손님이 끊이지 않았습니다. 평소라면 한참을 서서 기다려야 겨우 한 사람 태울까 말까 했는데, 그날은 나서자마자 손님이 나타났습니다. 김 첨지는 그것이 반가우면서도 어쩐지 꺼림칙한 기분을 떨치지 못했습니다.\n\n운수가 좋으려는지, 그날은 유난히 벌이가 좋을 것 같은 예감이 들었습니다. 하지만 좋은 일에는 불길한 그림자가 따르는 법이라는 것을, 김 첨지는 아직 알지 못했습니다. 이야기는 이렇게, 가난한 인력거꾼의 운수 좋은 하루로부터 시작됩니다.","id":1},
+{"title":"앓아누운 아내","quote":"제발 오늘은 나가지 말아요.","text":"아침에 집을 나서려는 김 첨지의 발목을 잡은 것은 아내의 가냘픈 목소리였습니다. 아내는 사흘 전부터 기침이 심해지더니 좀처럼 몸을 가누지 못하고 있었습니다. 얼굴은 누렇게 떠 있었고 숨소리는 거칠었습니다. 그런 아내가 나가지 말라고 붙잡는 것을 김 첨지는 못 들은 척 넘겨야 했습니다.\n\n집안 형편에 일을 쉴 수는 없는 노릇이었습니다. 하루라도 벌이가 없으면 당장 끼니를 걱정해야 하는 처지였기 때문입니다. 어린 자식도 돌봐야 했으니, 김 첨지는 아픈 아내보다 당장의 생계가 더 급했습니다.\n\n그래도 아내의 부탁이 마음에 걸려 쉽게 발이 떨어지지 않았습니다. 김 첨지는 애써 퉁명스러운 말투로 아내를 나무라고는 서둘러 집을 나섰습니다. 돌아설 때 등 뒤로 들리던 아내의 기침 소리가 오래도록 귓가에 맴돌았습니다.\n\n그날따라 아내의 눈빛이 유난히 불안해 보였다는 것을, 김 첨지는 집을 나선 뒤에야 어렴풋이 깨달았습니다. 그러나 이미 거리로 나선 그는 돌아갈 수 없었습니다. 먹고살기 위해서는 앞으로 나아가는 수밖에 없었습니다.","id":2},
+{"title":"모처럼 찾아온 벌이","quote":"학교까지 좀 태워다 주시오.","text":"집을 나선 지 얼마 되지 않아 김 첨지는 교복을 입은 학생 하나를 만났습니다. 학생은 학교까지 태워 달라며 선뜻 인력거에 올라탔습니다. 평소보다 이른 시각에 손님을 만난 것이 김 첨지에게는 뜻밖의 행운처럼 느껴졌습니다.\n\n비가 내려 길이 미끄러웠지만 김 첨지는 힘차게 인력거를 끌었습니다. 오랜만에 느껴보는 활기였습니다. 손님을 태우고 달리는 동안만큼은 아내 걱정도 잠시 잊을 수 있었습니다.\n\n학교 앞에 도착하자 학생은 생각보다 넉넉한 삯을 치렀습니다. 김 첨지는 속으로 쾌재를 불렀습니다. 오늘은 운수가 좋으려나 보다, 하는 생각이 슬며시 고개를 들었습니다.\n\n주머니 속 돈을 만지작거리며 김 첨지는 다음 손님을 찾아 다시 거리로 나섰습니다. 아침 댓바람부터 이런 벌이를 만난 것은 참으로 오랜만의 일이었습니다. 그는 오늘 하루가 왠지 다를 것 같은 예감에 발걸음이 가벼워졌습니다.","id":3},
+{"title":"기대 이상의 벌이에 들뜬 마음","quote":"오늘은 정말 재수가 좋은 날인가 보다.","text":"학생을 내려 준 뒤로도 손님은 끊이지 않고 이어졌습니다. 한 사람을 태워다 주고 돌아서면 또 다른 손님이 기다리고 있었습니다. 김 첨지는 이런 날이 다 있나 싶어 스스로도 어리둥절할 지경이었습니다.\n\n비 오는 날이라 인력거를 찾는 사람이 많은 것은 사실이었지만, 그것을 감안해도 그날의 벌이는 유난했습니다. 하나둘 모이는 동전과 지폐에 김 첨지의 마음은 점점 들떠 갔습니다. 오랜만에 느껴 보는 넉넉함이었습니다.\n\n그는 속으로 셈을 해 보았습니다. 이 정도 벌이라면 오늘 저녁에는 아내에게 따뜻한 설렁탕 한 그릇을 사다 줄 수 있을 것 같았습니다. 병든 아내가 뜨거운 국물을 한술 뜨는 모습을 떠올리자 김 첨지의 입가에 저도 모르게 미소가 번졌습니다.\n\n그러나 그 기쁨 뒤편에서는 알 수 없는 불안이 슬그머니 고개를 내밀고 있었습니다. 너무 좋은 일은 늘 뒤탈이 있다는 옛말이 문득 떠올랐기 때문입니다. 김 첨지는 애써 그 생각을 떨쳐 내며 다시 인력거 손잡이를 고쳐 잡았습니다.","id":4},
+{"title":"집에 들렀다 가고 싶은 마음을 누르다","quote":"잠깐 집에 들러 볼까.","text":"벌이가 쌓여 갈수록 김 첨지의 머릿속에는 아내의 얼굴이 자꾸 떠올랐습니다. 지금이라도 잠깐 집에 들러 아내의 상태를 살피고 싶은 마음이 굴뚝같았습니다. 그러나 한번 쉬면 손님의 발길이 끊길까 봐 선뜻 발길을 돌리지 못했습니다.\n\n그는 집 쪽을 흘끗 바라보다가도 이내 고개를 돌려 거리를 살폈습니다. 지금 이 기세를 몰아 벌 수 있을 때 벌어 두어야 한다는 생각이 더 컸습니다. 아내도 이런 사정을 알면 이해해 줄 것이라고 스스로를 다독였습니다.\n\n그러면서도 마음 한구석은 영 개운치가 않았습니다. 아침에 보았던 아내의 핏기 없는 얼굴이 자꾸만 눈에 밟혔습니다. 김 첨지는 애써 그 모습을 지우려 머리를 흔들었습니다.\n\n결국 그는 집으로 가는 길 대신 다시 사람이 많은 큰길 쪽으로 발길을 옮겼습니다. 조금만 더, 조금만 더 벌고 가자는 마음이 자꾸만 집으로 향하려는 발걸음을 돌려세웠습니다. 그것이 훗날 두고두고 후회로 남을 줄은 그때의 김 첨지는 알지 못했습니다.","id":5},
+{"title":"또 다른 손님","quote":"삯은 넉넉히 드리리다.","text":"거리로 나선 지 얼마 되지 않아 이번에는 말쑥한 차림의 신사 한 사람이 인력거를 잡았습니다. 신사는 먼 길을 가야 한다며 삯을 넉넉히 쳐주겠다고 먼저 말했습니다. 김 첨지는 귀를 의심하면서도 얼른 인력거를 끌어다 신사를 태웠습니다.\n\n빗길을 달리는 동안 신사는 별다른 말이 없었습니다. 김 첨지는 묵묵히 힘을 다해 인력거를 끌며 속으로 셈을 거듭했습니다. 오늘 하루 벌이가 이대로라면 몇 날 며칠 치의 살림이 거뜬히 해결될 것 같았습니다.\n\n목적지에 도착하자 신사는 약속대로 후한 삯을 치렀습니다. 김 첨지는 몇 번이나 고개를 숙이며 고마움을 표했습니다. 그의 손에는 어느새 묵직한 돈이 쥐어져 있었습니다.\n\n이 정도면 오늘 하루만으로도 보름 치 벌이는 될 듯싶었습니다. 김 첨지는 마음이 붕 뜨는 것을 느끼면서도, 어쩐지 이 행운이 낯설고 믿기지 않았습니다. 그는 돈을 품속 깊이 갈무리하며 다시 거리를 바라보았습니다.","id":6},
+{"title":"눈 앞의 돈, 흔들리는 마음","quote":"이러다 정말 큰일 나는 거 아닌가.","text":"손에 쥔 돈이 늘어갈수록 김 첨지의 마음은 더욱 복잡해졌습니다. 기쁘면서도 불안하고, 신이 나면서도 초조한 묘한 심정이었습니다. 그는 이 낯선 감정의 정체를 스스로도 알 수가 없었습니다.\n\n문득 아침에 아내가 하던 말이 다시 떠올랐습니다. 제발 오늘만은 나가지 말아 달라던 그 목소리가 귓가에 맴돌았습니다. 김 첨지는 애써 그 기억을 떨치려 걸음을 재촉했습니다.\n\n돈을 더 벌고 싶은 마음과 당장 집으로 달려가고 싶은 마음이 하루 종일 그의 안에서 다투고 있었습니다. 결국 그는 이번에도 돈을 버는 쪽을 택했습니다. 이렇게 번 돈으로 아내를 호강시켜 주리라 다짐하면서 말입니다.\n\n그러나 마음 깊은 곳에서는 자꾸만 불길한 그림자가 드리워지고 있었습니다. 오늘 하루의 행운이 그에게 또 다른 무언가를 요구하고 있는 것은 아닌지, 김 첨지는 희미하게나마 그것을 느끼고 있었습니다.","id":7},
+{"title":"그날 아침의 불길한 기억","quote":"아침에 본 아내의 눈빛이 심상치 않았다.","text":"거리를 걷던 중 김 첨지는 문득 그날 아침의 광경을 다시 떠올렸습니다. 아내는 몸을 일으키지도 못한 채 그의 옷자락을 붙잡으며 나가지 말라 애원했었습니다. 평소라면 그러려니 했을 그 모습이 이상하게도 그날따라 머릿속에서 떠나지 않았습니다.\n\n아내의 눈빛에는 평소와 다른 간절함이 서려 있었습니다. 어린 자식을 품에 안고 힘겹게 기침을 하던 모습도 눈에 선했습니다. 김 첨지는 그 기억을 애써 지우려 했지만 쉽지 않았습니다.\n\n그는 속으로 중얼거렸습니다. 설마 별일이야 있겠느냐고, 벌이가 좋으니 오늘은 운수가 좋은 날이라고 말입니다. 그러나 그 말은 스스로에게 하는 다짐이자 동시에 불안을 가리기 위한 변명이기도 했습니다.\n\n비는 그칠 줄 모르고 추적추적 내리고 있었습니다. 김 첨지는 젖은 옷자락을 추스르며 다시 손님을 찾아 걸음을 옮겼습니다. 불안한 마음을 떨치는 가장 좋은 방법은 몸을 바삐 움직이는 것뿐이라고 그는 생각했습니다.","id":8},
+{"title":"설렁탕 한 그릇의 약속","quote":"오늘은 꼭 설렁탕을 사다 주리라.","text":"손에 쥔 돈을 헤아리던 김 첨지는 문득 아내에게 설렁탕 한 그릇을 사다 주고 싶다는 생각이 들었습니다. 평소라면 엄두도 내지 못할 음식이었지만, 오늘 번 돈이면 충분히 가능할 것 같았습니다. 뜨끈한 국물을 한술이라도 뜨면 아내의 기운이 조금은 돌아올 것 같았습니다.\n\n그는 혼자 속으로 다짐했습니다. 오늘 하루만큼은 번 돈을 아끼지 않고 아내를 위해 쓰겠다고 말입니다. 그 생각만으로도 김 첨지의 발걸음은 한결 가벼워졌습니다.\n\n설렁탕집 앞을 지날 때마다 그는 걸음을 늦추며 안을 들여다보았습니다. 모락모락 피어오르는 김과 구수한 냄새가 코끝을 스쳤습니다. 조금만 더 벌고 돌아가는 길에 꼭 사 가야겠다고 그는 몇 번이고 다짐했습니다.\n\n아내가 그 국물을 먹고 자리를 털고 일어나는 모습을 상상하자 김 첨지의 마음은 모처럼 따뜻해졌습니다. 그러나 그 상상이 얼마나 부질없는 것이었는지, 그는 아직 알지 못했습니다.","id":9},
+{"title":"다시 거리로","quote":"조금만 더 벌고 들어가자.","text":"설렁탕을 사기로 마음먹은 뒤에도 김 첨지는 선뜻 집으로 발길을 돌리지 않았습니다. 조금만 더, 조금만 더 벌어서 넉넉하게 들어가자는 생각이 그의 발목을 거리에 붙잡아 두었습니다. 비는 여전히 추적추적 내리고 있었습니다.\n\n그는 다시 큰길로 나가 손님을 기다렸습니다. 오늘 같은 날이 다시 오지 않을지도 모른다는 생각에 조바심이 났습니다. 벌 수 있을 때 최대한 벌어 두는 것이 가족을 위한 길이라고 그는 스스로를 다독였습니다.\n\n그러는 사이에도 아내 생각은 수시로 그의 마음을 두드렸습니다. 혹시 무슨 일이 생긴 것은 아닐까 하는 불안이 스쳤다가도, 손님이 나타나면 이내 그 생각은 뒷전으로 밀려났습니다. 그렇게 김 첨지는 하루 종일 두 마음 사이를 오갔습니다.\n\n거리의 사람들은 저마다 우산을 쓰고 바삐 걸음을 옮기고 있었습니다. 김 첨지도 그 틈에서 쉼 없이 인력거를 끌며 하루를 보내고 있었습니다. 운수 좋은 하루가 그에게 무엇을 가져다줄지, 아직은 아무도 알 수 없었습니다.","id":10},
+{"title":"비 오는 거리의 풍경","quote":"거리는 온통 잿빛으로 젖어 있었습니다.","text":"하루 종일 그치지 않는 비에 거리는 온통 잿빛으로 물들어 있었습니다. 처마 밑으로 떨어지는 빗물 소리와 인력거 바퀴가 물웅덩이를 지나는 소리가 뒤섞여 거리를 가득 채웠습니다. 사람들은 저마다 고개를 숙이고 발걸음을 재촉했습니다.\n\n김 첨지의 옷은 이미 속속들이 젖어 있었지만 그는 개의치 않았습니다. 벌이가 좋은 날이니 몸이 젖는 것쯤은 아무것도 아니라고 생각했습니다. 오히려 비가 와서 손님이 많은 것이 고마울 지경이었습니다.\n\n길가의 가게들은 저마다 처마 끝으로 빗물을 흘려보내고 있었습니다. 설렁탕집의 뿌연 창문 너머로 따뜻한 온기가 새어 나왔습니다. 김 첨지는 그 앞을 지날 때마다 마음속으로 아내를 떠올렸습니다.\n\n하루가 저물어 가는 줄도 모르고 그는 쉼 없이 거리를 오갔습니다. 번 돈이 늘어갈수록 어깨는 무거워졌지만 발걸음만은 가벼웠습니다. 그 가벼움이 훗날 얼마나 무거운 대가로 돌아올지, 그는 짐작조차 하지 못했습니다.","id":11},
+{"title":"운수 좋은 손님들이 연달아","quote":"오늘은 손님 운이 트인 모양이다.","text":"오후가 되어도 손님의 발길은 끊이지 않았습니다. 한 사람을 내려 주면 곧바로 다음 손님이 손을 들었습니다. 김 첨지는 다리가 후들거릴 지경이었지만 멈출 수가 없었습니다.\n\n그는 속으로 생각했습니다. 평생 이런 날이 또 올까 싶을 만큼 희한한 하루였습니다. 몸은 고단했지만 주머니가 두둑해지는 것을 느낄 때마다 피로가 잊히는 듯했습니다.\n\n지나가는 사람들의 표정, 거리의 소음, 젖은 길바닥까지도 그날따라 유난히 또렷하게 느껴졌습니다. 김 첨지는 이 모든 것이 아내를 위한 것이라 생각하며 힘을 냈습니다. 설렁탕 한 그릇이면 아내도 분명 기운을 차릴 것이라 믿었습니다.\n\n그러나 벌이가 느는 만큼 마음 한구석의 불안도 조금씩 자라고 있었습니다. 좋은 일에는 반드시 그만한 대가가 따른다는 막연한 두려움이 그의 가슴 한편을 서늘하게 했습니다. 김 첨지는 그 생각을 떨치려 더욱 바삐 몸을 움직였습니다.","id":12},
+{"title":"많아지는 벌이, 커지는 불안","quote":"이상하게 자꾸 불안한 생각이 든다.","text":"해 질 무렵이 되자 김 첨지의 품속에는 평소 한 달 치 벌이에 맞먹는 돈이 모여 있었습니다. 처음에는 기쁘기만 했던 마음이 시간이 갈수록 묘하게 무거워지고 있었습니다. 그는 그 이유를 스스로에게 물어도 뚜렷한 답을 찾을 수 없었습니다.\n\n자꾸만 집 쪽을 돌아보게 되었고, 아내의 기침 소리가 환청처럼 들리는 듯했습니다. 그는 몇 번이나 발길을 돌리려다가도 다시 거리로 향했습니다. 이제 와서 벌이를 그만두기에는 너무 아까운 생각이 들었기 때문입니다.\n\n지나가는 사람들의 우산 아래로 언뜻언뜻 보이는 낯선 얼굴들이 그날따라 서글프게 느껴졌습니다. 김 첨지는 이유 모를 서글픔에 잠시 걸음을 멈추기도 했습니다. 그러나 이내 고개를 젓고는 다시 손님을 찾아 나섰습니다.\n\n하루 종일 쉬지 않고 몸을 움직인 탓에 다리는 천근만근이었습니다. 그래도 그는 조금만 더, 조금만 더 하며 스스로를 다그쳤습니다. 그 조금만 더가 결국 돌아갈 시간을 자꾸만 늦추고 있었습니다.","id":13},
+{"title":"친구 치삼을 만나다","quote":"여보게, 김 첨지 아닌가.","text":"해가 저물 무렵, 김 첨지는 길에서 오랜 친구인 치삼을 우연히 마주쳤습니다. 치삼은 오랜만에 보는 얼굴에 반가움을 감추지 못했습니다. 두 사람은 서로의 안부를 물으며 잠시 걸음을 멈추었습니다.\n\n치삼은 김 첨지의 얼굴빛이 어쩐지 예사롭지 않다는 것을 눈치챘습니다. 평소보다 들떠 보이면서도 어딘가 불안해 보이는 표정이었습니다. 그는 넌지시 무슨 일이 있느냐고 물었습니다.\n\n김 첨지는 애써 웃으며 오늘 운수가 좋았다고 대답했습니다. 그러면서도 속마음은 쉽게 털어놓지 못했습니다. 두 사람은 자연스럽게 근처 술집으로 발길을 옮겼습니다.\n\n오랜만에 만난 친구와 한잔 술을 나누며 하루의 피로를 풀고 싶은 마음도 있었습니다. 동시에 집으로 돌아가는 발걸음을 조금이라도 늦추고 싶은 마음도 있었습니다. 김 첨지 스스로도 그 두 마음 중 어느 쪽이 더 큰지 알 수 없었습니다.","id":14},
+{"title":"술집에서의 넋두리","quote":"오늘은 내가 한턱내겠네.","text":"술집에 자리를 잡은 김 첨지는 평소와 달리 호기롭게 술과 안주를 시켰습니다. 모처럼 두둑해진 주머니 사정이 그의 마음을 대담하게 만들었습니다. 치삼은 그런 친구의 모습에 놀라면서도 반가워했습니다.\n\n술이 몇 잔 들어가자 김 첨지는 평소보다 말이 많아졌습니다. 오늘 하루 있었던 일들을 신이 나서 늘어놓았습니다. 그러나 그 웃음 속에는 어딘가 억지스러운 기색이 섞여 있었습니다.\n\n치삼은 친구의 웃음이 평소와 다르다는 것을 느꼈지만 굳이 캐묻지 않았습니다. 그저 오랜만의 술자리를 함께 즐기며 맞장구를 쳐 주었습니다. 두 사람의 웃음소리가 좁은 술집 안을 가득 채웠습니다.\n\n그러나 술잔이 비워질수록 김 첨지의 머릿속에는 자꾸만 아내의 모습이 떠올랐습니다. 즐거운 자리임에도 마음 한구석은 좀처럼 편해지지 않았습니다. 그는 그 불편함을 지우려는 듯 연신 술잔을 들이켰습니다.","id":15},
+{"title":"억지 웃음과 허세","quote":"오늘 같은 날이 또 있겠나.","text":"취기가 오를수록 김 첨지의 목소리는 점점 커졌습니다. 그는 오늘 하루 번 돈을 자랑하듯 늘어놓으며 호탕하게 웃었습니다. 그러나 그 웃음소리는 어딘가 공허하게 들렸습니다.\n\n치삼은 문득 친구에게 집에 무슨 일이 있는 것은 아니냐고 물었습니다. 그 말에 김 첨지의 얼굴이 잠시 굳었습니다. 그는 애써 아무 일도 아니라며 손사래를 쳤습니다.\n\n속으로는 아내 생각이 떠나지 않으면서도, 겉으로는 자꾸만 더 큰 소리로 웃어 보였습니다. 마치 그렇게 웃으면 불안이 사라지기라도 할 것처럼 말입니다. 그 모습을 지켜보는 치삼의 마음도 어쩐지 편치 않았습니다.\n\n결국 김 첨지는 술기운을 빌려서라도 집으로 돌아갈 용기를 내보려 했습니다. 그러나 그 용기는 쉽게 그의 발걸음을 재촉하지 못했습니다. 두려움이 발걸음을 자꾸만 무겁게 만들고 있었습니다.","id":16},
+{"title":"아내 걱정에 못 이겨","quote":"아무래도 가 봐야겠네.","text":"한참을 떠들썩하게 웃던 김 첨지의 얼굴이 어느 순간 갑자기 어두워졌습니다. 그는 갑자기 말수가 줄어들더니 허공을 응시하기 시작했습니다. 치삼은 그런 친구의 모습을 의아하게 바라보았습니다.\n\n김 첨지는 혼잣말처럼 중얼거렸습니다. 아내가 어떻게 되지는 않았을지 걱정이 된다고 말입니다. 그 말을 뱉고 나자 그는 스스로도 놀란 듯 입을 다물었습니다.\n\n치삼은 친구를 다독이며 별일 없을 거라고 말해 주었습니다. 그러나 그 말이 김 첨지에게 큰 위안이 되지는 못했습니다. 그는 서둘러 자리에서 일어나려 했습니다.\n\n집으로 가는 길에 설렁탕을 사야 한다는 생각이 번뜩 떠올랐습니다. 아내와의 약속을 떠올리자 그는 황급히 치삼과 작별 인사를 나누었습니다. 취기에 비틀거리면서도 그의 발걸음은 어느새 설렁탕집을 향하고 있었습니다.","id":17},
+{"title":"떨리는 손으로 설렁탕을 사다","quote":"설렁탕 한 그릇만 주시오.","text":"설렁탕집 앞에 다다른 김 첨지는 잠시 숨을 고르며 가게 안을 들여다보았습니다. 모락모락 김이 오르는 국밥 냄새가 코끝을 간질였습니다. 그는 품속의 돈을 꺼내 들며 가게 안으로 들어섰습니다.\n\n설렁탕 한 그릇을 시키는 그의 목소리에는 뿌듯함과 긴장이 함께 섞여 있었습니다. 뜨거운 국물이 담긴 그릇을 받아 든 순간, 그는 이것을 아내에게 가져다줄 생각에 마음이 설레었습니다. 그릇을 든 손이 술기운 때문인지, 아니면 다른 이유 때문인지 가늘게 떨리고 있었습니다.\n\n가게를 나서며 그는 몇 번이나 그릇이 식지 않도록 조심스럽게 품에 안았습니다. 빗속을 걷는 걸음이 어쩐지 평소보다 무겁게 느껴졌습니다. 어서 집에 가서 아내에게 따뜻한 국물을 먹이고 싶은 마음뿐이었습니다.\n\n그러나 집이 가까워질수록 알 수 없는 불안이 그의 발걸음을 자꾸만 더디게 만들었습니다. 오늘 하루의 행운이 벅찰 만큼 좋았던 탓인지, 그는 이상하게도 선뜻 대문 앞으로 다가서지 못하고 있었습니다.","id":18},
+{"title":"집으로 향하는 발걸음","quote":"오늘따라 골목이 유난히 조용하다.","text":"집이 있는 골목으로 들어서자 평소와는 다른 적막감이 그를 감쌌습니다. 비는 어느새 가늘어졌지만 골목은 유난히 고요했습니다. 김 첨지는 그 고요함이 이상하게도 마음에 걸렸습니다.\n\n그는 애써 발걸음을 재촉했습니다. 품속의 설렁탕 그릇이 식기 전에 얼른 아내에게 가져다주고 싶은 마음이 앞섰습니다. 그러나 발걸음은 생각만큼 쉽게 빨라지지 않았습니다.\n\n집 앞에 다다르자 김 첨지는 잠시 멈추어 섰습니다. 평소라면 아이 우는 소리나 아내의 기침 소리가 먼저 들렸을 텐데, 그날은 아무 소리도 들리지 않았습니다. 그 고요함이 그의 가슴을 서늘하게 만들었습니다.\n\n그는 애써 불길한 생각을 떨치며 억지로 미소를 지어 보았습니다. 아내가 깊이 잠들어 있을 뿐이라고 스스로를 다독였습니다. 그러나 대문 앞에 선 그의 손은 쉽게 움직이지 않았습니다.","id":19},
+{"title":"유난히 조용한 집","quote":"왜 이렇게 조용하지.","text":"마당에 들어선 김 첨지는 집 안의 적막함에 다시 한번 가슴이 철렁했습니다. 평소라면 인기척을 느끼고 아이가 먼저 뛰어나왔을 텐데 아무런 기척이 없었습니다. 그는 떨리는 목소리로 아내의 이름을 불러 보았습니다.\n\n돌아오는 대답은 없었습니다. 방 안에서는 희미하게 아이의 칭얼거리는 소리만이 들려올 뿐이었습니다. 김 첨지는 설렁탕 그릇을 든 채 한동안 마당에 우두커니 서 있었습니다.\n\n그는 몇 번이나 심호흡을 하며 마음을 다잡으려 애썼습니다. 별일 아닐 것이다, 그저 깊이 잠들었을 뿐이라고 되뇌었습니다. 그러나 가슴속 깊은 곳에서는 이미 불길한 예감이 차오르고 있었습니다.\n\n결국 그는 떨리는 손으로 방문 앞에 다가섰습니다. 문고리를 잡은 손이 쉽게 움직이지 않았습니다. 그 짧은 순간이 그에게는 마치 하루처럼 길게 느껴졌습니다.","id":20},
+{"title":"문을 열기 두려운 순간","quote":"차마 문을 열 수가 없었습니다.","text":"문고리를 잡은 채 김 첨지는 한참을 망설였습니다. 문 너머에 무엇이 기다리고 있을지 알 수 없다는 두려움이 온몸을 휘감았습니다. 그는 몇 번이나 손을 뗐다가 다시 잡기를 반복했습니다.\n\n그 짧은 순간 그의 머릿속에는 오늘 하루 있었던 모든 일이 스쳐 지나갔습니다. 넉넉했던 벌이, 들떴던 마음, 그리고 그 사이사이 떠올랐던 아내의 얼굴까지 모든 것이 뒤섞여 떠올랐습니다. 그는 애써 숨을 고르며 문을 열기로 마음먹었습니다.\n\n끼익 소리와 함께 방문이 열렸습니다. 방 안은 어두컴컴했고 등잔불도 꺼져 있었습니다. 김 첨지는 떨리는 목소리로 다시 한번 아내를 불렀습니다.\n\n어둠 속에서 돌아오는 것은 아무 대답도 없는 침묵뿐이었습니다. 그는 떨리는 손으로 더듬더듬 등잔에 불을 붙였습니다. 희미한 불빛이 방 안을 비추는 순간, 그의 심장이 덜컥 내려앉았습니다.","id":21},
+{"title":"차가워진 아내","quote":"이년아, 왜 말이 없니.","text":"희미한 등잔불 아래 드러난 아내의 모습은 평소와 달랐습니다. 눈을 감은 채 미동도 없이 누워 있는 아내를 보고 김 첨지는 황급히 다가갔습니다. 그는 떨리는 손으로 아내의 몸을 흔들어 보았습니다.\n\n아내의 몸은 이미 싸늘하게 식어 있었습니다. 김 첨지는 믿기지 않는다는 듯 몇 번이고 아내의 이름을 불렀습니다. 그러나 아무리 흔들고 불러도 아내는 다시 눈을 뜨지 않았습니다.\n\n방 한구석에서는 어린아이가 영문도 모른 채 배가 고프다는 듯 엄마의 품을 파고들고 있었습니다. 그 모습을 본 김 첨지는 차마 말을 잇지 못했습니다. 그는 멍하니 그 자리에 주저앉고 말았습니다.\n\n오늘 하루 그렇게 좋았던 운수가, 실은 가장 소중한 사람을 잃는 날이었다는 사실을 그는 그제야 깨달았습니다. 손에 든 설렁탕 그릇에서는 여전히 희미하게 김이 오르고 있었습니다. 그러나 그것을 받아 줄 사람은 이제 세상에 없었습니다.","id":22},
+{"title":"\"설렁탕을 사 왔는데...\"","quote":"설렁탕을 사 왔는데, 왜 먹지를 못하니.","text":"김 첨지는 넋이 나간 사람처럼 아내 곁에 설렁탕 그릇을 내려놓았습니다. 그는 떨리는 목소리로 아내에게 어서 일어나 국물을 먹어 보라고 말했습니다. 그러나 방 안에는 아무런 대답도 돌아오지 않았습니다.\n\n그는 몇 번이고 같은 말을 되풀이했습니다. 오늘 운수가 좋아서 이렇게 큰돈을 벌었다고, 그러니 어서 일어나 이 국물을 먹어 보라고 말입니다. 그의 목소리는 점점 울음 섞인 외침으로 변해 갔습니다.\n\n평생 처음 느껴 보는 종류의 슬픔이 그의 가슴을 짓눌렀습니다. 그렇게 바라던 벌이를 손에 쥐고 돌아온 날, 가장 보여 주고 싶었던 사람이 더 이상 곁에 없다는 사실이 믿기지 않았습니다. 설렁탕 그릇에서 피어오르던 김은 어느새 식어 가고 있었습니다.\n\n김 첨지는 차가워진 아내의 손을 꼭 쥐었습니다. 그 손에서는 더 이상 아무런 온기도 느껴지지 않았습니다. 그는 그 자리에 엎드려 소리 없이 어깨를 들썩였습니다.","id":23},
+{"title":"아이의 울음, 아버지의 통곡","quote":"아이는 영문도 모른 채 울음을 터뜨렸습니다.","text":"엄마의 품을 파고들던 어린아이는 평소와 다른 분위기를 느꼈는지 이내 울음을 터뜨렸습니다. 배가 고프다는 울음인지, 낯선 적막함에 놀란 울음인지 알 수 없었습니다. 김 첨지는 그 울음소리에 정신을 차리려 애썼습니다.\n\n그는 울고 있는 아이를 조심스럽게 안아 들었습니다. 작은 몸을 품에 안으면서도 그의 시선은 자꾸만 아내 쪽으로 향했습니다. 아이의 울음소리와 그의 참았던 울음이 뒤섞여 좁은 방 안을 가득 채웠습니다.\n\n평생을 가난과 싸우며 살아온 그였지만, 이런 종류의 아픔은 처음이었습니다. 하루 종일 그렇게 바라고 바라던 운수 좋은 날이, 실은 그의 인생에서 가장 가혹한 날이었다는 사실이 그를 무너뜨렸습니다. 그는 아이를 품에 안은 채 한참을 흐느꼈습니다.\n\n방 안의 등잔불만이 희미하게 그 광경을 비추고 있었습니다. 식어 버린 설렁탕 그릇과 차갑게 식은 아내, 그리고 영문도 모르고 우는 아이 곁에서 김 첨지는 밤새 눈물을 멈추지 못했습니다. 그렇게 그의 운수 좋은 하루는 가장 슬픈 밤으로 저물어 가고 있었습니다.","id":24},
+{"title":"그날의 역설","quote":"오늘처럼 운수 좋은 날이 또 있을까.","text":"날이 밝아올 무렵, 김 첨지는 지난 하루를 돌이켜 보았습니다. 평생 처음 겪어 보는 넉넉한 벌이와, 평생 처음 겪어 보는 가장 큰 상실이 같은 하루 안에 함께 있었다는 사실이 믿기지 않았습니다. 그는 그 운수 좋음이라는 말이 이토록 쓰라리게 느껴질 수 있다는 것을 그제야 알게 되었습니다.\n\n손에 쥔 돈은 더 이상 아무런 기쁨을 주지 못했습니다. 그렇게 바라던 설렁탕 한 그릇도, 정작 가장 필요했던 순간에는 아무 소용이 없었습니다. 운수가 좋았던 하루가 그에게 남긴 것은 결국 커다란 공허함뿐이었습니다.\n\n그는 문득 아침에 아내가 하던 말을 다시 떠올렸습니다. 나가지 말아 달라던 그 간절한 부탁을 들어주었더라면 무언가 달라졌을지, 그는 알 수 없었습니다. 다만 그 말을 흘려들었던 자신을 쉽게 용서할 수 없었습니다.\n\n가난이라는 것이 때로는 가장 소중한 순간조차 지키지 못하게 만든다는 사실을, 김 첨지는 그렇게 혹독하게 배우고 있었습니다. 운수 좋은 날이라는 말이 이렇게 서글픈 의미로 남을 줄, 그는 미처 알지 못했습니다.","id":25},
+{"title":"남겨진 사람들","quote":"이제부터 어떻게 살아가야 하나.","text":"아내를 떠나보낸 뒤, 김 첨지에게는 어린 자식과 막막한 앞날만이 남겨졌습니다. 하루 벌어 하루를 사는 살림에 아내마저 없으니 살아갈 길이 더욱 아득하게 느껴졌습니다. 그는 품에 안긴 아이를 바라보며 한숨을 삼켰습니다.\n\n동네 사람들은 그 소식을 듣고 저마다 안타까운 마음으로 위로를 건넸습니다. 그러나 어떤 위로의 말도 그의 마음속 빈자리를 채워 주지는 못했습니다. 김 첨지는 그저 묵묵히 하루하루를 버텨 내는 수밖에 없었습니다.\n\n그는 이제 인력거를 끌 때마다 그날의 기억이 떠올랐습니다. 벌이가 좋은 날일수록 오히려 가슴 한구석이 서늘해지는 것을 느꼈습니다. 운수 좋은 날이라는 말은 더 이상 그에게 기쁜 말이 아니었습니다.\n\n그럼에도 그는 살아남은 아이를 위해서라도 다시 거리로 나서야 했습니다. 비가 오나 눈이 오나 인력거를 끌며 하루하루를 버텨 내는 삶이, 가난한 이들에게는 선택이 아닌 숙명과도 같았습니다.","id":26},
+{"title":"비 갠 하늘 아래","quote":"며칠 뒤, 거짓말처럼 하늘이 맑게 개었습니다.","text":"아내를 떠나보낸 며칠 뒤, 그토록 궂게 내리던 비가 거짓말처럼 그치고 맑은 하늘이 드러났습니다. 거리의 사람들은 오랜만의 맑은 날씨를 반기며 발걸음도 가벼워 보였습니다. 그러나 김 첨지에게는 그 맑은 하늘조차 낯설고 서글프게 느껴졌습니다.\n\n그는 여전히 인력거를 끌고 거리로 나섰습니다. 살아남은 아이를 위해서라도 멈출 수 없는 하루하루였습니다. 비가 그친 거리에는 예전처럼 사람들의 발걸음이 분주했습니다.\n\n문득 그는 비 오던 그날을 떠올렸습니다. 유난히도 운수가 좋았던, 그러나 가장 큰 것을 잃어버린 그 하루를 말입니다. 맑게 갠 하늘 아래에서도 그 하루의 기억만은 좀처럼 걷히지 않았습니다.\n\n가난한 이의 삶이란, 날씨가 개어도 쉽게 개지 않는 마음의 구름을 안고 살아가는 것인지도 모른다고 그는 생각했습니다. 그렇게 그는 또 하루를 살아 내기 위해 거리로 나섰습니다.","id":27},
+{"title":"운수 좋은 날이 남긴 것","quote":"「운수 좋은 날」은 가장 기쁜 하루 속에 숨어 있던 가장 슬픈 진실을 그린 이야기입니다.","text":"현진건의 「운수 좋은 날」은 1920년대 식민지 조선, 가난한 인력거꾼의 하루를 통해 그 시대 서민들의 고단한 삶을 그린 작품입니다. 제목의 '운수 좋은 날'이라는 말은 읽는 이의 마음을 더욱 아프게 만드는 반어적인 표현으로 남습니다. 하루 종일 이어진 뜻밖의 행운이, 실은 가장 소중한 사람을 잃는 하루였다는 사실이 이야기 전체에 깊은 울림을 남깁니다.\n\n김 첨지가 벌어들인 돈과 그가 끝내 잃어버린 아내의 목숨은, 가난이라는 현실 앞에서 사람이 얼마나 무력해질 수 있는지를 보여 줍니다. 그가 사다 준 설렁탕 한 그릇은 끝내 아내에게 전해지지 못한 채, 가장 쓰라린 상징으로 남게 되었습니다.\n\n이 이야기는 특정한 한 사람의 불행에 그치지 않고, 그 시대를 살아간 수많은 가난한 이들의 삶을 대변합니다. 열심히 일할수록 오히려 소중한 것을 놓치게 되는 역설 속에서, 독자는 그 시절의 아픔을 함께 느끼게 됩니다.\n\n짧은 하루 동안 벌어진 일이지만, 그 하루에 담긴 슬픔은 오래도록 마음에 남습니다. 「운수 좋은 날」이 오늘날까지도 널리 읽히는 이유는, 바로 이 평범한 가장의 이야기 속에 담긴 깊은 슬픔과 따뜻한 연민 때문일 것입니다.","id":28}
+];
+let cur=0,synth=window.speechSynthesis,reading=false,token=0;
+function stopReading(){reading=false;token++;try{synth.cancel();}catch(e){}
+document.querySelectorAll('.tts-btn').forEach(b=>{b.textContent='🔊 읽어주기 (끝까지 이어서)';b.classList.remove('active');});}
+function switchMode(m){document.getElementById('bookView').style.display=m==='book'?'block':'none';
+document.getElementById('galleryView').style.display=m==='gallery'?'flex':'none';
+document.getElementById('btnModeBook').classList.toggle('active',m==='book');
+document.getElementById('btnModeGallery').classList.toggle('active',m==='gallery');
+stopReading();render(cur);}
+function render(i){if(i<0||i>=SCENES.length)return;cur=i;const s=SCENES[i];
+document.getElementById('bookSceneNum').textContent='제 '+s.id+' 부 / '+SCENES.length;
+document.getElementById('bookTitle').textContent=s.title;
+document.getElementById('bookQuote').textContent='"'+s.quote+'"';
+document.getElementById('bookText').textContent=s.text;
+document.getElementById('bookPageIndicator').textContent=s.id+' / '+SCENES.length+' 쪽';
+document.getElementById('sceneSlider').value=s.id;
+if(document.getElementById('galleryView').style.display==='flex'){const c=document.querySelectorAll('.gallery-card')[i];if(c)c.scrollIntoView({behavior:'smooth',block:'start'});}else window.scrollTo(0,0);}
+function userGo(i){stopReading();render(i);}
+function prevScene(){if(cur>0)userGo(cur-1);}
+function nextScene(){if(cur<SCENES.length-1)userGo(cur+1);}
+function onSliderChange(v){userGo(parseInt(v)-1);}
+function buildGallery(){const c=document.getElementById('galleryView');c.innerHTML='';
+SCENES.forEach(s=>{const d=document.createElement('div');d.className='gallery-card';
+d.innerHTML='<div style="color:#c28b38;font-weight:700"></div><h2 class="gallery-title"></h2><div class="gallery-quote"></div><p class="gallery-text"></p>';
+d.firstChild.textContent='제 '+s.id+' 부';d.querySelector('.gallery-title').textContent=s.title;
+d.querySelector('.gallery-quote').textContent='"'+s.quote+'"';d.querySelector('.gallery-text').textContent=s.text;c.appendChild(d);});}
+function speakScene(i,myToken){
+if(!reading||myToken!==token)return;
+render(i);
+const s=SCENES[i];
+const u=new SpeechSynthesisUtterance('제 '+s.id+' 부. '+s.title+'. '+s.text.replace(/\n+/g,' '));
+u.lang='ko-KR';u.rate=.9;
+u.onend=()=>{if(!reading||myToken!==token)return;
+ if(i<SCENES.length-1){setTimeout(()=>speakScene(i+1,myToken),700);}
+ else{stopReading();}};
+u.onerror=()=>{};
+synth.speak(u);}
+function toggleTts(){
+if(!synth){alert('이 기기에서는 읽어주기를 쓸 수 없습니다.');return;}
+if(reading){stopReading();return;}
+try{synth.cancel();}catch(e){}
+reading=true;token++;
+document.querySelectorAll('.tts-btn').forEach(b=>{b.textContent='⏹ 읽기 멈추기';b.classList.add('active');});
+speakScene(cur,token);}
+let ac=null,playing=false,mt=null;
+function toggleMusic(){if(playing){playing=false;clearTimeout(mt);document.getElementById('btnMusic').classList.remove('active');}
+else{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+playing=true;document.getElementById('btnMusic').classList.add('active');
+const n=[523.25,587.33,659.25,783.99,880,1046.5];let k=0;
+(function play(){if(!playing)return;const o=ac.createOscillator(),g=ac.createGain();
+o.frequency.setValueAtTime(n[k++%n.length],ac.currentTime);
+g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.06,ac.currentTime+.05);
+g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.8);o.connect(g);g.connect(ac.destination);
+o.start();o.stop(ac.currentTime+1.9);mt=setTimeout(play,900);})();}}
+window.onload=()=>{render(0);buildGallery();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')nextScene();if(e.key==='ArrowLeft')prevScene();});
+</script></body></html>

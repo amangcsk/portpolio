@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>가호 — 무라카미 하루키 (30장면 · 20문장 이야기 책)</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #1d2229;
+      --muted: #55606e;
+      --accent: #27435f;
+      --accent-soft: #e9eff5;
+      --gold: #9a6d28;
+      --gold-soft: #f7efe0;
+      --border: #d9d2c4;
+      --border-strong: #b8af9d;
+      --font-scale: 1;
+      --act-intro: #2e6059;
+      --act-dev: #27435f;
+      --act-climax: #8c3d38;
+      --act-end: #7c5b22;
+    }
+    body.night-mode {
+      --bg: #171a1f;
+      --paper: #20252c;
+      --ink: #ebe7de;
+      --muted: #aab2bc;
+      --accent: #90b4d8;
+      --accent-soft: #283442;
+      --gold: #d9b26f;
+      --gold-soft: #312a1e;
+      --border: #363e4a;
+      --border-strong: #4d5868;
+      --act-intro: #7ec4b7;
+      --act-dev: #90b4d8;
+      --act-climax: #e0918b;
+      --act-end: #d9b26f;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Batang", serif;
+      font-size: calc(19.5px * var(--font-scale));
+      line-height: 1.98;
+      word-break: keep-all;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn, .nav-pill {
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .ctrl-btn:hover, .nav-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    body.night-mode .ctrl-btn.active {
+      color: #14191f;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 18px 90px;
+    }
+
+    /* 순수 문학 양장 표지 */
+    .cover {
+      background: var(--paper);
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(27, 32, 41, 0.08);
+      margin-bottom: 36px;
+    }
+    .cover-inner {
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 52px 32px 46px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(154,109,40,0.04) 0%, transparent 40%, rgba(39,67,95,0.04) 100%);
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(154,109,40,0.3);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      letter-spacing: 0.03em;
+    }
+    .cover-orig {
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+    .cover h1 {
+      margin: 0 0 12px;
+      font-family: "Batang", "Noto Serif KR", "Malgun Gothic", serif;
+      font-size: calc(52px * var(--font-scale));
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .cover-author {
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .cover-divider {
+      width: 68px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 22px;
+      border-radius: 2px;
+    }
+    .cover-desc {
+      max-width: 620px;
+      margin: 0 auto 26px;
+      font-size: calc(17.5px * var(--font-scale));
+      line-height: 1.85;
+      color: var(--muted);
+    }
+    .cover-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    .cover-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 12px;
+      font-size: 16.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    body.night-mode .btn-primary {
+      color: #14191f;
+    }
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--accent);
+    }
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    /* 공통 카드 */
+    .panel {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 16px rgba(27, 32, 41, 0.04);
+    }
+    .panel-title {
+      margin: 0 0 18px;
+      font-size: calc(24px * var(--font-scale));
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-note {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 등장인물 */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .char-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 15px 17px;
+      background: rgba(154,109,40,0.03);
+    }
+    .char-name {
+      font-weight: 800;
+      font-size: calc(18px * var(--font-scale));
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .char-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .char-desc {
+      margin: 0;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* 목차 */
+    .toc-group {
+      margin-bottom: 22px;
+    }
+    .toc-group:last-child { margin-bottom: 0; }
+    .toc-group-title {
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 800;
+      margin: 0 0 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .toc-intro { color: var(--act-intro); background: rgba(46,96,89,0.09); }
+    .toc-dev { color: var(--act-dev); background: rgba(39,67,95,0.09); }
+    .toc-climax { color: var(--act-climax); background: rgba(140,61,56,0.09); }
+    .toc-end { color: var(--act-end); background: rgba(124,91,34,0.1); }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 18px;
+    }
+    .toc-list a {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.45;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-list a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .toc-num {
+      font-weight: 800;
+      color: var(--gold);
+      min-width: 30px;
+      flex-shrink: 0;
+    }
+
+    /* 장면 구분 띠 */
+    .act-banner {
+      text-align: center;
+      margin: 46px 0 22px;
+      padding: 18px 20px;
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 2px solid var(--border-strong);
+      color: var(--accent);
+    }
+    .act-banner-sub {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+    .act-banner-title {
+      font-family: "Batang", "Noto Serif KR", "Malgun Gothic", serif;
+      font-size: calc(26px * var(--font-scale));
+      font-weight: 900;
+      margin: 0;
+    }
+
+    /* 장면 카드 */
+    .scene {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 34px 36px 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(27, 32, 41, 0.04);
+      scroll-margin-top: 76px;
+    }
+    .scene-header {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .scene-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .scene-num {
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .scene-act {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+    }
+    .act-발단 { color: var(--act-intro); }
+    .act-전개 { color: var(--act-dev); }
+    .act-절정 { color: var(--act-climax); }
+    .act-결말 { color: var(--act-end); }
+    .scene-title {
+      margin: 0;
+      font-family: "Batang", "Noto Serif KR", "Malgun Gothic", serif;
+      font-size: calc(25px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .scene-body p {
+      margin: 0 0 18px;
+      text-indent: 0.7em;
+      font-size: calc(19.5px * var(--font-scale));
+      line-height: 1.98;
+      color: var(--ink);
+    }
+    .scene-body p:last-child {
+      margin-bottom: 0;
+    }
+    .scene-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .scene-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .scene-nav a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .scene-nav .spacer {
+      min-width: 84px;
+    }
+
+    /* 맺음말 */
+    .summary-box p {
+      margin: 0 0 16px;
+      font-size: calc(18.5px * var(--font-scale));
+      line-height: 1.95;
+    }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .book-footer {
+      text-align: center;
+      margin-top: 34px;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 680px) {
+      .cover-inner { padding: 36px 20px 32px; }
+      .panel { padding: 22px 18px; }
+      .scene { padding: 24px 20px 20px; }
+      .char-grid, .toc-list { grid-template-columns: 1fr; }
+      .scene-body p { text-indent: 0; }
+    }
+    @media print {
+      .topbar, .progress-bar, .scene-nav, .cover-actions { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 12pt !important; line-height: 1.85 !important; }
+      .container { max-width: 100%; padding: 0; }
+      .cover, .panel, .scene { box-shadow: none; border-color: #bbb; break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-title" href="#top">가호 — 이야기 책</a>
+      <div class="topbar-controls">
+        <a class="nav-pill" href="#characters">등장인물</a>
+        <a class="nav-pill" href="#toc">목차</a>
+        <a class="nav-pill" href="#epilogue">전체 요약</a>
+        <button class="ctrl-btn active" type="button" onclick="setFontScale(1, this)">가 보통</button>
+        <button class="ctrl-btn" type="button" onclick="setFontScale(1.15, this)">가 크게</button>
+        <button class="ctrl-btn" type="button" onclick="setFontScale(1.3, this)">가 아주 크게</button>
+        <button class="ctrl-btn" type="button" id="themeBtn" onclick="toggleTheme()">밤 읽기</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- 표지 -->
+    <section class="cover">
+      <div class="cover-inner">
+        <div class="cover-badge">글로만 읽는 30장면 이야기 책</div>
+        <div class="cover-orig">夏帆 — The Tale of KAHO</div>
+        <h1>가호</h1>
+        <div class="cover-author">무라카미 하루키 지음 · 문학동네 (2026)</div>
+        <div class="cover-divider"></div>
+        <p class="cover-desc">
+          타인의 시선과 오래된 가족의 그늘을 지나, 비로소 자기 삶의 한가운데에 서게 된 스물여섯 살 그림책 작가 가호의 성장과 회복의 여정입니다.<br>
+          그림 없이 편안한 활자와 넓은 여백만으로, 천천히 책장을 넘기듯 끝까지 읽으실 수 있도록 30장면 · 장면마다 20문장(모두 600문장)으로 정성껏 엮었습니다.
+        </p>
+        <div class="cover-meta">
+          <span>전체 30장면</span>
+          <span>장면마다 정확히 20문장</span>
+          <span>총 600문장</span>
+          <span>원작 대비 약 1/10 재구성 요약</span>
+        </div>
+        <div class="cover-actions">
+          <a class="btn-primary" href="#scene-1">1장면부터 읽기</a>
+          <a class="btn-secondary" href="#toc">목차 살펴보기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 등장인물 -->
+    <section class="panel" id="characters">
+      <h2 class="panel-title">
+        <span>등장인물 소개</span>
+        <span class="panel-note">이야기를 읽기 전에 가볍게 훑어보세요</span>
+      </h2>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-name">가호</div>
+          <div class="char-role">주인공 · 스물여섯 살 그림책 작가</div>
+          <p class="char-desc">조용하고 사려 깊은 여성입니다. 낯선 소개팅 자리의 무례한 한마디를 계기로 현실과 환상이 겹치는 모험에 들어서며, 자기만의 이야기를 써 내려가는 어른으로 성장합니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">어머니</div>
+          <div class="char-role">가호의 어머니 · 오십 대 후반</div>
+          <p class="char-desc">단정하고 절제된 태도 속에 오래된 불안과 쓸쓸함을 품은 인물입니다. 가호와 서늘한 거리를 두어 왔지만, 기이한 존재인 흰개미 여왕에게 잠식당할 위기에 놓입니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">개미핥기 부부</div>
+          <div class="char-role">브라질에서 온 신비로운 수호자</div>
+          <p class="char-desc">꿈과 현실의 경계에 나타나 가호에게 무사시사카이로 이사하라고 권하는 온화하고 지혜로운 한 쌍입니다. 마루 밑에서 가호를 지켜보며 중요한 선택의 순간마다 조언을 건넵니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">사하라</div>
+          <div class="char-role">소개팅 상대 · 오토바이 남자</div>
+          <p class="char-desc">서늘하고 속내를 읽기 어려운 남성입니다. 첫 만남에서 충격적인 말을 던져 가호의 일상에 첫 균열을 일으키고, 훗날 수수께끼 같은 신호를 남긴 채 떠납니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">신코이와 삼촌</div>
+          <div class="char-role">가호의 멘토 · 예순 초반</div>
+          <p class="char-desc">어릴 적부터 가호의 그림을 따뜻하게 아껴 준 어른입니다. 전화를 통해 ‘좋은 이야기에는 반드시 쓸모가 담겨 있다’는 깊은 통찰을 건네며 가호의 마음을 밝혀 줍니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">흰개미 여왕</div>
+          <div class="char-role">어머니를 잠식한 환상의 그림자</div>
+          <p class="char-desc">사람의 마음과 집의 기둥을 조용히 갉아먹어 속을 비우는 기이한 존재입니다. 어머니의 몸과 기대를 빌려 가호의 세계마저 삼키려 하지만, 결국 가호의 단호한 결단 앞에 물러납니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">재규어</div>
+          <div class="char-role">칼 가는 집의 어두운 그림자</div>
+          <p class="char-desc">호박빛 눈동자와 검은 매화 무늬를 지닌 야생의 존재로, 칼 가는 집 주인장의 몸에 깃들어 있었습니다. 가호가 처음으로 두려움을 품은 채 맞서 통과하는 시험의 대상입니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">그림책 속 고양이</div>
+          <div class="char-role">가호가 그린 초록 눈의 친구</div>
+          <p class="char-desc">하얀 앞발과 맑은 초록빛 눈을 가진 작은 줄무늬 고양이입니다. 가끔 스케치북 밖으로 조용히 걸어 나와 가호의 곁을 지키며 나아갈 길을 비추어 줍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 목차 -->
+    <section class="panel" id="toc">
+      <h2 class="panel-title">
+        <span>차례 (30장면)</span>
+        <span class="panel-note">제목을 누르면 해당 장면으로 바로 이동합니다</span>
+      </h2>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-intro">발단 · 균열이 시작되다 (1~6장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-1"><span class="toc-num">01</span>평범한 스물여섯 살 그림책 작가, 가호</a></li>
+          <li><a href="#scene-2"><span class="toc-num">02</span>무례하고 기이한 소개팅 자리</a></li>
+          <li><a href="#scene-3"><span class="toc-num">03</span>분노 대신 피어오른 낯선 질문</a></li>
+          <li><a href="#scene-4"><span class="toc-num">04</span>어릴 적부터 거리가 있던 어머니</a></li>
+          <li><a href="#scene-5"><span class="toc-num">05</span>신코이와 삼촌의 의미심장한 전화</a></li>
+          <li><a href="#scene-6"><span class="toc-num">06</span>잠결에 찾아온 낯선 방문객의 목소리</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-dev">전개 · 무사시사카이와 낯선 시험들 (7~18장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-7"><span class="toc-num">07</span>브라질에서 온 말하는 개미핥기 부부</a></li>
+          <li><a href="#scene-8"><span class="toc-num">08</span>문명이 끝나는 동네, 무사시사카이로 떠나라</a></li>
+          <li><a href="#scene-9"><span class="toc-num">09</span>낡은 집으로의 이사와 조용한 첫날밤</a></li>
+          <li><a href="#scene-10"><span class="toc-num">10</span>그림책 속 고양이가 건네는 작은 신호</a></li>
+          <li><a href="#scene-11"><span class="toc-num">11</span>마루 밑의 비밀스러운 대화와 경고</a></li>
+          <li><a href="#scene-12"><span class="toc-num">12</span>묵묵히 쇠를 가는 외딴 골목, 칼 가는 집</a></li>
+          <li><a href="#scene-13"><span class="toc-num">13</span>어둠 속에서 마주친 호박빛 눈동자, 재규어</a></li>
+          <li><a href="#scene-14"><span class="toc-num">14</span>흔들리는 경계와 가호에게 주어진 시험</a></li>
+          <li><a href="#scene-15"><span class="toc-num">15</span>칼 가는 집의 밤과 첫 번째 통과의례</a></li>
+          <li><a href="#scene-16"><span class="toc-num">16</span>삼촌이 들려준 ‘좋은 이야기’의 조건</a></li>
+          <li><a href="#scene-17"><span class="toc-num">17</span>오토바이 남자 사하라의 수수께끼 같은 그림자</a></li>
+          <li><a href="#scene-18"><span class="toc-num">18</span>오래된 집의 나무 기둥이 부서지는 소리</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-climax">절정 · 흰개미 여왕과의 대면 (19~25장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-19"><span class="toc-num">19</span>어머니를 집어삼킨 흰개미 여왕의 정체</a></li>
+          <li><a href="#scene-20"><span class="toc-num">20</span>친숙한 얼굴 너머의 서늘한 낯섦</a></li>
+          <li><a href="#scene-21"><span class="toc-num">21</span>마루 밑 개미핥기 부부의 마지막 조언</a></li>
+          <li><a href="#scene-22"><span class="toc-num">22</span>받아들일 것과 단호히 잘라낼 것의 경계</a></li>
+          <li><a href="#scene-23"><span class="toc-num">23</span>그림책의 종이를 넘어 현실로 걸어 나온 용기</a></li>
+          <li><a href="#scene-24"><span class="toc-num">24</span>어머니의 거실, 깊은 밤의 대면</a></li>
+          <li><a href="#scene-25"><span class="toc-num">25</span>보이지 않는 실을 끊어 내는 결정적 순간</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-end">결말 · 홀로서기와 새로운 이야기 (26~30장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-26"><span class="toc-num">26</span>흰개미 여왕이 물러가고 찾아온 고요한 새벽</a></li>
+          <li><a href="#scene-27"><span class="toc-num">27</span>비로소 마주 앉은 모녀의 오래된 침묵</a></li>
+          <li><a href="#scene-28"><span class="toc-num">28</span>홀로서기 끝에 흘러내린 따뜻한 눈물</a></li>
+          <li><a href="#scene-29"><span class="toc-num">29</span>다시 연 작업실 창가와 새로 그리는 그림책</a></li>
+          <li><a href="#scene-30"><span class="toc-num">30</span>나만의 이야기를 써 내려가는 가호의 내일</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 발단 -->
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 1 · 발단</div>
+      <h2 class="act-banner-title">고요한 일상에 찾아온 작은 균열</h2>
+    </div>
+
+    <article class="scene" id="scene-1">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제1장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">평범한 스물여섯 살 그림책 작가, 가호</h3>
+      </header>
+      <div class="scene-body">
+        <p>도쿄의 한적한 주택가 한구석, 오전 햇살이 창틀을 비스듬히 건너오는 작은 방에 가호가 앉아 있었습니다. 가호는 이제 막 세상에 발을 디딘 스물여섯 살의 그림책 작가였습니다. 책상 위에는 끝을 뾰족하게 깎은 색연필과 물이 맑게 담긴 유리병, 그리고 아직 색을 다 입히지 못한 스케치북이 나란히 놓여 있었습니다. 그녀는 거창한 성공을 꿈꾸거나 남들의 부러움을 사려 애쓰는 사람이 아니었습니다. 그저 조용한 음악을 틀어 놓고, 종이 위에 작은 숲과 고양이를 그려 넣는 하루를 소중하게 여겼습니다.</p>
+        <p>가호는 스스로가 특별히 아름답지도, 그렇다고 남들보다 크게 모자라지도 않은 평범한 사람이라고 생각하며 살아왔습니다. 아침에 눈을 떠 창문을 열고, 따뜻한 홍차 한 잔을 내려 마시며, 어제 멈춘 그림의 다음 장면을 떠올리는 것이 그녀의 소박한 의식이었습니다. 바깥세상은 늘 빠르게 돌아갔지만 가호의 방 안에서는 물감이 종이에 스며드는 속도만큼이나 느긋한 시간이 흘렀습니다. 어쩌면 그녀는 누구와도 깊이 부딪치지 않으려는 듯 적절한 거리 뒤에 조용히 몸을 숨기고 있었는지도 모릅니다. 세상이 던지는 날카로운 말들은 아직 그 투명한 울타리 바깥을 맴돌 뿐이었습니다.</p>
+        <p>그래도 가호의 손끝에서 태어난 그림 속 세상만큼은 늘 생생하고 따뜻했습니다. 초록빛 눈을 반짝이는 작은 고양이, 바람에 흔들리는 낮은 언덕, 말없이 걸어가는 그림자 같은 존재들이 종이 위에서 살아 숨 쉬었습니다. 그녀는 종종 자신이 그림을 그리는 것인지, 아니면 이미 어디엔가 존재하는 이야기를 옮겨 적는 것인지 헷갈리곤 했습니다. 그 무렵까지 가호는 자신의 이름이 적힌 작은 그림책들을 빼면 세상에 남길 것이 별로 없다고 믿었습니다. 바로 그 평온하고 고요한 계절의 한복판에서, 누구도 예상하지 못한 낯선 균열이 조용히 다가오고 있었습니다.</p>
+        <p>그 균열은 천둥이나 지진처럼 요란한 소리를 내며 찾아오지 않았습니다. 지인의 가벼운 권유로 나가게 된 평범한 주말 오후의 소개팅 약속 한 건이 그 시작이었습니다. 가호는 그날 아침에도 여느 때와 다름없이 단정한 오트밀색 가디건을 챙겨 입고 현관 거울 앞에 섰습니다. 별다른 기대도, 큰 걱정도 없이 그저 잠깐 차 한 잔 마시고 돌아올 요량이었습니다. 하지만 닫히는 현관문 소리 너머로, 그녀가 오랫동안 지켜 온 조용한 세계는 다시는 예전과 같을 수 없는 길로 접어들고 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <span class="spacer"></span>
+        <a href="#toc">목차</a>
+        <a href="#scene-2">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-2">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제2장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">무례하고 기이한 소개팅 자리</h3>
+      </header>
+      <div class="scene-body">
+        <p>창가로 늦은 오후의 햇빛이 길게 기울어 들어오는 조용한 찻집에서 가호는 그 남자를 처음 만났습니다. 지인이 소개해 준 사하라는 서른 후반쯤으로 보이는 인상이었고, 짙은 잿빛 외투를 벗어 의자 등받이에 반듯하게 걸어 두었습니다. 그의 얼굴은 단정했지만 눈빛 어딘가에는 속내를 쉽게 읽을 수 없는 서늘한 그림자가 드리워져 있었습니다. 테이블 위에는 하얀 도자기 찻잔 두 개와 얇게 저민 과일이 올라간 접시가 가지런히 놓여 있었습니다. 처음 몇 분 동안은 날씨나 동네 이야기 같은 무난하고 의례적인 말들이 조심스럽게 오갔습니다.</p>
+        <p>그러나 찻잎의 향이 채 식기도 전에, 사하라는 아무런 예고도 없이 숟가락을 내려놓고 가호를 똑바로 바라보았습니다. 찻집 안의 잔잔한 음악 소리가 순간 멀리 물러난 듯 테이블 주위가 싸늘하게 가라앉았습니다. 남자의 입에서 흘러나온 말은 평범한 사람의 상식으로는 도저히 이해하기 힘든 것이었습니다. 그는 나직하고도 차분한 목소리로, 솔직히 당신처럼 못생긴 상대는 난생처음 본다고 말했습니다. 화를 내거나 비웃는 기색조차 없이, 그저 창밖의 비 구름을 전하듯 담담하고 기묘한 말투였습니다.</p>
+        <p>순간 시간이 얇은 유리판처럼 딱 멈춰 선 것만 같았습니다. 옆 자리에서 나지막이 웃던 손님들의 목소리도, 바리스타가 커피를 내리는 소리도 까마득한 곳에서 들려오는 메아리처럼 흩어졌습니다. 가호는 얼어붙은 듯 찻잔을 감싼 손가락에 힘을 주지도, 빼지도 못한 채 남자의 눈동자를 가만히 응시했습니다. 평생 누구에게서도 들어 본 적 없는 모욕이었고, 당장 자리를 박차고 일어나도 전혀 이상할 것이 없는 상황이었습니다. 얼굴이 화끈거릴 법도 했지만, 뜻밖에도 가호의 마음속에서 먼저 고개를 든 것은 뜨거운 분노가 아니었습니다.</p>
+        <p>그녀는 마주 앉은 남자의 미간과 무표정한 입술을 바라보며 알 수 없는 기이한 위화감을 느꼈습니다. 저 사람은 단순한 무례함으로 상처를 주려는 것 같으면서도, 동시에 무언가 엉뚱하고 오래된 비밀을 흘린 듯 보였습니다. 사하라는 짧은 침묵을 남긴 뒤 찻값을 테이블 모서리에 조용히 올려놓고, 뒤도 돌아보지 않은 채 찻집 문을 열고 사라져 버렸습니다. 창밖으로 붉은 노을이 천천히 번져 가고 있었지만 가호는 한동안 그 자리에 앉아 식어 버린 찻물만 내려다보았습니다. 그날 오후의 짧은 말 한마디는 보이지 않는 씨앗처럼 가호의 마음 깊은 곳에 떨어져 조용히 뿌리를 내리기 시작했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-1">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-3">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-3">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제3장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">분노 대신 피어오른 낯선 질문</h3>
+      </header>
+      <div class="scene-body">
+        <p>집으로 돌아오는 전철 안에서도 가호의 귓가에는 그 남자의 담담한 목소리가 자꾸만 맴돌았습니다. 차창 밖으로는 해 질 녘 도쿄의 불빛들이 하나둘 켜지며 어두운 강물처럼 흘러가고 있었습니다. 손잡이를 잡은 가호의 손끝이 조금 떨렸지만, 그 떨림이 억울함 때문인지 호기심 때문인지 그녀 스스로도 알기 어려웠습니다. 보통 사람이라면 친구에게 전화를 걸어 실컷 욕을 하거나, 집에 돌아와 이불을 뒤집어쓰고 울음을 터뜨렸을 것입니다. 하지만 가호는 전철 유리창에 비친 자기 얼굴을 오래도록 가만히 들여다보았습니다.</p>
+        <p>유리 속의 얼굴은 어제와 똑같이 단정하고 평범한 스물여섯 살 여자의 모습이었습니다. 특별히 뛰어나지는 않더라도 남에게 혐오감을 줄 만한 기묘한 구석은 어디에도 보이지 않았습니다. 바로 그 사실이 가호를 더 깊은 생각 속으로 끌어당겼습니다. 그렇다면 사하라라는 남자는 대체 무엇을 보았으며, 왜 하필 그런 말을 골라 나에게 건넨 것일까 하는 의문이 꼬리를 물었습니다. 그 말은 거울이 아니라, 어쩌면 보이지 않는 문을 두드리는 낯선 암호처럼 느껴졌습니다.</p>
+        <p>방에 돌아온 가호는 불도 켜지 않은 채 어스름한 푸른빛 속에 가만히 걸터앉았습니다. 외투를 벗어 의자에 걸어 두니, 방 안에는 낡은 시계의 초침 소리만이 또렷하게 울렸습니다. 그동안 그녀는 자신의 외모나 타인의 시선을 한 번도 삶의 중심으로 데려와 본 적이 없었습니다. 그런데 낯선 남자의 한마디가 스치고 지나간 자리에, 비로소 ‘나는 어떤 사람인가’라는 낯선 물음표가 떠올랐습니다. 누군가에게 미움받거나 오해받는 것을 피해 조심스럽게 지켜 온 마음의 담장에 작은 금이 간 것입니다.</p>
+        <p>가호는 조심스럽게 탁자 위 스탠드를 켜고 스케치북을 펼쳤습니다. 연필을 쥐어 보았지만, 그날 밤에는 귀여운 숲속 동물이나 평화로운 풍경이 쉽게 그려지지 않았습니다. 대신 종이 한가운데에 짙은 그림자 하나와, 그 그림자를 똑바로 마주 보고 선 작은 여자의 뒷모습이 자연스레 번져 나왔습니다. 두려움이 없는 것은 아니었지만, 그 순간 가호의 마음속에는 물러서고 싶지 않은 묘한 용기가 함께 자라나고 있었습니다. 어쩌면 그날의 찻집은 불행의 시작이 아니라, 오래 잠들어 있던 그녀의 눈이 뜨인 첫 번째 순간이었는지도 모릅니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-2">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-4">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-4">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제4장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">어릴 적부터 거리가 있던 어머니</h3>
+      </header>
+      <div class="scene-body">
+        <p>혼자만의 밤이 깊어 갈수록 가호의 생각은 이상하게도 자연스레 어머니에게로 흘러갔습니다. 가호와 어머니의 관계는 겉으로 보기에 아무런 문제도 없는 단정한 사이처럼 보였습니다. 둘은 큰소리로 다투는 법도 없었고, 명절이나 가끔씩 안부 전화를 나눌 때면 언제나 예의 바른 말투를 지켰습니다. 그러나 그 깍듯한 평온 뒤에는 얇은 유리벽처럼 좀처럼 건너갈 수 없는 서늘한 거리가 늘 놓여 있었습니다. 어릴 적부터 어머니는 가호가 그림을 그리는 것보다 안정적이고 번듯한 길, 예컨대 의사 같은 직업을 갖기를 은근히 바랐습니다.</p>
+        <p>어머니는 가호의 스케치북을 찢거나 거칠게 꾸짖은 적은 없었습니다. 그 대신 짧은 한숨과 조용히 닫히는 방문 소리, 그리고 다른 아이들의 소식을 전하는 담담한 어조로 기대의 무게를 건넸습니다. 어린 가호는 어머니의 마음을 어지럽히지 않기 위해 늘 목소리를 낮추고, 슬프거나 화가 나도 먼저 고개를 숙이는 법을 배웠습니다. 그래서 두 사람이 마주 앉은 식탁에는 언제나 따뜻한 국과 반찬이 올라와 있었지만, 진짜 속마음이 오가는 일은 거의 없었습니다. 가호는 그런 관계를 그저 어른스러운 모녀의 거리라고 믿으며 스물여섯 해를 지나왔습니다.</p>
+        <p>그런데 그날 밤, 서랍 속에서 낡은 가족사진을 꺼내 본 가호는 가슴 한구석이 서늘해지는 것을 느꼈습니다. 사진 속 어머니는 꼿꼿하고 단아한 자세로 미소 짓고 있었지만, 눈빛은 어딘가 먼 허공을 바라보는 듯 공허했습니다. 옆에 선 어린 가호 역시 카메라를 향해 얌전히 웃고 있었으나, 두 사람의 어깨 사이에는 설명할 수 없는 빈틈이 선명하게 남아 있었습니다. 문득 사하라가 건넨 무례한 말투와 어머니의 조용하고 절제된 시선이 어딘가 닮아 있다는 기묘한 생각이 스쳐 지나갔습니다. 왜 그런 연결이 떠올랐는지는 아직 알 수 없었지만, 마음속의 오래된 서랍 하나가 끼익 소리를 내며 열리는 기분이었습니다.</p>
+        <p>가호는 오래된 사진을 조심스럽게 제자리에 넣고 방 안을 천천히 둘러보았습니다. 지금껏 그녀는 부모로부터 멀어져 혼자 살기만 하면 자연스럽게 자유로워질 줄 알았습니다. 하지만 몸의 거리를 벌려 놓았을 뿐, 어머니가 건넨 보이지 않는 눈빛은 여전히 가호의 작은 방 안까지 길게 드리워져 있었습니다. 이따금 걸려 오는 어머니의 전화 한 통에도, 가호는 저도 모르게 허리를 곧게 펴고 착한 딸의 목소리로 돌아가곤 했습니다. 그 얇고 투명한 거리가 머지않아 거대한 환상의 폭풍으로 번지리라는 것을, 그날 밤의 가호는 아직 짐작조차 하지 못했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-3">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-5">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-5">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제5장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">신코이와 삼촌의 의미심장한 전화</h3>
+      </header>
+      <div class="scene-body">
+        <p>다음 날 저녁, 어스름한 빗방울이 유리창을 톡톡 두드릴 무렵 가호의 전화기가 길게 울렸습니다. 화면에 뜬 이름은 도쿄 동쪽 신코이와에 홀로 살고 있는 삼촌이었습니다. 삼촌은 어릴 적부터 바쁜 부모를 대신해 가호의 그림을 가장 먼저 칭찬해 주던, 부드럽고 조금 쓸쓸한 인상의 어른이었습니다. 오래간만에 들려오는 삼촌의 낮은 목소리는 빗소리와 섞여 평소보다 더 차분하고 멀게 느껴졌습니다. 가호는 반가운 마음에 별일 없으시냐고 물었지만, 삼촌은 한동안 수화기 너머로 천천히 숨만 골랐습니다.</p>
+        <p>잠시 뒤 삼촌은 뜻밖에도 가호에게 요즘 밤에 이상한 꿈을 꾸지 않느냐고, 혹은 집 주변에 낯선 손님이 찾아오지 않았느냐고 조용히 물었습니다. 가호가 놀라 소개팅 자리에서 있었던 일을 털어놓지 않았음에도, 삼촌은 마치 무언가를 이미 짐작하고 있다는 듯한 태도였습니다. 그는 가호의 말을 차분히 듣더니, 세상의 어떤 일은 이유 없이 불쑥 찾아와 우리의 자리를 흔들어 놓기도 한다고 말했습니다. 그러고는 갑자기 오래된 철학자의 말을 빌려, 진짜 좋은 이야기에는 반드시 어떤 쓸모가 담겨 있다는 수수께끼 같은 문장을 건넸습니다. 당장 이해하려 애쓰지 말고, 그저 마음에 잘 접어 두라고 삼촌은 따뜻하지만 진지하게 덧붙였습니다.</p>
+        <p>가호는 수화기를 귀에 댄 채 창밖의 젖은 가로등을 멍하니 바라보았습니다. 빗방울이 유리 위를 미끄러질 때마다 노란 불빛이 가늘고 긴 줄처럼 번졌다 사라졌습니다. 삼촌은 예전부터 세상의 숨겨진 결을 먼저 알아차리는 사람 같았지만, 오늘의 목소리에는 남다른 염려가 배어 있었습니다. 그는 혹시 누군가 너에게 멀리 이사하라고 하거나 낯선 심부름을 부탁하더라도, 무작정 겁먹지 말고 스스로 옳은지 아닌지 가려 보라고 당부했습니다. 이야기를 끝내며 삼촌은 조용히, 이제부터는 네가 어른으로서 네 이야기의 한가운데에 설 차례라고 말했습니다.</p>
+        <p>전화가 끊어진 뒤에도 방 안에는 수화기 너머의 온기와 알 수 없는 긴장감이 나란히 남았습니다. 가호는 책상 위에 놓인 작은 메모지에 삼촌이 들려준 ‘좋은 이야기’라는 말을 가만히 적어 보려다가 이내 연필을 내려놓았습니다. 글자로 적는 순간 그 말이 지닌 살아 있는 울림이 사라질 것만 같았기 때문입니다. 빗소리는 점점 더 깊어졌고, 창문 틈으로 스며든 저녁 공기는 계절이 바뀐 듯 서늘했습니다. 가호는 일찍 불을 끄고 이불 속으로 들어갔지만, 그날 밤 그녀를 기다리고 있는 것은 평범한 잠이 아니었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-4">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-6">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-6">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제6장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">잠결에 찾아온 낯선 방문객의 목소리</h3>
+      </header>
+      <div class="scene-body">
+        <p>새벽 두 시 무렵, 빗소리가 잦아든 고요한 어둠 속에서 가호는 누군가 자신의 이름을 나지막이 부르는 소리에 눈을 떴습니다. 꿈인지 현실인지 가늠하기 어려울 만큼 방안은 짙고 부드러운 푸른 그림자로 가득 차 있었습니다. 커튼 틈으로 흘러든 희미한 달빛이 마루 바닥에 가느다란 강물처럼 길게 누워 있었습니다. 처음에는 바람에 창틀이 흔들리는 소리인가 싶었지만, 분명 낮고 정중한 목소리가 다시 한 번 가호의 이름을 불렀습니다. 신기하게도 그녀의 심장은 크게 뛰지 않았고, 오히려 오래된 숲에 들어온 것처럼 고요하고 선명한 기분이 들었습니다.</p>
+        <p>소리가 들려온 곳은 방 한구석, 달빛이 닿지 않는 낡은 나무 마루 쪽이었습니다. 가호가 조심스럽게 상체를 일으키고 두 눈을 가늘게 뜨자, 어둠의 윤곽이 천천히 움직이기 시작했습니다. 그곳에는 사람보다 낮고 길쭉한 실루엣 둘이 나란히 서서 가호를 차분하게 올려다보고 있었습니다. 처음에는 자기가 밤낮없이 그리던 그림책 속 동물들이 꿈속에서 걸어 나온 줄 알았습니다. 하지만 마루 바닥을 스치는 발톱 소리와 규칙적인 숨결은 도저히 꿈이라고 우길 수 없을 만큼 또렷했습니다.</p>
+        <p>방문이 굳게 잠겨 있는데도 그 낯선 손님들은 이미 이 방 안에 편안히 자리 잡고 있었습니다. 두 쌍의 온화하고 맑은 눈동자가 어스름한 달빛을 받아 잔잔한 별처럼 반짝였습니다. 가호는 이불 끝을 손가락으로 꼭 쥔 채, 당신들은 누구이며 어떻게 내 방에 들어왔느냐고 작은 목소리로 물었습니다. 그러자 왼쪽에 선 존재가 길고 우아한 주둥이를 가볍게 기울이며 정중한 어조로 대답을 건넸습니다. 우리는 먼 남쪽 대륙의 바람을 타고 건너온 개미핥기 부부이며, 이제 곧 시작될 긴 이야기를 위해 너를 찾아왔다는 말이었습니다.</p>
+        <p>가호는 잠시 숨을 멈춘 채 자신이 열병을 앓고 있는지 확인하려 이마에 손을 짚어 보았습니다. 그러나 이마는 차갑고 맑았고, 방 안의 냄새도 평소와 똑같은 나무와 종이와 물감 향기뿐이었습니다. 사하라의 이상한 말, 삼촌의 의미심장한 경고, 그리고 지금 눈앞에 나타난 두 마리의 개미핥기가 한 줄의 실로 이어지는 느낌이 들었습니다. 이제는 눈을 감아도 이 낯선 손님들을 지워 낼 수 없다는 사실을 가호는 조용히 직감했습니다. 그렇게 평범한 그림책 작가 가호의 조용한 일상은, 현실의 문턱을 넘어 기묘하고 깊은 모험의 세계로 첫발을 내디뎠습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-5">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-7">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <!-- 전개 -->
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 2 · 전개</div>
+      <h2 class="act-banner-title">무사시사카이와 낯선 시험들</h2>
+    </div>
+
+    <article class="scene" id="scene-7">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제7장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">브라질에서 온 말하는 개미핥기 부부</h3>
+      </header>
+      <div class="scene-body">
+        <p>가호가 작은 거실 스탠드를 켜자, 부드러운 호박색 불빛 아래 두 마리의 큰개미핥기가 선명하게 모습을 드러냈습니다. 짙은 흑갈색과 크림색 털이 깃발처럼 우아하게 흐르고, 풍성한 꼬리는 조용한 방바닥을 가볍게 쓸고 있었습니다. 두려움을 주기는커녕, 오래된 동화책에서 방금 걸어 나온 점잖은 노부부 같은 풍모였습니다. 개미핥기 남편은 앞발을 공손히 모으며, 먼 브라질 아마존의 붉은 흙을 떠나 긴 바다를 건너왔다고 천천히 소개했습니다. 아내 개미핥기는 맑은 눈을 깜빡이며, 갑작스럽게 놀라게 해서 미안하지만 꼭 전해야 할 소식이 있다고 다정하게 덧붙였습니다.</p>
+        <p>가호는 부엌에서 따뜻한 물 두 잔을 떠 와야 할지, 아니면 그냥 서 있어야 할지 몰라 어정쩡하게 웃었습니다. 그 모습을 본 개미핥기 부부는 괜찮다며, 우리는 물 대신 고요한 밤공기와 진실한 대화를 좋아한다고 말했습니다. 그들은 목소리를 낮추어, 지금 도쿄의 땅 밑과 사람들의 오래된 기억 속으로 어두운 존재들이 천천히 스며들고 있다고 들려주었습니다. 특히 빛이 잘 닿지 않는 오래된 나무 기둥들 사이로, 모든 것을 조용히 갉아먹어 속을 비우는 무언가가 깨어나고 있다는 것이었습니다. 가호의 머릿속에 문득 알 수 없는 서늘함이 스쳤지만, 개미핥기 부부의 목소리는 여전히 따뜻하고 침착했습니다.</p>
+        <p>부부는 이 기이한 소동이 멀리 있는 다른 사람의 이야기가 아니라, 바로 가호 자신의 세계에서 시작된 일이라고 똑바로 일러 주었습니다. 찻집에서 만난 남자가 던진 알 수 없는 말도 결국 그 문이 열리면서 새어 나온 작은 조각이라는 설명이었습니다. 가호는 아직 모든 것을 이해할 수 없었지만, 이상하게도 그들의 말이 거짓이 아니라는 확신이 들었습니다. 평소에 누구보다 차분하게 그림을 그리던 자신의 성격이 이럴 때는 도리어 큰 힘이 되어 주었습니다. 그녀는 허리를 곧게 세우고 개미핥기 부부 맞은편에 조용히 자리를 잡았습니다.</p>
+        <p>두 존재는 고개를 살짝 끄덕이며 가호의 침착한 태도가 마음에 든다고 말했습니다. 그리고는 이 방이 지금 있는 곳에서는 곧 다가올 폭풍을 막아 내기에도, 진실을 마주하기에도 적합하지 않다고 조용히 짚어 주었습니다. 새로운 집과 새로운 마루 밑, 그리고 도시의 가장자리로 발걸음을 옮겨야 할 때가 왔다는 말이었습니다. 가호는 창밖으로 희미하게 푸르러 가는 새벽 하늘을 바라보며, 자신의 평온했던 스물여섯 해가 아주 다른 국면으로 접어들었음을 받아들였습니다. 방 안의 찻주전자는 식어 있었지만, 그녀의 마음속에는 낯설고도 또렷한 불빛 하나가 조용히 켜졌습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-6">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-8">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-8">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제8장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">문명이 끝나는 동네, 무사시사카이로 떠나라</h3>
+      </header>
+      <div class="scene-body">
+        <p>개미핥기 부부가 가호에게 일러 준 새로운 거처는 도쿄 서쪽 외곽에 자리한 조용한 동네, 무사시사카이였습니다. 가호는 이튿날 아침 지도 앱을 펼쳐 들고 그 이름을 가만히 따라 읽어 보았습니다. 중심가의 화려한 건물들과 멀지 않으면서도, 서쪽으로 조금만 벗어나면 넓은 나무 숲과 낮은 주택들이 이어지는 낯선 경계였습니다. 문득 예전에 삼촌이 농담처럼 그 동네를 두고 ‘문명이 끝나는 곳’이라고 불렀던 기억이 떠올랐습니다. 그 말이 새삼스레 떠올라 가호는 창가에 기대어 작은 미소와 함께 깊은 숨을 내쉬었습니다.</p>
+        <p>어쩌면 그럴듯한 이유 하나 없이 낯선 동네로 이사를 결심하는 일은 어리석은 선택처럼 보일지도 몰랐습니다. 부동산 계약서와 이삿짐 상자, 새로 익혀야 할 전철 노선까지 현실적인 번거로움이 한두 가지가 아니었습니다. 하지만 가호의 발걸음을 이끌어 준 것은 막연한 호기심만은 아니었습니다. 지금의 방에 그대로 머물러 있으면, 찻집에서 시작된 그 서늘한 물음표가 온 집 안을 가득 채워 숨이 막힐 것만 같았습니다. 어딘가 바람이 잘 통하고, 흙냄새와 오래된 나무 냄새가 남아 있는 곳으로 가야 비로소 다음 페이지를 넘길 수 있을 것 같았습니다.</p>
+        <p>주말 오전, 가호는 천 가방에 수첩 하나만 챙겨 들고 무사시사카이로 향하는 전철에 올랐습니다. 열차가 서쪽으로 달릴수록 창밖의 높은 빌딩들은 점점 낮아지고, 하늘이 차지하는 자리가 한결 넓어졌습니다. 역에서 내려 조용한 골목길을 걷자 오래된 벚나무와 이끼 낀 담장, 작고 소박한 가게들이 차례로 모습을 드러냈습니다. 바람에는 도심에서는 맡기 힘든 부드러운 흙빛 냄새와 햇빛에 마른 낙엽 향이 섞여 있었습니다. 가호는 그 순간 이상할 만큼 낯설지 않고, 오히려 오래전부터 자신을 기다리고 있던 동네처럼 편안한 기분을 느꼈습니다.</p>
+        <p>골목 끝 막다른 길목에 다다르자, 오래된 목조 주택 한 채가 조용한 마당을 품고 서 있었습니다. 빛바랜 나무 대문 너머로 커다란 마당나무가 늦가을 햇살을 잔잔히 걸러 내어 마루 위에 내려놓고 있었습니다. 이상하게도 가호가 대문 앞에 멈춰 서자마자, 닫혀 있던 마음속 어딘가에서 가벼운 종소리 같은 것이 울렸습니다. 부동산 안내판의 번호로 전화를 걸어 집을 둘러보러 들어가니, 낡은 나무 마루는 부드러운 발자국 소리를 내며 그녀를 반겨 주었습니다. 가호는 그날 해가 지기도 전에, 망설임 없이 그 오래된 마당 있는 집으로 이사하기로 마음을 정했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-7">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-9">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-9">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제9장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">낡은 집으로의 이사와 조용한 첫날밤</h3>
+      </header>
+      <div class="scene-body">
+        <p>며칠 뒤 흐린 오후, 작은 트럭 한 대가 무사시사카이의 조용한 골목 끝에 멈춰 섰습니다. 가호의 이삿짐은 스물여섯 살 그림책 작가답게 소박하고 단출했습니다. 책상과 낮은 침대, 색연필과 물감 상자, 그리고 몇 년 동안 모아 온 낡은 그림책 상자 대여섯 개가 전부였습니다. 짐을 나르는 사람들이 돌아가고 마당이 다시 고요해지자, 집 안에는 오래된 삼나무 냄새와 새로운 먼지 냄새가 포근하게 뒤섞였습니다. 가호는 빗자루를 들어 마루 위의 마른 낙엽과 먼지를 천천히 쓸어 내며 새 집과의 첫인사를 나누었습니다.</p>
+        <p>해가 기울어 창밖의 나뭇잎들이 짙은 회청색 그림자로 변할 즈음, 가호는 창가에 작은 작업 책상을 자리 잡았습니다. 좁지만 아늑한 마당이 내려다보이는 그 자리는 그림을 그리기에 더없이 알맞은 위치였습니다. 부엌에서는 새로 산 작은 주전자가 맑은 김을 내뿜으며 보글보글 끓어올랐습니다. 종이 상자에서 꺼낸 컵에 따뜻한 보리차를 따르니, 낯선 집 특유의 차가운 기운이 금세 온기로 바뀌어 갔습니다. 가호는 툇마루에 걸터앉아 두 손을 컵에 댄 채, 어두워지는 마당 끝의 덤불을 조용히 바라보았습니다.</p>
+        <p>그런데 밤이 깊어 불을 줄이고 누우려던 참에, 발밑의 두꺼운 나무 마루 아래에서 아주 미세하고 규칙적인 움직임이 전해졌습니다. 쥐나 바람 소리라고 하기에는 너무 차분하고 조용한 발걸음 소리였습니다. 가호가 숨을 죽이고 귀를 기울이자, 마루 틈새를 따라 나직하고 점잖은 속삭임이 기분 좋게 울려 퍼졌습니다. 잘 도착했느냐고, 여행이 고되지는 않았느냐고 묻는 그 익숙한 목소리는 분명 개미핥기 부부의 것이었습니다. 가호는 놀라는 대신 작게 웃음을 터뜨리며, 이제 이 집의 진짜 이웃과 함께 살게 되었음을 실감했습니다.</p>
+        <p>그들은 마루 밑의 어두운 흙바닥이 습하지 않고 조용해서 아주 마음에 든다고 덧붙였습니다. 바깥의 시선이 닿지 않는 이 곳에서 당분간 너의 곁을 지키며 필요한 순간마다 길을 일러 주겠다는 약속이었습니다. 가호는 천장의 오래된 나뭇결을 올려다보며, 왜인지 오래전부터 누군가 이 집을 자기 몫으로 남겨 둔 것만 같은 신기한 안도감을 느꼈습니다. 낯선 동네에서의 첫날밤이었지만, 이상하게도 몇 해 만에 가장 깊고 편안한 잠이 그녀에게 찾아왔습니다. 마당나무 사이로 부는 밤바람은 그녀의 새 방을 조용히 감싸며 다가올 긴 이야기의 막을 열어 주었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-8">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-10">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-10">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제10장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">그림책 속 고양이가 건네는 작은 신호</h3>
+      </header>
+      <div class="scene-body">
+        <p>새 집에서 맞은 첫 주말 아침, 가호는 마루로 쏟아져 들어오는 맑은 햇빛을 받으며 오래간만에 스케치북을 펼쳤습니다. 종이를 넘기자 그동안 그려 두었던 작은 주인공, 하얀 앞발과 맑은 초록빛 눈을 지닌 그림책 속 고양이가 그녀를 반겨 주었습니다. 가호는 그 고양이를 볼 때마다 어쩐지 오래전부터 함께 살아온 비밀 친구를 마주하는 기분이 들곤 했습니다. 그런데 이상한 일이 벌어진 것은 가호가 잠깐 붓을 씻으러 부엌에 다녀온 바로 그 짧은 사이였습니다. 다시 책상으로 돌아와 보니, 막 그려 두었던 페이지 속의 고양이가 서 있던 자리가 감쪽같이 비어 있었던 것입니다.</p>
+        <p>가호는 눈을 비비며 종이 가까이 얼굴을 들이밀어 보았습니다. 물감이 덜 마른 배경의 연두빛 풀밭과 작은 나무 그루터기는 그대로인데, 오직 고양이 한 마리만 종이 밖으로 빠져나간 듯 흔적도 없이 사라져 있었습니다. 처음에는 자신이 피곤해서 잘못 보았나 싶어 앞뒤 페이지를 모두 넘겨 보았지만 어디에도 고양이는 없었습니다. 바로 그때, 툇마루 모서리 쪽에서 아주 작고 맑은 방울 같은 울음소리가 들려왔습니다. 가호가 천천히 고개를 돌리자, 햇볕이 따스하게 고인 나무 문턱 위에 그 초록빛 눈의 고양이가 얌전히 앉아 꼬리를 흔들고 있었습니다.</p>
+        <p>고양이는 그림책에서 금방 걸어 나온 것처럼 부드러운 수채화빛 윤곽을 은은하게 머금고 있었습니다. 가호는 숨조차 크게 쉬지 못한 채 그 작은 존재를 바라보다가, 어느새 조심스럽게 손을 뻗어 보았습니다. 작은 코끝이 손가락 끝에 닿았을 때, 종이가 아닌 진짜 생명체의 따스하고 보송한 온기가 전해졌습니다. 고양이는 가호의 눈을 똑바로 들여다보며, 마치 두려워하지 말고 앞을 향해 걸어가라고 응원하는 듯 조용히 고개를 끄덕였습니다. 현실과 상상의 경계가 이곳 무사시사카이에서는 종이 한 장처럼 얇게 겹쳐 있다는 것을 가호는 비로소 온몸으로 깨달았습니다.</p>
+        <p>이윽고 고양이는 가호의 발치에 몸을 가볍게 비빈 뒤, 대문 바깥의 좁은 골목 쪽으로 천천히 걸어 나가 멈춰 섰습니다. 그러고는 다시 뒤를 돌아보며, 지금 따라와야 할 길이 저곳에 있다는 듯 맑은 초록 눈을 반짝였습니다. 가호는 잠시 망설였지만, 곧 책상 위의 스케치북을 조심스레 덮고 천 가방과 얇은 겉옷을 챙겼습니다. 이 작은 고양이가 어디로 가는지 따라가 보는 것이 지금 자신이 해야 할 다음 걸음일 것만 같았습니다. 조용한 골목길을 나서는 가호의 발소리 옆에, 그림책 속에서 걸어 나온 작은 발자국이 소리 없이 나란히 이어졌습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-9">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-11">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-11">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제11장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">마루 밑의 비밀스러운 대화와 경고</h3>
+      </header>
+      <div class="scene-body">
+        <p>해 질 녘 고양이를 따라 골목을 한 바퀴 돌아온 가호는, 부엌 구석의 낡은 마루 뚜껑이 아주 조금 열려 있는 것을 보았습니다. 틈새 사이로 은은하고 차분한 흙냄새와 함께 개미핥기 부부의 나직한 목소리가 흘러나오고 있었습니다. 가호가 무릎을 굽혀 틈새 가까이 앉자, 어둠 속에서 두 쌍의 온화한 눈동자가 반짝이며 모습을 드러냈습니다. 부부는 오늘 아침 그림책 속 고양이가 밖으로 나간 일은 결코 우연이 아니라고 조용히 일러 주었습니다. 이제 이 동네의 진짜 모습이 서서히 가호의 눈앞에 열리기 시작했다는 신호라는 설명이었습니다.</p>
+        <p>개미핥기 남편은 길고 부드러운 앞발을 들어 마당 너머 어두운 골목 방향을 가리켰습니다. 저쪽 외딴 길모퉁이에 낡은 기와지붕을 인 ‘칼 가는 집’이 하나 있는데, 그곳을 조심스럽게 찾아가 볼 때가 곧 온다고 말했습니다. 그 집 안에는 쇠를 가는 소리 말고도, 오래전부터 갇혀 있거나 누군가의 몸을 가로채려는 사나운 그림자가 숨어 있다는 것이었습니다. 가호는 그 말이 선뜻 믿기지 않아 어깨를 살짝 움츠렸지만, 곧이어 아내 개미핥기가 더 중요한 이야기를 덧붙였습니다. 지금 네가 마주하려는 모든 위험과 시험은 사실 멀리서 온 낯선 재앙이 아니라고 했습니다.</p>
+        <p>오래된 나무 집의 기둥을 보이지 않게 갉아먹어 끝내 무너뜨리는 것이 바로 흰개미이며, 그 무리를 이끄는 어둠의 중심이 바로 ‘흰개미 여왕’이라고 부부는 낮게 말했습니다. 그 여왕은 겉으로 보기엔 아무렇지도 않은 사람이나 풍경의 모습을 빌려, 서서히 주인의 마음과 자리를 집어삼킨다는 설명이었습니다. 순간 가호의 머릿속에 사하라의 서늘한 눈빛과 어릴 적 어머니의 꼿꼿한 뒷모습이 스치며 숨이 턱 막혀 왔습니다. 설마 그 불길한 이야기가 내가 사랑하고 두려워하는 가족과 이어져 있는 것일까 하는 예감이 가슴을 찔렀습니다. 가호는 마루 틈새를 바라보며 대답을 찾지 못한 채 조용히 입술을 깨물었습니다.</p>
+        <p>개미핥기 부부는 가호가 서두르지 않도록 따뜻한 침묵으로 그녀의 떨리는 숨을 기다려 주었습니다. 그리고는 이 세계는 네가 중심이 되어 움직이는 너 자신의 이야기라고 다시 한 번 힘주어 말했습니다. 밀려드는 무수한 것들 가운데 무엇을 기꺼이 품에 안고 무엇을 단호히 내보낼지 판별하는 일이 바로 네 몫이라는 조언이었습니다. 가호는 마루 뚜껑을 조심스럽게 덮고 일어서며, 이제 도망치는 대신 두 눈을 똑바로 뜨고 이 집의 비밀을 마주하기로 다짐했습니다. 툇마루 너머로 번지는 저녁 안개가 그날따라 유난히 깊고 푸르게 내려앉았습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-10">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-12">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-12">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제12장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">묵묵히 쇠를 가는 외딴 골목, 칼 가는 집</h3>
+      </header>
+      <div class="scene-body">
+        <p>이튿날 오후, 구름이 낮게 깔린 회색 하늘 아래 가호는 개미핥기 부부가 일러 준 외딴 골목으로 발걸음을 옮겼습니다. 사람 발길이 드문 좁은 비탈길을 지나니, 젖은 대나무 울타리 뒤로 낡고 아담한 목조 작업장 하나가 모습을 드러냈습니다. 간판도 화려한 조명도 없었지만, 반쯤 열린 미닫이문 틈으로 규칙적이고 차분한 쇠 갈리는 소리가 들려왔습니다. 스윽, 스윽 하고 숫돌 위를 맴도는 그 소리는 낯설면서도 묘하게 마음을 정돈해 주는 리듬을 지니고 있었습니다. 가호는 잠시 심호흡을 가다듬은 뒤 조심스럽게 문 앞에 서서 작은 소리로 인사를 건넸습니다.</p>
+        <p>작업장 안쪽의 어스름한 불빛 아래에는 마른 체구의 남자 한 명이 허리를 굽힌 채 부엌칼의 날을 정성스레 세우고 있었습니다. 물이 고인 붉은 흙빛 숫돌 위에는 가느다란 물줄기가 흐르고 있었고, 창문으로 들어온 흐린 빛이 날카로운 쇠끝에 은빛으로 맺혔습니다. 남자는 고개를 크게 들지 않은 채, 이곳까지 직접 찾아올 줄 알았다는 듯 담담하고 낮은 목소리로 그녀를 안으로 들였습니다. 벽면에는 크고 작은 칼과 가위, 오래된 나무 자루를 단 연장들이 가지런하게 줄지어 걸려 있었습니다. 기묘한 정적이 감도는 그 작은 방은 마치 시간의 물결에서 떨어져 나온 작은 섬처럼 느껴졌습니다.</p>
+        <p>가호는 주인장의 조용한 손놀림을 지켜보며, 무언가 날카롭고 진실한 것이 이곳에서 조용히 다듬어지고 있다는 기분을 느꼈습니다. 남자는 문득 작업을 멈추고 손을 수건에 닦으며, 무뎌진 날로는 아무것도 온전히 나눌 수 없다고 조용히 말했습니다. 억지로 남을 베려는 칼이 아니라, 썩은 가지와 살아 있는 가지를 바르게 갈라 주는 도구가 필요하다는 뜻이었습니다. 가호는 그 말이 마치 자신의 삶을 향해 던져진 조언 같아 가슴 한구석이 묵직하게 울렸습니다. 지금껏 누구에게도 상처 주기 싫어 모든 날을 둥글게만 감추며 살아왔던 날들이 떠올랐기 때문입니다.</p>
+        <p>그러나 바로 그 순간, 작업장 안쪽 어두운 커튼 너머에서 짐승의 낮고 깊은 숨소리 같은 것이 묵직하게 울렸습니다. 가호의 등줄기를 따라 차가운 바람이 훑고 지나갔고, 주인장의 눈빛도 순식간에 낯설고 팽팽하게 흔들렸습니다. 마치 그의 얌전한 몸속 어딘가에 전혀 다른 사나운 그림자가 조용히 웅크리고 있는 듯한 느낌이었기 때문입니다. 작업장 바닥에 고인 빗물 웅덩이 위로 짙은 황금빛과 검은 무늬가 언뜻 비쳤다가 사라졌습니다. 가호는 뒷걸음질 치고 싶은 본능을 억누르며, 그 낯선 기운의 정체가 무엇인지 또렷하게 응시했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-11">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-13">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-13">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제13장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">어둠 속에서 마주친 호박빛 눈동자, 재규어</h3>
+      </header>
+      <div class="scene-body">
+        <p>며칠 뒤 다시 찾아간 칼 가는 집은 지난번보다 훨씬 깊고 서늘한 어둠에 잠겨 있었습니다. 해는 아직 완전히 넘어가지 않았건만, 작업장 안쪽은 마치 자정이 지난 숲속처럼 먹먹하게 고요했습니다. 가호가 조심스럽게 미닫이문을 열자 숫돌 옆의 주전자도, 오래된 연장들도 모두 차갑게 식어 있었습니다. 그리고 방 구석 가장 짙은 그림자 속에서, 타오르는 불씨 같은 두 개의 호박빛 눈동자가 천천히 가호를 향해 열렸습니다. 숨소리조차 삼켜 버린 정적 속에, 거대한 황금빛 야생 재규어 한 마리가 소리 없이 모습을 드러내고 있었습니다.</p>
+        <p>검은 매화 무늬가 선명하게 찍힌 재규어의 등줄기는 팽팽하게 당겨진 활시위처럼 우아하고도 위험했습니다. 그것은 단순한 야생 동물이 아니라, 주인장의 얌전한 얼굴과 몸을 가로채어 깃든 흉포한 이계의 존재 같았습니다. 가호는 두 다리가 나무 바닥에 못 박힌 듯 굳어 버렸지만, 이상하게도 비명을 지르거나 등을 돌릴 수는 없었습니다. 재규어가 낮게 목울대를 울릴 때마다, 작업장의 오래된 나무 문틀이 미세하게 떨렸습니다. 눈앞의 공기가 너무 팽팽해서 작은 말 한마디만 떨어져도 유리처럼 산산이 깨질 것만 같았습니다.</p>
+        <p>그때 가호의 발치에 조용히 따라와 있던 그림책 속 고양이가 털을 바짝 세우지 않고 낮고 당당한 소리로 울었습니다. 작은 고양이가 두려움을 떨치고 앞장서는 모습을 보며, 가호도 얼어붙어 있던 숨을 길게 내쉬었습니다. 그녀는 재규어의 사나운 발톱 대신, 그 호박빛 눈동자 깊은 곳에 갇혀 있는 외로움과 슬픔을 가만히 들여다보았습니다. 놀랍게도 그 눈빛의 끝자락에는 오랫동안 남의 몸을 빼앗은 채 어둠에 갇혀 있던 지친 기운이 어른거리고 있었습니다. 가호는 자신이 왜 이곳으로 이끌려 왔는지, 그리고 이 존재가 왜 두려움으로 자신을 시험하는지 어렴풋이 깨달았습니다.</p>
+        <p>재규어는 천천히 발을 내디뎌 가호 바로 앞까지 다가왔다가, 아주 가까운 거리에서 조용히 멈춰 섰습니다. 짙은 밤바람과 젖은 흙, 그리고 알 수 없는 옛날의 숲 냄새가 가호의 코끝을 스쳐 지나갔습니다. 가호는 떨리는 손을 뻗는 대신 허리를 펴고 두 발을 단단히 바닥에 디딘 채, 그 압도적인 시선을 피하지 않고 끝까지 마주 보았습니다. 긴 침묵이 흐른 뒤, 재규어의 눈에 번뜩이던 사나운 빛이 아주 조금 누그러지며 어둠 속으로 천천히 물러났습니다. 그날 가호는 두려움을 완전히 없애는 것이 아니라, 두려움을 품은 채 똑바로 서 있는 법을 처음으로 배웠습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-12">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-14">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-14">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제14장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">흔들리는 경계와 가호에게 주어진 시험</h3>
+      </header>
+      <div class="scene-body">
+        <p>칼 가는 집에서 돌아온 뒤로, 무사시사카이의 평화로운 일상은 하루가 다르게 낯설고 아슬아슬하게 흔들렸습니다. 골목을 걸으면 멀리서 흰 가루 같은 것이 바람을 타고 날아오곤 했고, 전봇대 그림자가 평소보다 유난히 길고 구부러져 보였습니다. 밤마다 가호가 그려 둔 그림책 속 나무들의 윤곽이 조금씩 위치를 바꾸는 것 같은 기묘한 일도 벌어졌습니다. 현실의 질서가 조용히 금이 가고, 그 틈 사이로 오래 숨어 있던 진실과 환상이 뒤섞여 흘러나오는 중이었습니다. 가호는 이 모든 혼란이 단순히 무서운 꿈이기를 바라며 두 손을 깍지 끼어 보기도 했습니다.</p>
+        <p>그러나 다음 날 오전, 그녀의 책상 위에는 어디서 왔는지 모를 낡고 작은 목각 상자 하나가 조용히 놓여 있었습니다. 뚜껑을 열자 그 안에는 마른 나무 조각과 함께, 가늘고 하얀 날개가 떨어져 나온 작은 흔적이 담겨 있었습니다. 개미핥기 부부는 마루 밑에서 조용한 숨을 내쉬며, 이제는 흰개미 무리가 집 바깥의 경계를 넘어서려 하고 있다고 알려 주었습니다. 누군가 너를 시험하듯 낯선 심부름과 선택의 순간들을 계속 눈앞에 내밀 것이라는 경고였습니다. 가호는 두 손으로 작은 상자를 감싸 쥐며, 더 이상 예전의 조용한 방관자로 남을 수 없다는 사실을 아프게 받아들였습니다.</p>
+        <p>그날 오후 가호는 오래간만에 거울 앞에 서서, 찻집에서 사하라의 말을 들었던 날처럼 자기 얼굴을 자세히 바라보았습니다. 며칠 사이 그녀의 눈매는 한층 깊어졌고, 입술 끝에는 이전에는 없던 단단한 힘이 은은하게 자리 잡고 있었습니다. 예전에는 누군가 자신을 오해하거나 상처 주는 말을 해도 그저 조용히 물러나며 스스로를 달랬습니다. 하지만 지금 그녀의 앞에는 물러나는 것만으로는 결코 지킬 수 없는 소중한 존재와 진실이 놓여 있었습니다. 스스로 서서 가려내고, 용기를 내어 한 걸음 앞으로 나아가는 것밖에는 다른 길이 보이지 않았습니다.</p>
+        <p>창밖에서는 늦가을 햇살이 기울고, 마당나무의 잎사귀들이 붉고 누런 빛으로 바람에 바스락거렸습니다. 가호는 붓을 들어 흰 종이 위에 짙은 남색 밤하늘을 칠하고, 그 한가운데에 흔들리지 않는 작은 등불 하나를 그려 넣었습니다. 어둠을 없애려 애쓰기보다 그 어둠 속에서 길을 비추는 작은 빛을 스스로 만들어 내겠다는 다짐이었습니다. 종이 위에서 마른 물감 냄새가 잔잔하게 피어오르자, 팽팽했던 가슴의 긴장이 조금씩 차분한 결의로 바뀌어 갔습니다. 이제 그녀는 어떤 시험이 찾아오더라도 두 눈을 감지 않겠다고 조용히 마음속으로 맹세했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-13">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-15">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-15">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제15장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">칼 가는 집의 밤과 첫 번째 통과의례</h3>
+      </header>
+      <div class="scene-body">
+        <p>달빛조차 얇은 구름 뒤에 숨은 늦은 밤, 가호는 개미핥기 부부의 인도를 받으며 다시 외딴 칼 가는 집을 찾았습니다. 이번에는 두려움에 떨던 지난밤과 달리, 그녀의 발걸음은 조용하면서도 분명한 무게를 띠고 있었습니다. 작업장 안에는 가느다란 백열전구 하나가 노랗게 흔들리며, 벽면의 낡은 나무들과 바닥의 그림자를 길게 늘여 놓고 있었습니다. 그 불빛 아래 재규어에 사로잡혀 흔들리던 주인장의 모습과, 그의 등 뒤에서 일렁이는 어두운 짐승의 기운이 하나로 겹쳐 보였습니다. 가호는 두 손에 꽉 쥔 결심을 늦추지 않은 채, 방 한가운데의 정적 속으로 조용히 걸어 들어갔습니다.</p>
+        <p>그 순간 작업장의 공기가 소용돌이치듯 무거워지며, 붉은빛과 푸른빛 그림자가 벽을 타고 거세게 일렁였습니다. 사나운 포효 같은 침묵이 가호의 귓가를 두드렸지만, 그녀는 흔들리는 눈빛을 다잡아 한가운데를 똑바로 응시했습니다. 이 대결은 피를 흘리거나 누군가를 미워해 쓰러뜨리는 싸움이 아니었습니다. 다른 사람의 몸과 삶을 빼앗아 가두려 하는 거짓된 그림자를, 진짜 주인에게서 단호하게 갈라 내는 첫 번째 통과의례였습니다. 가호는 숫돌 곁에 놓인 잘 벼려진 작은 칼날을 집어 들자, 얼음처럼 맑고 차분한 기운이 손끝으로 타고 올라오는 것을 느꼈습니다.</p>
+        <p>숨을 깊게 들이마신 가호는 눈을 감지 않고, 허공과 어둠이 맞닿은 보이지 않는 경계를 향해 단호하게 손을 뻗었습니다. 날카로운 칼끝이 그림자의 한가운데를 스치는 바로 그 찰나, 팽팽했던 유리창이 소리 없이 부서지는 듯한 맑은 울림이 방 안 가득 번졌습니다. 억눌려 있던 검은 그림자가 길게 몸을 떨며 벽 너머로 흩어져 나갔고, 흉포했던 재규어의 호박빛 눈동자도 바람 속의 불씨처럼 서서히 사그라들었습니다. 주인장은 긴 꿈에서 막 깨어난 사람처럼 깊은 숨을 내쉬며 마루 바닥에 천천히 무릎을 꿇었습니다. 그제야 작업장을 짓누르던 무거운 한기가 거짓말처럼 사라지고, 창밖의 고요한 풀벌레 소리가 다시 방 안으로 흘러 들어왔습니다.</p>
+        <p>지쳐 버린 남자는 가호를 올려다보며, 오래도록 어두운 짐승의 그림자 속에 갇혀 있던 자신을 풀어 주어 고맙다고 떨리는 목소리로 말했습니다. 가호는 고개를 조용히 끄덕이며 숫돌 곁에 작은 칼을 다시 반듯하게 내려놓았습니다. 손바닥은 땀으로 촉촉하게 젖어 있었지만, 이상할 만큼 마음속은 비가 갠 뒤의 하늘처럼 투명하게 개어 있었습니다. 그녀는 비로소 누군가의 굴레를 끊어 내기 위해서는, 따뜻함만큼이나 흔들리지 않는 단호함이 필요하다는 사실을 깨달았습니다. 밤바람을 맞으며 작업장 문을 나서는 가호의 어깨 위로, 구름 사이를 빠져나온 은빛 달빛이 조용히 내려앉았습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-14">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-16">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-16">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제16장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">삼촌이 들려준 ‘좋은 이야기’의 조건</h3>
+      </header>
+      <div class="scene-body">
+        <p>긴장했던 밤을 무사히 넘긴 다음 날 저녁, 가호는 신코이와에 있는 삼촌에게 직접 전화를 걸었습니다. 수화기 너머로 들려오는 삼촌의 목소리는 여전히 느긋하고 따뜻했지만, 가호가 겪은 일을 차분히 듣는 동안 잠시 깊은 침묵이 흘렀습니다. 가호는 말하는 개미핥기 부부와 무사시사카이의 낡은 집, 그리고 칼 가는 집의 어두운 밤에 있었던 일을 빠짐없이 털어놓지는 않았습니다. 그래도 삼촌은 이상할 만큼 말하지 않은 행간의 무게까지 모두 알아차리는 듯 조용히 숨을 고르며 귀를 기울여 주었습니다. 가족 중에서도 유일하게 자신의 두려움을 평가하지 않고 들어 주는 어른이 있다는 사실이 큰 위로가 되었습니다.</p>
+        <p>잠시 뒤 삼촌은 낡은 의자가 삐걱이는 소리와 함께, 오래전 자신이 젊은 시절에 읽었던 책 한 구절의 이야기를 다시 꺼내 들었습니다. 그는 세상에 떠도는 이야기는 헤아릴 수 없을 만큼 많지만, 진짜 ‘좋은 이야기’는 반드시 읽고 듣는 사람의 삶에 어떤 쓸모와 길을 남긴다고 말했습니다. 그 쓸모란 돈을 벌거나 남을 이기는 잔재주가 아니라, 어두운 밤길에서 방향을 잃지 않게 해 주는 작은 등불 같은 지혜라는 뜻이었습니다. 가호는 그 말이 마치 지금 자신이 그리는 그림책뿐만 아니라, 직접 살아 내고 있는 하루하루에 대한 대답처럼 들렸습니다. 어릴 적부터 그저 남의 기대에 맞춰 예쁜 그림만 그리려 했던 날들이 조용히 스쳐 지나갔습니다.</p>
+        <p>삼촌은 목소리를 한층 더 낮추고 다정하게, 좋은 이야기의 주인은 결코 남이 대신 써 주는 대로 따라가지 않는다고 강조했습니다. 때로는 아프고 불편한 진실이 문을 두드리더라도, 그것을 쫓아내기만 하지 말고 스스로 소화해 자기 문장으로 다시 써 내려가야 한다는 말이었습니다. 가호가 조용히 그러면 어머니의 경우는 어떻게 해야 하느냐고 묻자, 삼촌은 한동안 묵직한 침묵을 지킨 뒤에야 입을 열었습니다. 어른이 된다는 것은 부모를 그저 미워하거나 무작정 떠받드는 것이 아니라, 부모 뒤에 숨어 있는 진짜 얼굴과 그 위의 그림자를 구별해 내는 일이라고 그는 조용히 일러 주었습니다.</p>
+        <p>전화가 끊어진 뒤에도 가호의 방 안에는 삼촌의 온기 있는 목소리가 오래도록 잔물결처럼 번져 남았습니다. 그녀는 책상 앞에 앉아 붉은빛이 도는 스탠드 아래서 노트를 펼치고, 지금까지 자신에게 일어났던 일들을 천천히 돌아보았습니다. 사하라의 이상한 말도, 개미핥기 부부의 경고도, 재규어가 사라진 그 밤의 통과의례도 모두 하나의 거대한 강물처럼 한 곳을 향해 흘러가고 있었습니다. 그 강의 끝에서 가호를 기다리고 있는 것이 다름 아닌 어머니와 자신의 오래된 거리라는 사실이 이제는 뚜렷하게 보였습니다. 가호는 깊은 숨을 내쉬며, 언젠가 이 모든 여정이 끝났을 때 진실한 이야기 한 편을 완성하겠다고 조용히 다짐했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-15">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-17">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-17">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제17장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">오토바이 남자 사하라의 수수께끼 같은 그림자</h3>
+      </header>
+      <div class="scene-body">
+        <p>며칠 뒤 해 질 녘, 가호가 장을 보고 역 앞 큰길을 건너려던 참에 귀에 익은 낮고 묵직한 오토바이 엔진 소리가 멈춰 섰습니다. 가로등 불빛 아래 검은 헬멧을 벗어 든 남자는, 놀랍게도 모든 일의 발단이었던 그 소개팅 상대 사하라였습니다. 짙은 가죽 재킷 차림의 그는 여전히 속을 알 수 없는 서늘하고 미스터리한 눈빛으로 가호를 조용히 내려다보았습니다. 길가에는 퇴근길 사람들이 바쁘게 스쳐 지나갔지만, 두 사람 사이의 공기만은 그때의 찻집처럼 고요하게 멈춰 선 기분이었습니다. 가호는 예전처럼 얼어붙는 대신, 두 발을 편히 딛고 그를 똑바로 마주 바라보았습니다.</p>
+        <p>가호는 망설임 없이 입을 열어, 지난번 찻집에서 왜 나에게 그런 무례하고 이상한 말을 건넸느냐고 차분하게 물었습니다. 사하라는 화를 내지도, 어설픈 사과를 건네지도 않은 채 잠시 먼 저녁 하늘을 바라보며 작게 한숨을 내쉬었습니다. 그리고는 네 안에 숨어 있던 오래된 거울을 한 번 두드려 깨워야 할 누군가가 필요했을 뿐이라고, 수수께끼 같은 대답을 나직하게 흘렸습니다. 정말로 그 말이 내 본심이었다고 믿느냐고 되묻는 그의 눈빛에는, 처음 만났을 때보다 훨씬 깊고 지친 그늘이 어른거리고 있었습니다. 세상의 모든 말에는 겉으로 드러난 뜻 뒤에 또 다른 그림자가 숨어 있다는 사실이 새삼 또렷하게 다가왔습니다.</p>
+        <p>사하라는 오토바이 손잡이에 손을 올린 채, 무사시사카이의 집 마루 밑에서 조용히 지내는 존재들이 네 편이니 끝까지 흔들리지 말라고 말했습니다. 그는 자신이 처음부터 가호의 적이 아니라, 보이지 않는 경계 위에서 불완전한 신호를 전할 수밖에 없었던 스쳐 가는 전령 같아 보였습니다. 가호가 더 묻고 싶은 말들을 목 끝까지 끌어올렸을 때, 남자는 이미 검은 헬멧의 투명한 창을 내리고 조용히 고개를 숙여 인사를 건넸습니다. 문득 돌아갈 곳이 아주 먼 사람처럼 그의 어깨가 잠시 쓸쓸하고 작아 보였지만, 가호는 억지로 그를 붙잡지 않았습니다. 어떤 만남은 끝까지 붙잡아 해명하기보다, 제 역할을 마치고 떠나보내는 것이 더 자연스럽기 때문이었습니다.</p>
+        <p>묵직한 엔진 소리가 저녁 안개 속으로 멀어지며 붉은 미등 하나가 골목 끝으로 조용히 사라졌습니다. 가호는 장바구니를 든 채 한동안 그 빈 도로를 바라보다가, 이상할 만큼 후련한 기분으로 발걸음을 돌렸습니다. 한때 자신의 마음을 찌르던 그 무례한 말 한마디가, 이제는 더 이상 그녀의 가치를 정할 수 없는 지나간 바람처럼 가벼워져 있었습니다. 타인의 입에서 나온 낯선 평가가 아니라, 스스로 확인하고 지켜 낸 마음의 힘이 비로소 단단히 자리 잡기 시작한 것입니다. 가로등 불빛 아래 길게 뻗어 나간 가호의 그림자는, 예전보다 한결 곧고 당당하게 집을 향해 이어졌습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-16">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-18">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-18">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제18장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">오래된 집의 나무 기둥이 부서지는 소리</h3>
+      </header>
+      <div class="scene-body">
+        <p>사하라와 마주한 며칠 뒤, 바람 한 점 없는 조용한 밤에 무사시사카이의 낡은 집 안 어딘가에서 이상한 소리가 들리기 시작했습니다. 처음에는 마른 나뭇가지가 지붕을 긁는 소리인가 싶었지만, 귀를 기울이자 집을 지탱하는 두꺼운 기둥 속이 사각사각 비어 가는 섬뜩한 울림이었습니다. 가호가 놀라 방 불을 환하게 켜자, 복도 한쪽 벽면의 오래된 나무 틈새로 하얗고 보드라운 가루가 소리 없이 흘러내리고 있었습니다. 달빛도 들어오지 않는 깊은 밤이건만, 집 안의 공기가 젖은 흙과 썩은 나무 냄새로 무겁게 가라앉아 있었습니다. 마치 보이지 않는 무수한 이빨들이 오래된 기억과 공간의 토대를 조용히 갉아먹는 듯한 기분이었습니다.</p>
+        <p>그 순간 전화기 화면이 날카로운 빛을 내며 환하게 켜졌고, 익숙하면서도 어딘가 낯선 번호가 울렸습니다. 어머니의 집에서 걸려 온 늦은 밤의 전화였습니다. 가호가 서둘러 전화를 받자, 수화기 너머에서는 사람의 목소리 대신 정체 모를 메마른 속삭임과 아주 먼 곳의 바람 소리 같은 울림만이 길게 이어졌습니다. 잠시 뒤 들려온 어머니의 목소리는 평소처럼 단정하고 예의 발랐지만, 끝자락이 얼음처럼 서늘하고 텅 비어 있었습니다. 어서 집으로 돌아오라는 그 짧은 말 한마디에, 가호의 손끝이 차갑게 식어 버렸습니다.</p>
+        <p>복도 끝 어둠 속으로 고개를 돌리자, 마루 밑에서 다급하게 올라온 개미핥기 부부가 낮고 굳은 목소리로 가호를 불렀습니다. 이제 더 이상 피할 수 없는 시간이 찾아왔으며, 흰개미 여왕이 마침내 오래전부터 노려 온 마지막 둥지로 깊숙이 파고들었다는 말이었습니다. 벽 틈새로 흘러내리던 흰 가루들이 공중에 가느다란 안개처럼 떠올라, 마치 누군가를 부르는 듯 어머니의 집이 있는 방향을 향해 흐르고 있었습니다. 가호의 심장이 무겁게 내려앉았지만, 동시에 그녀의 안에서는 이상할 만큼 또렷한 평온이 함께 피어올랐습니다. 두려움 뒤에 숨기만 한다면, 영영 어머니와 자기 자신의 진짜 모습을 잃어버릴 것만 같았기 때문입니다.</p>
+        <p>가호는 조용히 두 눈을 감고, 마루 밑에서 전해지는 따뜻한 온기와 그림책 속 고양이의 맑은 시선을 차례로 떠올렸습니다. 그리고는 낡은 벽 틈새의 흰 가루를 바라보며, 내일 밤 반드시 어머니의 집으로 직접 걸어 들어가겠다고 다짐했습니다. 어둠은 언제나 가장 가까이에 있는 오래된 문틈에서 조용히 자라난다는 것을 이제는 잘 알고 있었습니다. 그날 밤 가호는 오트밀색 가디건을 단정히 챙겨 두고, 책상 위의 작은 스케치북을 마지막으로 한 번 쓰다듬었습니다. 이제 이야기의 가장 깊고 서늘한 중심을 향해, 가호의 발걸음이 조용히 향하고 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-17">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-19">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <!-- 절정 -->
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 3 · 절정</div>
+      <h2 class="act-banner-title">흰개미 여왕과의 대면</h2>
+    </div>
+
+    <article class="scene" id="scene-19">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제19장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">어머니를 집어삼킨 흰개미 여왕의 정체</h3>
+      </header>
+      <div class="scene-body">
+        <p>다음 날 늦은 오후, 가호가 오래간만에 찾은 본가의 거실은 기억 속의 풍경보다 훨씬 어둡고 고요하게 잠겨 있었습니다. 커튼이 반쯤 닫힌 방 안에는 바깥의 맑은 노을이 들어오지 못했고, 오래된 마룻바닥은 낯선 한기로 얼어붙은 듯했습니다. 찻상 앞에 꼿꼿하게 앉아 있는 어머니의 모습은 겉보기에 예전과 다를 바 없이 단아하고 절제되어 있었습니다. 하지만 가까이 다가가 마주한 어머니의 등 뒤에는, 상아색 안개처럼 희미하게 일렁이는 거대하고 기묘한 그림자가 겹쳐져 있었습니다. 얇고 투명한 날개 같은 잔상이 천장 모서리까지 고요히 퍼지며 집 안 전체의 공기를 서서히 삼켜 가고 있었습니다.</p>
+        <p>가호는 숨을 조용히 고르며, 어린 시절부터 자신이 늘 어머니에게 느꼈던 그 알 수 없는 거리감의 정체를 처음으로 마주 보았습니다. 겉으로는 빈틈없이 완벽하고 예의 바른 모습이었지만, 그 속은 오랜 세월 동안 보이지 않는 무언가에 의해 조용히 비워져 가고 있었던 것입니다. 개미핥기 부부가 말한 ‘흰개미 여왕’은 거대한 괴물이 아니라, 사람의 마음을 갉아먹어 딱딱한 껍데기만 남게 만드는 서늘한 그림자의 주인이었습니다. 그 여왕은 어머니의 오래된 불안과 외로움, 그리고 딸을 향한 지나친 기대의 틈새에 조용히 뿌리를 내리고 있었습니다. 이제는 그 서늘한 그림자가 어머니의 눈빛을 빌려 가호의 작은 세계마저 들이닥치려 하고 있었습니다.</p>
+        <p>가호가 찻상 맞은편에 조용히 앉자, 어머니의 입술이 움직이며 예전과 똑같지만 어딘가 소름 끼치도록 매끈한 목소리가 흘러나왔습니다. 언제까지 쓸모없는 그림이나 그리며 떠돌 것이냐는, 늘 들어 왔던 말이지만 오늘은 훨씬 차갑고 텅 빈 울림이었습니다. 문득 그 말 너머에서 어머니의 진짜 목소리가 아주 작고 가냘프게 떨리며 도움을 구하는 듯한 느낌이 스쳐 지나갔습니다. 가호는 두 손을 무릎 위에 모은 채, 지금 내 앞에 앉은 이 서늘한 위압감이 어머니 그 자체가 아니라는 사실을 선명하게 구별해 냈습니다. 오랫동안 자신을 옥죄어 오던 막연한 죄책감이 그 순간 맑은 유리처럼 또렷하게 갈라졌습니다.</p>
+        <p>어스름한 그림자 속에서 창백한 진주빛 안개가 점점 더 짙어지며, 가호의 어깨와 발치까지 차갑게 감싸 올라왔습니다. 천장의 조명이 한 번 길게 깜빡이자, 거실의 벽지와 나무 기둥들이 거대한 둥지의 미로처럼 낯설게 일그러졌습니다. 보통 때의 가호였다면 조용히 고개를 숙이고 다시 착한 딸의 껍데기 속으로 숨어들었을 것입니다. 그러나 오늘의 가호는 차분하게 두 눈을 뜨고, 어머니의 등 뒤에 웅크린 흰개미 여왕의 서늘한 실루엣을 똑바로 응시했습니다. 이제는 도망치거나 외면할 수 없는, 가장 깊고 아픈 정면 승부의 밤이 시작되고 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-18">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-20">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-20">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제20장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">친숙한 얼굴 너머의 서늘한 낯섦</h3>
+      </header>
+      <div class="scene-body">
+        <p>어머니와 마주 앉아 있는 그 시간은 이상할 만큼 길고 고요하게 늘어졌습니다. 벽에 걸린 낡은 사진 속의 젊은 어머니와 지금 눈앞의 어머니가 서로 다른 두 사람처럼 아득하게 겹쳐 보였습니다. 가호는 떨리는 숨을 가다듬으며, 어린 시절 자신이 얼마나 오랫동안 이 단정한 식탁 앞에서 따뜻한 말 한마디를 기다렸는지 조용히 떠올렸습니다. 원망과 그리움, 두려움과 연민이 한데 뒤엉켜 가슴 한복판을 묵직하게 짓눌렀습니다. 그때까지만 해도 가호는 부모를 거역하거나 상처 주는 일은 절대 해서는 안 되는 잘못이라고 굳게 믿고 있었습니다.</p>
+        <p>하지만 흰개미 여왕의 창백한 안개가 어머니의 어깨를 감싸 안은 채 점점 더 차가운 기운을 뿜어내는 모습을 보자, 가호의 생각이 바뀌기 시작했습니다. 진짜 사랑과 예의는 서로가 투명한 껍데기 속에 갇힌 채 가라앉는 것을 그저 지켜보는 일이 아니었습니다. 어머니를 집어삼킨 그 서늘한 그림자를 그대로 둔다면, 어머니도 끝내 자기만의 숨결을 잃고 나 역시 평생 남의 기대 속에서 길을 잃을 것이 분명했습니다. 친숙한 얼굴 뒤에 숨어 있는 낯선 침입자를 분명하게 알아보는 일, 그것이야말로 지금 가호가 해야 할 가장 정직한 용기였습니다. 그녀는 처음으로 어머니의 시선을 피하지 않은 채, 조용하지만 또렷한 목소리로 대화를 시작했습니다.</p>
+        <p>가호는 어머니에게, 나는 당신이 바라는 의사가 되지도 못했고 특별히 화려한 사람도 아니지만 그림을 그리는 지금의 내 삶을 진심으로 아낀다고 말했습니다. 거실 안의 창백한 안개가 그 말에 놀란 듯 잠시 출렁거리며 천장 위쪽으로 낮게 갈라졌습니다. 어머니의 꼿꼿한 눈썹이 아주 미세하게 흔들렸고, 단단히 다물고 있던 입술 사이로 얕은 떨림이 스쳐 지나갔습니다. 흰개미 여왕은 그 틈을 놓치지 않으려는 듯 다시 매서운 냉기를 흘려보내며 가호의 목소리를 눌러 버리려 들었습니다. 방 안의 유리 찻잔이 가느다란 진동 소리를 내며 탁자 위에서 바르르 떨렸습니다.</p>
+        <p>하지만 가호의 안에는 이미 단단히 뿌리를 내린 고요한 중심이 있었습니다. 그녀는 예전처럼 말을 삼키거나 고개를 떨구지 않고, 천천히 자리에서 일어나 닫혀 있던 커튼 가까이 걸어갔습니다. 아직 바깥에는 밤의 푸른 빛이 완전히 내려앉지 않은 맑은 저녁 하늘이 남아 있었습니다. 가호가 두 손으로 두꺼운 커튼 자락을 조금 젖히자, 거실 안으로 한 줄기 부드럽고 시원한 저녁 바람이 조용히 스며들었습니다. 그 짧은 순간에도 어머니의 눈동자 깊은 곳에서는 오래 묻어 두었던 진짜 슬픔과 그리움이 얼음 밑의 물처럼 잔잔히 흔들렸습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-19">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-21">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-21">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제21장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">마루 밑 개미핥기 부부의 마지막 조언</h3>
+      </header>
+      <div class="scene-body">
+        <p>본가에서 돌아온 그날 밤, 무사시사카이의 낡은 집 안은 폭풍 전야처럼 깊고 묵직한 정적에 잠겨 있었습니다. 가호는 마당이 내다보이는 부엌 마루 뚜껑을 활짝 열고, 어두운 아래쪽을 향해 조용히 개미핥기 부부를 불렀습니다. 잠시 뒤 마루 밑에서 천천히 올라온 두 마리의 개미핥기는, 평소보다 한결 엄숙하고 온화한 눈빛으로 가호를 바라보았습니다. 가호는 두 손을 모으고 어머니의 거실에서 직접 보고 느낀 흰개미 여왕의 모습을 빠짐없이 들려주었습니다. 말을 마치고 나자 긴 시간 참아 왔던 한숨과 함께 얇은 눈물이 속눈썹 끝에 조용히 맺혔습니다.</p>
+        <p>개미핥기 남편은 조심스럽게 다가와 풍성하고 따뜻한 앞발을 바닥에 가지런히 모은 뒤, 길고 차분한 숨을 내쉬었습니다. 그리고는 이 싸움의 열쇠가 결코 남에게 있지 않으며, 너를 가로막는 가장 큰 두려움은 바깥의 괴물이 아니라 마음속의 망설임이라고 말했습니다. 아내 개미핥기 역시 부드러운 목소리로, 어머니를 미워하지 않고도 그녀를 덮고 있는 낡은 그림자를 잘라 낼 수 있다고 조용히 위로했습니다. 남이 건넨 평가나 부모가 씌운 오래된 기대를 그대로 삼키면, 아무리 맑은 사람도 결국 속이 비어 가는 나무 기둥처럼 되고 만다는 뜻이었습니다. 가호는 고개를 끄덕이며, 두 수호자가 건네는 말의 깊은 무게를 가슴속에 꼭꼭 새겨 두었습니다.</p>
+        <p>이윽고 개미핥기 부부는 서로의 곁에 나란히 선 채, 가호가 처음 찾아온 날 밤처럼 다정하고 단정한 미소를 지어 보였습니다. 이제 우리가 네 곁에서 말을 걸어 줄 수 있는 시간도 거의 다 끝났다고 그들은 담담하게 예고했습니다. 모든 안내자는 주인공이 가장 중요한 문턱을 스스로 넘을 수 있도록 그 앞까지만 걸어가는 존재이기 때문이었습니다. 아쉬움에 가호가 고개를 숙였지만, 부부는 언제든 네가 그린 그림과 네 마음이 서 있는 땅 밑에 우리의 온기가 남아 있을 거라고 따뜻하게 달래 주었습니다. 바람 한 점 없는 마당 위로 은빛 달빛이 조용히 내려앉아 부부의 줄무늬 털을 부드럽게 감쌌습니다.</p>
+        <p>가호는 오랫동안 자신의 길을 비춰 준 두 마리의 개미핥기를 향해 깊고 정중한 인사를 올렸습니다. 처음 새벽 방 안에서 놀랐던 순간부터 무사시사카이의 낡은 집으로 이사 온 날, 그리고 칼 가는 집의 어두운 밤까지 모든 순간이 따뜻하게 스쳐 지나갔습니다. 이제는 누군가의 지시나 안내가 없어도 스스로 결정하고 걸음을 내디뎌야 할 때가 온 것입니다. 가호는 눈가를 조용히 닦아 내고, 마루 밑의 친구들과 마지막 눈인사를 나눈 뒤 뚜껑을 반듯하게 닫았습니다. 부엌 안은 다시 고요해졌지만, 가호의 가슴속에는 혼자가 아닌 듯한 묵직하고 평화로운 온기가 오래도록 남아 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-20">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-22">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-22">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제22장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">받아들일 것과 단호히 잘라낼 것의 경계</h3>
+      </header>
+      <div class="scene-body">
+        <p>개미핥기 부부와의 마지막 대화를 마친 가호는 새벽이 밝아 올 때까지 책상 앞에 조용히 앉아 있었습니다. 탁자 위에는 낡은 스케치북과 마른 물감 접시, 그리고 칼 가는 집의 기억이 담긴 작은 나무 상자가 나란히 놓여 있었습니다. 그녀는 하얀 종이 한 장을 새로 펼쳐 놓고 가운데에 연필로 곧은 선 하나를 천천히 그었습니다. 왼쪽에는 지금껏 자신의 삶을 따뜻하게 채워 준 것들을, 오른쪽에는 자신을 오랫동안 주눅 들게 했던 낡은 그림자들을 떠올리며 차분히 정리해 보았습니다. 그것은 단순한 목록이 아니라, 스물여섯 해 동안 흘러온 자기 마음을 스스로 가려내는 거룩한 정리였습니다.</p>
+        <p>왼쪽에는 신코이와 삼촌의 넉넉한 전화 목소리, 초록빛 눈을 반짝이던 그림책 속 고양이, 무사시사카이의 흙냄새와 마루 밑 친구들의 조용한 지혜가 놓였습니다. 비록 서툴고 거칠었지만 자신을 깨워 준 사하라의 한마디와, 묵묵히 쇠를 갈던 집에서의 단단한 배움도 기꺼이 이쪽에 남겼습니다. 그리고 놀랍게도, 오랜 침묵 너머에 숨어 있던 어머니의 진짜 걱정과 쓸쓸한 뒷모습 역시 가호는 기꺼이 받아들일 몫으로 조심스럽게 적어 넣었습니다. 사람 그 자체와 그 사람에게 붙어 버린 어두운 껍데기를 구별할 수 있을 때, 비로소 미움 대신 진짜 용기가 자라나는 법이었습니다.</p>
+        <p>반대로 오른쪽에는 남이 던진 가벼운 평가에 흔들리던 마음, 착한 딸이라는 이름 뒤에 숨겨 두었던 두려움, 그리고 타인의 기대를 어기면 큰일이 날 것 같은 낡은 죄책감이 남았습니다. 어머니의 몸과 마음을 잠식한 흰개미 여왕의 서늘한 지배 역시 바로 이 오른쪽에 놓여 있었습니다. 가호는 숨을 길게 들이마시고, 연필 끝으로 오른쪽의 낡은 선들 위에 단호하고 깔끔한 빗금을 조용히 그었습니다. 더 이상 과거의 상처나 부모의 그림자가 자신의 내일을 대신 결정하게 두지 않겠다는 분명한 선언이었습니다.</p>
+        <p>어느새 창밖의 짙은 남색 하늘이 옅은 진달래빛과 상아색 새벽빛으로 천천히 물들기 시작했습니다. 밤을 새워 생각한 가호의 얼굴에는 피곤함 대신, 오랜 안개를 걷어 낸 아침 호수 같은 맑은 결심이 어려 있었습니다. 그녀는 완성된 스케치북을 천 가방 안에 정갈하게 챙겨 넣고, 의자에서 일어나 단단히 창문을 열어 젖혔습니다. 상쾌한 새벽 공기가 방 안 가득 밀려들자, 오래 머물던 불안과 망설임이 썰물처럼 멀리 물러갔습니다. 이제 어머니의 집으로 돌아가, 마지막으로 보이지 않는 실을 끊어 낼 준비가 모두 끝났습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-21">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-23">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-23">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제23장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">그림책의 종이를 넘어 현실로 걸어 나온 용기</h3>
+      </header>
+      <div class="scene-body">
+        <p>해가 기울어 가로등이 하나둘 깨어나는 저녁, 가호는 다시 본가의 골목을 향해 묵묵히 걸음을 옮겼습니다. 차가운 저녁 바람이 오트밀색 가디건 자락을 가볍게 스쳤지만, 그녀의 걸음은 조금도 흔들리지 않았습니다. 문득 발치 아래에서 부드럽고 익숙한 기척이 느껴져 내려다보자, 그림책 속의 그 작은 고양이가 또 한 번 곁에 나란히 걷고 있었습니다. 고양이는 맑은 초록빛 눈으로 가호를 올려다보며, 네가 그린 이야기의 힘은 이미 종이 밖에서도 충분히 단단하다고 말해 주는 듯했습니다. 가호는 허리를 숙여 작은 머리를 가볍게 쓰다듬어 주며 조용한 미소를 건넸습니다.</p>
+        <p>지금까지 가호는 자신이 평범하고 약한 사람이라고, 현실의 거대한 문제 앞에서는 아무것도 바꿀 수 없는 작은 작가일 뿐이라고 믿었습니다. 하지만 무사시사카이의 낡은 집과 외딴 칼 가는 집, 그리고 긴 밤의 대화를 지나오며 그녀는 전혀 다른 진실에 닿았습니다. 이야기는 결코 현실에서 도망치기 위해 지어내는 헛된 꿈이 아니었습니다. 오히려 뒤엉킨 감정과 어둠 속에서 무엇이 진짜인지 똑바로 비추어 내고, 무너진 마음을 다시 세워 주는 살아 있는 힘이었습니다. 바로 그 힘이 지금 가호의 두 발을 단단히 땅 위에 세워 주고 있었습니다.</p>
+        <p>본가의 대문 앞에 도착하자, 집 안에서는 어제보다 훨씬 깊고 서늘한 흰빛의 침묵이 새어 나오고 있었습니다. 창문 너머로 비치는 실내는 마치 두꺼운 안개에 갇힌 오래된 성처럼 무겁고 캄캄하게 가라앉아 있었습니다. 고양이는 대문 기둥 위에 가볍게 뛰어올라 앉아, 이제부터는 네가 직접 문을 열고 들어가야 한다는 듯 맑은 울음소리를 한 번 길게 울렸습니다. 가호는 고양이에게 고마운 마음을 담아 고개를 끄덕인 뒤, 두 손으로 차가운 대문 손잡이를 굳게 쥐었습니다. 문이 열리는 묵직한 소리에도, 그녀의 숨소리는 깊고 잔잔했습니다.</p>
+        <p>어두운 현관을 지나 복도 끝 거실로 이어지는 나무 마루는 발자국마다 마른 소리를 내며 그녀를 맞았습니다. 가호는 두려움을 감추려 애쓰는 대신, 지금까지 자신이 통과해 온 모든 순간의 용기를 가슴 한가운데에 가만히 모았습니다. 칼 가는 집에서 어둠을 갈라 내던 그 맑은 집중력과, 삼촌이 들려준 ‘좋은 이야기’의 빛나는 등불이 그녀의 안에서 하나로 이어졌습니다. 마침내 가호는 반쯤 열린 거실 미닫이문 앞에 멈춰 서서 깊은 숨을 들이마셨습니다. 그러고는 단호한 손길로 문을 활짝 밀어 열어, 어머니와 흰개미 여왕이 기다리는 깊은 밤 속으로 당당히 발을 내디뎠습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-22">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-24">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-24">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제24장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">어머니의 거실, 깊은 밤의 대면</h3>
+      </header>
+      <div class="scene-body">
+        <p>거실 문이 열리자마자, 실내를 가득 채우고 있던 창백한 안개와 서늘한 기운이 파도처럼 밀려 나와 가호의 얼굴을 스쳤습니다. 방 한가운데에는 어제처럼 어머니가 두 손을 무릎에 올린 채 꼿꼿하고 창백한 자세로 앉아 있었습니다. 그러나 오늘 밤 어머니의 등 뒤에서 일렁이는 흰개미 여왕의 그림자는 훨씬 크고 짙어져, 천장과 네 벽면을 온통 반투명한 상아색 그물로 뒤덮고 있었습니다. 여왕은 가호를 향해 소리 없는 차가운 웃음 같은 기운을 흘리며, 이제 더 이상 쓸데없이 버티지 말고 자기 둥지 안으로 들어오라고 속삭였습니다. 오래된 가구들과 벽의 시계까지 모두 숨을 죽인 듯 정지해 버린 기묘한 밤이었습니다.</p>
+        <p>가호는 밀려드는 차가운 바람 속에서도 한 발짝도 물러서지 않고 거실 한가운데로 천천히 걸어 들어갔습니다. 그녀의 시선은 사납게 일렁이는 거대한 그림자가 아니라, 그 그늘 속에 갇힌 채 가만히 고개를 떨군 어머니의 진짜 눈빛을 향해 있었습니다. 가호는 떨리는 목소리를 다잡아 어머니의 이름을 낮고 따뜻하게 불렀습니다. 그러자 창백한 안개가 격렬하게 요동치며, 낡은 목재가 갈라지는 듯한 메마른 울림이 방 안 곳곳을 채웠습니다. 너는 아무것도 모르고 아직 어린아이일 뿐이라며, 감히 이 오랜 질서를 깨뜨리지 말라고 여왕의 차가운 목소리가 귓가를 날카롭게 찔렀습니다.</p>
+        <p>바로 그 순간, 가호는 깨달았습니다. 어쩌면 자신을 오랫동안 묶어 둔 가장 무서운 힘은 저 거대한 환상이 아니라, 바로 ‘나는 아직 어린아이야’라고 스스로를 작게 만들어 온 오랜 습관이었다는 사실을 말입니다. 가호는 두 주먹을 꼭 쥐었다가 천천히 펴며, 그 차가운 목소리를 향해 담담하지만 힘 있게 대답했습니다. 나는 당신이 만든 그물 속에서 살기 위해 태어난 사람이 아니며, 어머니 역시 당신이 갉아먹어 텅 비워 버려도 될 껍데기가 아니라고 말했습니다. 그 맑고 또렷한 한마디가 거실의 묵직한 공기를 가른 순간, 천장 위를 덮고 있던 상아색 그물에 가느다란 균열이 번쩍이며 생겨났습니다.</p>
+        <p>어머니의 닫혀 있던 입술이 그 틈을 타고 아주 미세하게 떨리며, 오랫동안 잊혀 있던 인간의 숨결이 얕게 새어 나왔습니다. 가호야, 하고 부르는 그 희미하고 떨리는 목소리는 수십 년 전 어린 가호의 손을 잡아 주던 진짜 어머니의 소리였습니다. 거실 안의 창백한 안개가 격렬하게 소용돌이치며, 두 모녀 사이를 다시 갈라놓으려고 거세게 부풀어 올랐습니다. 가호는 망설이지 않고 앞으로 한 걸음 더 내디디며, 어머니를 둘러싼 보이지 않는 어두운 경계선 코앞에 굳건히 섰습니다. 이제 마지막으로, 오래된 속박의 실을 단호히 끊어 내야 할 결정적인 순간이 눈앞에 와 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-23">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-25">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-25">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제25장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">보이지 않는 실을 끊어 내는 결정적 순간</h3>
+      </header>
+      <div class="scene-body">
+        <p>소용돌이치는 창백한 안개 한가운데에서, 가호는 어릴 적부터 자신을 묶어 왔던 보이지 않는 실들을 비로소 또렷하게 보았습니다. 그 실들은 어머니의 어깨와 가슴에서 뻗어 나와 가호의 손목과 마음을 차갑게 휘감고 있었고, 끝에는 흰개미 여왕의 투명한 그림자가 매달려 있었습니다. 여왕은 그 실을 당길 때마다 어머니의 이름으로 명령을 내렸고, 딸의 이름으로 두려움을 불어넣어 둘 다 조용히 시들어 가게 만들었던 것입니다. 가호는 눈물을 참는 대신 맑은 눈으로 그 실의 한가운데를 똑바로 응시했습니다. 이제 그녀가 끊어야 할 것은 어머니와의 인연이 아니라, 두 사람 사이에 기생하며 서로를 가두어 온 그 서늘한 속박의 실이었습니다.</p>
+        <p>가호는 조용히 두 손을 들어, 칼 가는 집의 밤에 배웠던 바로 그 맑고 흔들림 없는 단호함으로 허공을 향해 손을 뻗었습니다. 그녀의 마음속에서 길어 올린 빛나는 칼날 같은 의지가 보이지 않는 실의 매듭에 닿은 순간, 거실 안이 한낮의 햇살처럼 환하고 고요하게 번쩍였습니다. 단 한 번의 날카롭고 정직한 결단으로, 수십 년 동안 두 모녀의 숨통을 조여 오던 낡은 기대와 공포의 실이 소리 없이 툭 끊어져 나갔습니다. 거대한 소음도 폭력도 없었지만, 그 맑은 울림은 오래된 집의 모든 벽과 지붕을 관통하며 밤하늘 끝까지 퍼져 나갔습니다. 마침내 가호는 부모의 그늘을 걷어 내고 온전한 자기 자신으로서 그 밤을 통과한 것입니다.</p>
+        <p>끈이 끊어지자 어머니를 덮고 있던 창백한 진주빛 그림자가 크게 몸을 떨더니, 빛을 잃은 마른 잎사귀처럼 산산이 흩어지기 시작했습니다. 흰개미 여왕의 거대한 실루엣은 힘없이 무너지며 얇은 안개 조각들로 갈라져, 활짝 열린 창문 틈을 타고 어두운 밤공기 속으로 서서히 빨려 나가 사라졌습니다. 거실 벽면의 얼어붙은 듯한 그늘도, 나무 기둥을 짓누르던 메마른 한기도 마치 오랜 악몽처럼 빠르게 걷혀 갔습니다. 지쳐 쓰러질 듯 기울어진 어머니의 어깨를, 가호는 망설이지 않고 두 팔로 조심스럽게 다가가 부드럽게 받아 안았습니다. 놀랍게도 품에 닿은 어머니의 등은 꼿꼿한 돌기둥이 아니라, 얇고 가볍고 따뜻한 한 사람의 몸이었습니다.</p>
+        <p>거실 한쪽의 오래된 괘종시계가 한참 만에 다시 똑딱똑딱 규칙적인 숨을 쉬기 시작했습니다. 두 모녀를 가두고 있던 차가운 껍데기가 사라진 자리에는, 거칠고 숨 가쁜 두 사람의 진짜 심장 소리만이 조용히 나란히 울렸습니다. 가호는 가만히 눈을 감은 채, 무사히 이 긴 터널을 빠져나와 어머니의 진짜 숨결을 되찾았다는 사실을 온몸으로 느꼈습니다. 아직 많은 말과 화해의 시간이 남아 있겠지만, 가장 깊고 어두운 밤은 분명 지금 막 지나간 뒤였습니다. 열린 창문 너머로 시원하고 맑은 새벽바람이 불어와, 땀에 젖은 가호의 뺨과 어머니의 은발을 부드럽게 쓸어 주었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-24">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-26">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <!-- 결말 -->
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 4 · 결말</div>
+      <h2 class="act-banner-title">홀로서기와 새로운 이야기</h2>
+    </div>
+
+    <article class="scene" id="scene-26">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제26장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">흰개미 여왕이 물러가고 찾아온 고요한 새벽</h3>
+      </header>
+      <div class="scene-body">
+        <p>그 긴 밤이 지나고 창문 너머의 동쪽 하늘이 옅은 옥빛과 상아색으로 물들기 시작했을 때, 본가의 거실은 놀라울 만큼 평온한 아침을 맞이했습니다. 어젯밤 내내 방 안을 뒤덮던 흰 가루와 차가운 그림자는 어디론가 흔적도 없이 사라져 있었습니다. 대신 열린 창문으로 맑은 새벽 새소리와 젖은 풀잎 냄새가 조용히 흘러 들어와, 낡은 목재 마루 위에 잔잔한 온기를 내려놓았습니다. 어머니는 소파 한쪽에 담요를 덮고 조용히 기대어 앉아, 오랫동안 깊고 무거운 잠에서 막 깨어난 사람처럼 멍하니 천장을 바라보았습니다. 꼿꼿하게 긴장되어 있던 어깨선이 부드럽게 풀려, 비로소 제 나이에 맞는 평범하고 지친 한 여인의 모습으로 돌아와 있었습니다.</p>
+        <p>가호는 조용히 부엌으로 걸어가 가스불을 켜고 작은 주전자에 맑은 물을 올렸습니다. 어릴 적부터 이 집의 부엌은 늘 어머니만의 질서로 가득 찬 조금 낯선 공간이었지만, 오늘 아침에는 어딘가 정겹고 편안하게 느껴졌습니다. 보글보글 끓어오른 물로 따뜻한 녹차 두 잔을 정성스레 우린 뒤, 쟁반에 받쳐 조용한 발걸음으로 거실에 돌아왔습니다. 찻상 위에 찻잔을 내려놓자 구수하고 맑은 차 향기가 아침 공기 속에 부드럽게 번져 나갔습니다. 가호는 말없이 어머니의 옆이 아닌 맞은편에 편하게 자리를 잡고, 두 손으로 따뜻한 찻잔을 감싸 쥐었습니다.</p>
+        <p>잠시 뒤 어머니가 천천히 상체를 일으켜, 조심스러운 손길로 자기 앞의 찻잔을 들어 올렸습니다. 따뜻한 김이 어머니의 뺨을 부드럽게 적시는 사이, 두 사람의 시선이 오랜 세월 만에 아무런 유리벽도 없이 조용히 마주쳤습니다. 여전히 약간의 어색함과 먹먹함이 남아 있었지만, 전날 밤까지 방을 짓누르던 그 얼음 같은 한기는 어디에도 없었습니다. 어머니는 차를 한 모금 마신 뒤 아주 작고 쉰 목소리로, 이상하게도 아주 길고 무서운 꿈을 꾼 것 같다고 말했습니다. 그 말끝이 조용히 떨려 나와, 가호는 찻잔을 내려놓은 채 고개를 끄덕이며 가만히 어머니의 다음 말을 기다렸습니다.</p>
+        <p>바깥에서는 아침 햇살이 점점 밝아지며 마당의 오래된 감나무 잎사귀 위로 금빛 점들을 흩뿌리기 시작했습니다. 가호는 이제 세상이 다시는 예전처럼 답답하고 서늘한 침묵 속에 갇히지 않을 것이라는 맑은 예감을 느꼈습니다. 밤사이의 기묘한 싸움과 마루 밑 친구들의 도움이 꿈처럼 멀어지고 있었지만, 이 거실 안에 피어난 평온만큼은 손으로 만질 수 있을 만큼 선명했습니다. 가호는 조용한 새벽빛 속에서, 살아남아 서로를 다시 보게 된 이 평범한 아침이 얼마나 귀한 기적인지 가슴 깊이 되새겼습니다. 두 잔의 녹차에서 피어오르는 하얀 김이 햇빛을 받으며 천천히 천장을 향해 흩어져 갔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-25">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-27">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-27">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제27장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">비로소 마주 앉은 모녀의 오래된 침묵</h3>
+      </header>
+      <div class="scene-body">
+        <p>해가 중천을 넘어 부드러운 오전 햇살이 거실 한복판까지 길게 내려앉자, 두 사람은 오랜 침묵을 조금씩 허물어 가며 이야기를 나누었습니다. 어머니는 처음에는 머뭇거리며 찻잔 가장자리만 손끝으로 매만지다가, 이윽고 자신의 젊은 날에 품었던 두려움과 외로움을 조심스럽게 꺼내 놓았습니다. 홀로 딸을 잘 키워야 한다는 압박감과 세상에 뒤처지면 안 된다는 불안이, 어느 순간 자신도 모르게 딱딱한 껍데기가 되어 버렸다는 고백이었습니다. 그동안 가호가 한 번도 들어 보지 못했던, 완벽한 어른이 아니라 서툴고 약했던 한 사람의 진솔한 이야기였습니다. 그 말을 들으며 가호의 마음속에 오래 엉켜 있던 단단한 매듭들이 조금씩 따뜻하게 풀려 내려갔습니다.</p>
+        <p>어머니는 잠시 숨을 고른 뒤, 네가 그림을 그린다고 했을 때 사실은 화가 난 것이 아니라 네가 힘든 길을 걸을까 봐 겁이 났었다고 낮게 털어놓았습니다. 그러면서 그 걱정을 다정한 말 대신 차가운 기대와 침묵으로만 전해서 미안하다는 말도 조심스럽게 덧붙였습니다. 완벽한 사과도, 영화 같은 극적인 화해도 아니었지만, 그 서툴고 조용한 한마디에는 오랜 세월 쌓인 진심이 고스란히 담겨 있었습니다. 가호는 놀랍게도 과거의 상처가 모두 지워지지는 않았어도, 그 상처를 이제는 다른 눈빛으로 바라볼 수 있을 것 같은 여유가 생겼음을 느꼈습니다. 사람은 누구나 자기만의 불완전한 이야기를 짊어진 채 살아간다는 평범한 진실이 비로소 가슴에 와 닿았습니다.</p>
+        <p>가호도 이제는 숨기지 않고 차분하게, 자신의 솔직한 마음을 어머니에게 처음으로 털어놓았습니다. 어린 시절 어머니의 기대에 미치지 못할까 봐 늘 조심했던 마음과, 그래도 자신이 지금 그리는 그림책의 세계를 얼마나 사랑하는지 들려주었습니다. 또한 예전처럼 무조건 맞추기 위해 물러서는 딸이 아니라, 때로는 다르고 불편하더라도 서로를 있는 그대로 바라보는 어른 딸로 곁에 있고 싶다고 말했습니다. 어머니는 그 말을 조용히 끝까지 듣고 나서, 예전에는 보이지 않던 얇은 미소와 함께 천천히 고개를 끄덕여 주었습니다. 두 사람 사이를 가로막던 투명하고 차가운 벽이, 마침내 따뜻한 이해의 바람을 통과시키며 부드럽게 낮아진 순간이었습니다.</p>
+        <p>거실 창밖으로는 바람이 불 때마다 하얀 빨래들이 기분 좋게 펄럭였고, 골목길에서는 아이들의 맑은 웃음소리가 멀리서 들려왔습니다. 가호와 어머니는 굳이 모든 과거의 앙금을 한꺼번에 해결하려 서두르지 않았습니다. 그저 앞으로는 가끔씩 이렇게 따뜻한 차를 나누며, 서로 다른 두 사람의 이야기에 천천히 귀를 기울여 보자고 말없이 약속했습니다. 가호는 식어 가는 찻잔을 두 손으로 감싼 채, 비로소 자기 부모의 집에 손님이나 어린아이가 아닌 한 사람의 당당한 어른으로 앉아 있다는 사실을 실감했습니다. 오래 닫혀 있던 모녀의 계절이, 비로소 늦봄처럼 온화하고 솔직한 온도로 바뀌어 가고 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-26">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-28">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-28">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제28장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">홀로서기 끝에 흘러내린 따뜻한 눈물</h3>
+      </header>
+      <div class="scene-body">
+        <p>점심때가 조금 지나 어머니에게 조용히 인사를 드리고 본가를 나선 가호는, 역으로 향하는 한적한 둑길 위를 천천히 걸었습니다. 겨울을 앞둔 맑은 하늘은 티끌 하나 없이 높고 푸르렀으며, 낮고 부드러운 햇살이 그녀의 어깨와 뺨을 따스하게 데워 주었습니다. 한 걸음씩 내디딜 때마다 무거웠던 지난 몇 주 동안의 일들이 마치 오래된 껍질처럼 등 뒤로 조용히 벗겨져 떨어지는 듯했습니다. 사하라가 찻집에서 건넨 낯선 한마디로 시작된 기이한 여정이 이제야 진짜 끝자락에 닿았다는 사실이 실감 났습니다. 가호는 잠시 발걸음을 멈추고 강바람이 부드럽게 불어오는 난간에 조용히 손을 얹었습니다.</p>
+        <p>그 순간, 아무런 예고도 없이 뜨거운 눈물 한 방울이 가호의 뺨을 타고 천천히 굴러 떨어졌습니다. 곧이어 그동안 단 한 번도 마음 놓고 터뜨려 본 적 없던 눈물들이 조용하지만 쉼 없이 쏟아져 나왔습니다. 그것은 억울함이나 서러움, 혹은 무서운 밤을 겪은 뒤의 지친 눈물만은 아니었습니다. 오랫동안 남의 시선과 부모의 그림자 속에 웅크려 있던 작은 아이에게, 이제 정말 괜찮다고 건네는 늦은 위로의 눈물이었습니다. 그리고 비로소 두 발로 자기 세계의 한가운데에 서게 된 한 어른의 첫 번째 홀로서기이자, 쓰디쓴 성장통이 녹아내린 화해의 눈물이기도 했습니다.</p>
+        <p>가호는 주머니에서 낡은 면 손수건을 꺼내 눈가를 조용히 닦아 내면서도, 울음이 자연스럽게 지나가도록 서두르지 않았습니다. 강물 위에서는 오후의 햇빛이 은빛 물고기 비늘처럼 수없이 부서지며 반짝이고 있었습니다. 멀리서 전철이 다리를 건너가는 규칙적이고 정겨운 소리가 들려오자, 가슴속 깊은 곳의 응어리가 강물에 실려 멀리 떠내려가는 것만 같았습니다. 울음이 잦아들 무렵, 가호는 코끝이 찡한 채로 하늘을 올려다보며 작고 환한 미소를 지어 보였습니다. 눈물로 한 번 씻어 낸 세상의 색깔은 이전에 보았던 것보다 훨씬 맑고 또렷했습니다.</p>
+        <p>무사시사카이로 돌아가는 전철을 타기 위해 역 계단을 오르는 가호의 발걸음은 놀라울 만큼 가볍고 단단했습니다. 주머니 속에는 여전히 조금 축축한 손수건이 들어 있었지만, 그녀의 마음은 햇볕에 잘 마른 흰 면 셔츠처럼 보송하고 편안했습니다. 이제는 누군가가 또다시 그녀의 외모나 재능을 두고 가볍게 말하더라도, 그 말에 휘둘려 자기 자신을 잃어버리지는 않을 터였습니다. 모든 상처와 혼란을 제 발로 걸어 지나온 사람만이 가질 수 있는 고요한 자존감이, 그녀의 가슴 깊은 곳에 단단히 뿌리를 내린 것입니다. 전철 문이 부드럽게 열리자 가호는 맑게 갠 오후의 빛 속으로 망설임 없이 발을 옮겼습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-27">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-29">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-29">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제29장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">다시 연 작업실 창가와 새로 그리는 그림책</h3>
+      </header>
+      <div class="scene-body">
+        <p>무사시사카이의 낡은 집으로 돌아온 가호는 며칠 전 흰 가루가 흘러내리던 복도 기둥이 깨끗하게 말라 조용히 제자리를 지키고 있는 것을 보았습니다. 마루 밑을 조용히 내려다보았지만, 이제는 그곳에서 브라질에서 온 개미핥기 부부의 목소리나 발자국 소리는 더 이상 들리지 않았습니다. 그들은 자신의 사명을 모두 마치고 조용히 본래의 먼 숲이나 기억의 저편으로 돌아간 듯했습니다. 대신 부엌 창가의 따스한 햇볕 아래에는, 작고 맑은 초록빛 눈을 가진 그림책 속 고양이가 편안히 몸을 말고 졸고 있었습니다. 가호는 소리를 내지 않으려 살며시 발걸음을 옮겨 작업실 창문을 활짝 열어 젖혔습니다.</p>
+        <p>맑은 바람과 함께 마당나무의 은은한 풀 내음이 책상 위로 가득 밀려들어 왔습니다. 가호는 붓을 맑은 물에 헹구어 내고, 오랫동안 비워 두었던 가장 큰 새 스케치북의 첫 페이지를 조심스럽게 펼쳤습니다. 예전에는 그저 귀엽고 무난한 숲속 풍경만을 그려 넣으려 애썼지만, 이제는 종이 위에서 전혀 다른 이야기가 자연스럽게 흘러나오기 시작했습니다. 한쪽 귀퉁이에는 기묘한 찻집에서 낯선 질문을 들은 평범한 소녀가, 그 곁에는 먼 남쪽 대륙에서 온 점잖은 개미핥기 부부와 어두운 골목의 칼 가는 집이 그려졌습니다. 그림 속에는 두려움도, 낯선 그림자도, 그 그림자를 정면으로 통과해 낸 용기도 모두 따뜻하고 선명한 수채화빛으로 스며들었습니다.</p>
+        <p>그림이 반쯤 채워졌을 무렵, 책상 옆 전화기가 다정하고 반가운 소리를 내며 울렸습니다. 신코이와에 사는 삼촌이 별일 없는지, 요즘은 잘 지내고 있는지 묻는 안부 전화였습니다. 가호는 붓을 내려놓고 환하게 웃으며, 이제는 어두운 밤길에서도 길을 잃지 않을 만큼 괜찮아졌다고, 곧 새로운 그림책을 완성해 가장 먼저 보내 드리겠다고 말했습니다. 수화기 너머로 들려오는 삼촌의 낮은 웃음소리에는 오랜만에 깊은 안도와 뿌듯함이 가득 묻어났습니다. 그는 역시 그럴 줄 알았다며, 좋은 이야기는 늘 그렇게 제 자리를 찾아 돌아오는 법이라고 따뜻하게 격려해 주었습니다.</p>
+        <p>전화를 끊고 난 뒤에도 가호는 오랫동안 햇살이 가득한 책상 앞에서 붓을 멈추지 않았습니다. 종이 위에 그려진 길쭉한 나무 기둥 사이로 은빛 달빛과 따뜻한 호박색 등불이 함께 켜지며, 현실보다 더 진실하고 포근한 작은 세계가 완성되어 갔습니다. 잠에서 깬 고양이가 조용히 책상 모서리에 뛰어올라와 젖은 물감 빛을 호기심 어리게 내려다보았습니다. 가호는 그런 고양이의 작은 등을 한 번 쓰다듬고, 다음 장면을 위해 맑은 노란빛 물감을 붓끝에 부드럽게 묻혔습니다. 이제 그녀의 작업실은 더 이상 세상으로부터 숨어드는 피난처가 아니라, 살아 있는 이야기를 빚어내는 가장 따뜻한 시작점이었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-28">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-30">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-30">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제30장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">나만의 이야기를 써 내려가는 가호의 내일</h3>
+      </header>
+      <div class="scene-body">
+        <p>며칠 뒤 맑고 투명한 주말 아침, 가호는 갓 완성한 그림책 원고를 정갈하게 묶어 천 가방에 넣은 뒤 무사시사카이의 골목길로 나섰습니다. 이끼 낀 담장 위로 쏟아지는 햇빛은 여전히 부드러웠고, 발밑의 작은 자갈들은 경쾌한 소리를 내며 그녀의 아침을 반겨 주었습니다. 얼마 전까지만 해도 이곳은 현실의 끝자락처럼 낯설고 아슬아슬한 경계의 동네로 느껴졌습니다. 하지만 지금은 온갖 기이한 시험과 만남을 통과하며 자기 자신을 찾아낸, 세상에서 가장 따뜻하고 정겨운 보금자리가 되어 있었습니다. 골목 모퉁이마다 피어 있는 작은 들꽃들조차 새로운 계절을 응원하듯 맑게 흔들리고 있었습니다.</p>
+        <p>문득 가호는 걸음을 멈추고, 맑게 열린 아침 하늘을 향해 깊고 시원한 숨을 들이마셨습니다. 세상은 여전히 수많은 소음과 타인의 시선, 그리고 알 수 없는 불확실함으로 가득 차 있을 것입니다. 앞으로도 때로는 무례한 말을 듣거나, 예기치 못한 어둠이 불쑥 찾아와 마음의 기둥을 흔들어 놓을지도 모릅니다. 하지만 이제 가호는 밀려드는 모든 것을 겁먹은 채 그대로 삼키지도, 무작정 외면하며 뒷걸음질 치지도 않을 것입니다. 무엇을 기꺼이 품에 안고 무엇을 단호히 걸러 낼지, 스스로 판단해 자기만의 이야기로 다시 빚어내는 법을 이미 온몸으로 배웠기 때문입니다.</p>
+        <p>스물여섯 살 그림책 작가 가호가 걸어가는 이 길은 화려하거나 완벽한 영웅의 길이 아닐지도 모릅니다. 그러나 누구의 대본도 아닌 자기 자신의 목소리로 조용하고 단단하게 써 내려가는, 세상에서 단 하나뿐인 진실한 이야기입니다. 천 가방 속의 그림책이 앞으로 어떤 독자의 손에 닿아 어떤 작은 등불이 되어 줄지는 아직 알 수 없습니다. 다만 그 이야기가 어딘가에서 홀로 망설이고 있을 또 다른 사람에게, 괜찮으니 네 삶의 중심으로 걸어가 보라는 따뜻한 신호가 되기를 가호는 조용히 바랐습니다. 좋은 이야기란 언제나 그렇게, 누군가의 내일에 조용한 쓸모와 온기를 건네며 이어지는 법이었습니다.</p>
+        <p>역으로 이어지는 넓은 언덕길 너머로, 밝고 환한 아침 햇살이 도시의 지붕들과 멀리 펼쳐진 숲을 한꺼번에 감싸 안았습니다. 가호는 천 가방 끈을 가볍게 고쳐 메며, 등 뒤에 남은 오래된 집과 수많은 기억들을 향해 마지막으로 따뜻한 눈인사를 건넸습니다. 그리고는 앞을 향해 똑바로 시선을 둔 채, 설렘과 평온이 나란히 깃든 걸음으로 새로운 하루의 문턱을 향해 천천히 걸어 나갔습니다. 그녀의 그림책도, 그녀의 삶도 이제 막 가장 아름답고 자유로운 다음 페이지를 펼치기 시작했습니다. 맑은 바람 속에서 가호의 단정한 그림자가 밝은 길을 따라 길고 힘차게 뻗어 나갔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-29">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#epilogue">전체 요약 →</a>
+      </nav>
+    </article>
+
+    <!-- 전체 요약 -->
+    <section class="panel" id="epilogue">
+      <h2 class="panel-title">
+        <span>전체 요약 · 책장을 덮으며</span>
+        <span class="panel-note">《가호》가 남기는 여운</span>
+      </h2>
+      <div class="summary-box">
+        <p>무라카미 하루키의 장편소설 《가호(원제: 夏帆 — The Tale of KAHO)》는 작가가 오랜 문학 인생에서 처음으로 여성을 단독 주인공으로 내세운 작품이자, 타인의 시선과 가족의 그늘을 넘어 자기만의 이야기를 써 내려가는 성장과 회복의 모험담입니다.</p>
+        <p>스물여섯 살의 평범한 그림책 작가 가호는 어느 날 소개팅 자리에서 사하라라는 남자에게 무례하고도 기묘한 말을 들은 뒤, 일상의 고요한 균열을 맞이합니다. 꿈과 현실의 경계에 찾아온 개미핥기 부부의 권유로 도쿄 서쪽 외곽 무사시사카이로 이사한 가호는, 그림책에서 걸어 나온 초록 눈의 고양이, 신코이와 삼촌의 조언, 외딴 골목의 칼 가는 집과 호박빛 눈의 재규어 같은 낯선 시험들을 차례로 통과합니다.</p>
+        <p>이 모든 여정은 이윽고 어릴 적부터 미묘한 거리를 두어 온 어머니의 몸과 마음을 잠식한 ‘흰개미 여왕’과의 대면으로 이어집니다. 가호는 두려움을 감추는 대신 무엇을 받아들이고 무엇을 단호히 잘라낼지 스스로 판별하며, 어머니를 억누르던 보이지 않는 속박의 실을 끊어 냅니다. 오랜 갈등이 풀어진 아침의 눈물 끝에 가호는 비로소 자기 삶의 주인이 되어, 누군가의 어두운 밤길을 비춰 줄 새로운 그림책을 조용히 펼쳐 나갑니다.</p>
+      </div>
+      <div style="margin-top: 22px; text-align: center;">
+        <a class="btn-secondary" href="#top">맨 처음으로 돌아가기</a>
+      </div>
+    </section>
+
+    <footer class="book-footer">
+      <div><strong>《가호》 30장면 · 각 20문장 이야기 책 (전체 600문장)</strong></div>
+      <div>원작: 무라카미 하루키 《가호》 (문학동네, 2026) · 핵심 줄거리를 바탕으로 새로 풀어 쓴 비공식 요약 이야기 책</div>
+      <div>※ 인쇄 버튼을 누르시면 종이 책처럼 출력하거나 PDF 파일로 저장하실 수 있습니다.</div>
+    </footer>
+  </main>
+
+  <script>
+    function setFontScale(scale, btn) {
+      document.documentElement.style.setProperty('--font-scale', String(scale));
+      document.querySelectorAll('.topbar-controls .ctrl-btn').forEach(function(b) {
+        if (b.id !== 'themeBtn') b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      try { localStorage.setItem('kahoFontScale', String(scale)); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      var isNight = document.body.classList.toggle('night-mode');
+      var btn = document.getElementById('themeBtn');
+      btn.textContent = isNight ? '종이 읽기' : '밤 읽기';
+      btn.classList.toggle('active', isNight);
+      try { localStorage.setItem('kahoTheme', isNight ? 'night' : 'paper'); } catch (e) {}
+    }
+
+    window.addEventListener('scroll', function() {
+      var doc = document.documentElement;
+      var scrollTop = doc.scrollTop || document.body.scrollTop;
+      var scrollHeight = doc.scrollHeight - doc.clientHeight;
+      var pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      document.getElementById('progressBar').style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    (function initPrefs() {
+      try {
+        var savedScale = parseFloat(localStorage.getItem('kahoFontScale'));
+        if (savedScale && !isNaN(savedScale)) {
+          document.documentElement.style.setProperty('--font-scale', String(savedScale));
+          document.querySelectorAll('.topbar-controls .ctrl-btn').forEach(function(b) {
+            if (b.id !== 'themeBtn') {
+              b.classList.toggle('active', b.getAttribute('onclick').indexOf('(' + savedScale + ',') !== -1);
+            }
+          });
+        }
+        if (localStorage.getItem('kahoTheme') === 'night') {
+          document.body.classList.add('night-mode');
+          var tBtn = document.getElementById('themeBtn');
+          tBtn.textContent = '종이 읽기';
+          tBtn.classList.add('active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
