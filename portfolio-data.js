@@ -210,6 +210,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-16"
     },
     {
+        "file":  "stories/서늘한대화_정재승 이야기책.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "study/대입 핵심 20선  .pdf",
         "date":  "2026-11-09"
     },
