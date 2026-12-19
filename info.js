@@ -74,6 +74,13 @@ window.ARTWORK_INFO = {
     cover: "_thumbs/stories/High/정의란 무엇인가 — 스토리보드로 보는 해설_cover.webp"
   },
 
+  "apps/AI 가사 뮤직비디오 스튜디오.html": {
+    title: "AI 가사 뮤직비디오 스튜디오 (소개)",
+    description: "노래를 넣으면 가사를 받아 적고 장면 그림을 그려 가사 자막 뮤직비디오(MP4)를 만들어 주는 내 컴퓨터용 앱 소개",
+    tags: ["뮤직비디오", "직접 만든 앱"],
+    order: 1
+  },
+
   "apps/수노분석영상스튜디오.html": {
     title: "수노 분석 영상 스튜디오",
     description: "음원을 분석해 Suno 스타일·가사를 만들고, 장면 이미지와 가사 영상(MP4)까지 제작 (Gemini 키 필요)",
