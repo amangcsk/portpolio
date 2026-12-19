@@ -226,8 +226,13 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-20"
     },
     {
+<<<<<<< HEAD
         "file":  "stories/일리아스와_오디세이아_이야기책.html",
         "date":  "2026-11-16"
+=======
+        "file":  "stories/트렌드코리아2027_김난도 이야기책.html",
+        "date":  "2026-12-20"
+>>>>>>> f243cdff10b53aefee79a937d5716534609820da
     },
     {
         "file":  "study/대입 핵심 20선  .pdf",
@@ -373,6 +378,10 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "storyboard/홍길동.html",
         "date":  "2026-11-20"
+    },
+    {
+        "file":  "apps/AI 가사 뮤직비디오 스튜디오.html",
+        "date":  "2026-12-20"
     },
     {
         "file":  "apps/retro brickout 1.html",
