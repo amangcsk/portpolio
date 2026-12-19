@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 가사 뮤직비디오 스튜디오 - 앱 소개</title>
+<!--
+  ★ 이 파일은 "AI 가사 뮤직비디오 스튜디오"(내 컴퓨터의 D:\claude\music-video-studio 앱)를 소개하는 쪽입니다.
+  ★ 앱 화면 사진 넣는 법 (아주 쉬움)
+     1) 앱을 켜고 화면을 찍습니다. (윈도우 키 + Shift + S → 영역 선택 → 그림판에 붙여 넣고 저장)
+     2) 아래 이름 그대로 저장해서 apps\mv-studio 폴더에 넣습니다.
+          화면1_첫화면.png      : 앱을 처음 켰을 때 화면 (음원 올리는 곳)
+          화면2_가사와장면.png  : 가사 표와 장면 그림 카드가 보이는 화면
+          화면3_완성.png        : 영상이 완성되어 재생되는 화면
+     3) 사진을 넣으면 "여기에 화면 사진이 들어갑니다" 네모 자리에 저절로 나옵니다.
+        (.png 대신 .jpg 로 저장했다면 아래 data-src 의 끝 글자만 .jpg 로 바꾸세요)
+-->
+<style>
+:root{
+  --bg:#1b1a19; --card:#2a2826; --line:#3b3733; --text:#ebe5da; --muted:#a39b8d;
+  --gold:#c9a45c; --gold-soft:#e0c48a;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Batang",serif;
+  --sans:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.75;word-break:keep-all}
+img{max-width:100%;display:block}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+header{text-align:center;padding:12px 0 28px;border-bottom:1px solid var(--line)}
+header .icon{font-size:48px;line-height:1}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,5vw,36px);color:var(--gold-soft);margin-top:10px}
+.lead{margin-top:12px;font-size:clamp(17px,2.6vw,20px)}
+.badge{display:inline-block;margin-top:14px;padding:5px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.45);color:var(--gold-soft);font-size:15px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.4vw,26px);color:var(--gold-soft);margin:40px 0 14px}
+p.note{color:var(--muted);font-size:16px;margin-top:8px}
+.hero-img{margin-top:24px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 62px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1b1a19;font-weight:700;display:grid;place-items:center}
+.steps b{color:var(--gold-soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:18px;color:var(--gold-soft);margin-bottom:6px}
+.card p{font-size:16px;color:var(--text)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+figure{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:8px 12px;font-size:15px;color:var(--muted)}
+.slot .empty{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;border-bottom:1px dashed var(--gold);background:repeating-linear-gradient(45deg,#24211f,#24211f 12px,#272422 12px,#272422 24px);color:var(--muted);font-size:15px}
+.slot .empty b{display:block;color:var(--gold-soft);font-size:16px;margin-bottom:4px}
+.slot .empty code{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;background:#1b1a19;color:var(--gold-soft);font-size:14px}
+.songs{display:flex;flex-wrap:wrap;gap:8px}
+.songs span{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.btn{display:inline-block;margin-top:18px;padding:12px 24px;border-radius:999px;background:var(--gold);color:#1b1a19;font-weight:700;text-decoration:none;font-size:17px}
+.btn:hover{background:var(--gold-soft)}
+dl{display:grid;gap:10px}
+dt{color:var(--gold-soft);font-weight:700}
+dd{margin:0 0 4px;color:var(--text);font-size:16px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="icon" aria-hidden="true">🎬</div>
+  <h1>AI 가사 뮤직비디오 스튜디오</h1>
+  <p class="lead">노래 파일 하나만 넣으면, 가사가 흐르고<br>노래에 어울리는 그림이 바뀌는 뮤직비디오를 만들어 줍니다.</p>
+  <span class="badge">내 컴퓨터에서 쓰는 앱 · 직접 만들었습니다</span>
+  <div class="hero-img"><img src="mv-studio/장면예시1.webp" alt="이 앱이 만든 수채화풍 장면 그림: 바닷가에 선 남자"></div>
+</header>
+
+<h2>한마디로 무엇인가요?</h2>
+<p>제가 만든 노래(음원)를 넣으면, 앱이 노래 속 가사를 알아듣고 한 줄씩 받아 적은 뒤, 가사 내용에 맞는 장면 그림을 10~16장 그려서, <b>가사 자막이 흐르는 영상(MP4 파일)</b>으로 합쳐 줍니다. 이 전시관의 뮤직 비디오 여러 편이 이 앱으로 만들어졌습니다.</p>
+<p class="note">※ MP4 : 휴대폰·컴퓨터·유튜브 어디서나 재생되는 가장 흔한 영상 파일 형식입니다.</p>
+
+<h2>만드는 순서</h2>
+<ol class="steps">
+  <li><b>앱 켜기</b> : 앱 폴더의 <b>run.bat</b> 을 두 번 누르면 검은 창이 뜨고 인터넷 창(브라우저)에 앱 화면이 열립니다. 검은 창을 닫으면 앱이 꺼집니다.</li>
+  <li><b>노래 올리기</b> : "새 영상 만들기"에서 노래 파일을 올립니다. 가사 파일이 있으면 같이 올리고, 없으면 앱이 노래를 듣고 가사를 알아서 받아 적습니다.</li>
+  <li><b>가사 고치기</b> : 받아 적은 가사가 표로 나옵니다. 틀린 글자나 시간이 어긋난 곳을 고칩니다.</li>
+  <li><b>가사 분석 (골라서)</b> : 가사를 읽고 트로트·발라드 같은 장르와 분위기를 알려 주고, 어울리는 그림 화풍(수채화 등)을 골라 줍니다.</li>
+  <li><b>① 장면 만들기</b> : 가사를 10~16개 장면으로 나누고 장면마다 어떤 그림을 그릴지 정합니다. 마음에 안 드는 장면은 내 사진이나 영상으로 바꿀 수 있습니다.</li>
+  <li><b>② 영상 만들기</b> : 그림을 그리고, 가사 자막과 노래를 붙여 영상 한 편으로 합칩니다.</li>
+  <li><b>완성</b> : 화면에서 바로 틀어 보고 내려받습니다. 유튜브에 올리거나 이 전시관에 걸면 됩니다.</li>
+</ol>
+
+<h2>앱 화면</h2>
+<div class="gallery">
+  <figure class="slot" data-src="mv-studio/화면1_첫화면.png" data-name="화면1_첫화면.png"><figcaption>처음 화면 : 노래를 올리는 곳</figcaption></figure>
+  <figure class="slot" data-src="mv-studio/화면2_가사와장면.png" data-name="화면2_가사와장면.png"><figcaption>가사 표와 장면 그림 카드</figcaption></figure>
+  <figure class="slot" data-src="mv-studio/화면3_완성.png" data-name="화면3_완성.png"><figcaption>완성된 영상 재생 화면</figcaption></figure>
+</div>
+
+<h2>이 앱이 그린 장면 그림</h2>
+<div class="gallery">
+  <figure><img src="mv-studio/장면예시1.webp" alt="바닷가에 선 남자, 수채화풍" loading="lazy"><figcaption>〈회상〉 중 한 장면</figcaption></figure>
+  <figure><img src="mv-studio/장면예시2.webp" alt="가로등 아래 눈물 흘리는 남자" loading="lazy"><figcaption>〈바람결에 부치노라〉 중 한 장면</figcaption></figure>
+  <figure><img src="mv-studio/장면예시3.webp" alt="동백꽃 핀 항구의 여인" loading="lazy"><figcaption>〈굽이굽이 돌아온 길목마다〉 중 한 장면</figcaption></figure>
+</div>
+
+<h2>좋은 점</h2>
+<div class="cards">
+  <div class="card"><h3>가사를 알아서 받아 적어요</h3><p>가사 파일이 없어도 노래에서 목소리만 골라 듣고 가사와 시간을 맞춰 적습니다.</p></div>
+  <div class="card"><h3>내 사진도 넣을 수 있어요</h3><p>가족 사진이나 직접 찍은 영상을 장면에 끼워 넣을 수 있습니다. 영상의 소리는 빼고 화면만 씁니다.</p></div>
+  <div class="card"><h3>끝까지 완성돼요</h3><p>그림 그리기가 실패해도 대신 그림을 넣어 영상은 끝까지 만들어집니다. 도중에 꺼져도 이어서 합니다.</p></div>
+  <div class="card"><h3>파일이 가벼워요</h3><p>"작게" 설정으로 만들면 영상 용량이 절반쯤으로 줄어 올리고 보내기가 쉽습니다.</p></div>
+</div>
+
+<h2>이 앱으로 만든 뮤직 비디오</h2>
+<div class="songs">
+  <span>굽이굽이 돌아온 길목마다</span><span>꺽어 주세요</span><span>바람결에 부치노라</span>
+  <span>친구 그 동반자</span><span>회상</span><span>가슴에 묻은 밤</span><span>세월의 꽃</span><span>꽃진 자리에</span>
+</div>
+<a class="btn" id="goMv" href="../index.html#musicvideo" target="_top">뮤직 비디오 보러 가기 ›</a>
+
+<h2>어려운 말 풀이</h2>
+<dl>
+  <dt>AI (인공지능)</dt><dd>사람처럼 듣고, 읽고, 그림을 그리도록 훈련된 컴퓨터 프로그램입니다.</dd>
+  <dt>Whisper (위스퍼)</dt><dd>노래나 말소리를 듣고 글자로 받아 적어 주는 AI입니다.</dd>
+  <dt>Demucs (디먹스)</dt><dd>노래에서 반주와 목소리를 따로 떼어 내는 AI입니다. 목소리만 있어야 가사를 더 잘 받아 적습니다.</dd>
+  <dt>Gemini (제미나이)</dt><dd>구글의 AI입니다. 가사를 읽고 장면을 정하고 그림을 그려 줍니다. 쓰려면 "키"(사용 허가 번호)가 필요합니다.</dd>
+  <dt>GPU (그래픽 카드)</dt><dd>그림·영상 계산을 빠르게 해 주는 컴퓨터 부품입니다. 가사 받아 적기를 내 컴퓨터에서 빠르게 하는 데 씁니다.</dd>
+</dl>
+
+<footer>이 앱은 제 컴퓨터에서만 돌아가는 프로그램이라 이 쪽에서 바로 실행되지는 않습니다. 소개와 결과물만 전시합니다.</footer>
+</div>
+
+<script>
+/* 앱 화면 사진 자리 : 사진 파일이 있으면 보여 주고, 없으면 "여기에 넣으세요" 안내를 보여 줍니다 */
+document.querySelectorAll(".slot").forEach(function(fig){
+  var img = new Image();
+  img.alt = fig.querySelector("figcaption").textContent;
+  img.onload = function(){ fig.insertBefore(img, fig.firstChild); };
+  img.onerror = function(){
+    var box = document.createElement("div");
+    box.className = "empty";
+    box.innerHTML = "<div><b>여기에 앱 화면 사진이 들어갑니다</b>apps 폴더 안 mv-studio 폴더에<br>아래 이름으로 넣어 주세요<br><code></code></div>";
+    box.querySelector("code").textContent = fig.getAttribute("data-name");
+    fig.insertBefore(box, fig.firstChild);
+  };
+  img.src = fig.getAttribute("data-src");
+});
+/* 전시관 안의 창에서 열렸으면, 창을 닫고 뮤직 비디오 분류로 바로 이동합니다 */
+document.getElementById("goMv").addEventListener("click", function(e){
+  try{
+    if(window.parent !== window && typeof window.parent.goCat === "function"){
+      e.preventDefault();
+      var P = window.parent, m = P.document.getElementById("frameModal");
+      P.goCat("musicvideo");
+      if(m && P.closeModal) P.closeModal(m);   /* 창을 닫으면 이 쪽이 사라지므로 맨 마지막에 */
+    }
+  }catch(err){ /* 다른 주소에서 열렸으면 그냥 링크로 이동 */ }
+});
+</script>
+</body>
+</html>
