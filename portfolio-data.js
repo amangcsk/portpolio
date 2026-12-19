@@ -210,6 +210,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-16"
     },
     {
+        "file":  "stories/서늘한대화_정재승 이야기책.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "stories/시대예보_경량문명의 탄생_송길영 이야기책.html",
         "date":  "2026-12-20"
     },
