@@ -363,6 +363,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-20"
     },
     {
+        "file":  "apps/AI 가사 뮤직비디오 스튜디오.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "apps/retro brickout 1.html",
         "date":  "2025-11-26"
     },
