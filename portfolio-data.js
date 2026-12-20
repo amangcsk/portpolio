@@ -214,6 +214,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-20"
     },
     {
+        "file":  "stories/괴테는 모든 것을 말했다_스즈키 유이.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "stories/모순_양귀자.html",
         "date":  "2026-12-20"
     },
@@ -222,17 +226,32 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-20"
     },
     {
+        "file":  "stories/세네카_오늘을빼앗기고있는당신에게 이야기책.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "stories/시대예보_경량문명의 탄생_송길영 이야기책.html",
         "date":  "2026-12-20"
     },
     {
-<<<<<<< HEAD
+        "file":  "stories/싯다르타_헤르만 헤세.html",
+        "date":  "2026-12-20"
+    },
+    {
+        "file":  "stories/인피니티 머신_세바스찬 말라비.html",
+        "date":  "2026-12-20"
+    },
+    {
         "file":  "stories/일리아스와_오디세이아_이야기책.html",
         "date":  "2026-11-16"
-=======
+    },
+    {
         "file":  "stories/트렌드코리아2027_김난도 이야기책.html",
         "date":  "2026-12-20"
->>>>>>> f243cdff10b53aefee79a937d5716534609820da
+    },
+    {
+        "file":  "stories/프로젝트 헤일메리_앤디 위어.html",
+        "date":  "2026-12-20"
     },
     {
         "file":  "study/대입 핵심 20선  .pdf",

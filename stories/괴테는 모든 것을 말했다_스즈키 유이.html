@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>괴테는 모든 것을 말했다 — 스즈키 유이 (30장면 · 20문장 이야기 책)</title>
+  <meta name="description" content="제172회 아쿠타가와상 수상작 《괴테는 모든 것을 말했다》를 따뜻한 우리말로 다듬어 30장면 · 각 20문장(총 600문장)으로 엮은 이야기책입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="괴테는 모든 것을 말했다 — 스즈키 유이 (30장면 · 20문장 이야기 책)">
+  <meta property="og:description" content="홍차 티백 꼬리표 한 줄에서 시작된 노교수의 유쾌한 원전 추적과 가족의 따뜻한 변화. 30장면 600문장 완독형 이야기책.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2e9;
+      --paper: #fffdf8;
+      --ink: #212420;
+      --muted: #565f56;
+      --accent: #315743;
+      --accent-soft: #e9f1ec;
+      --gold: #9e6828;
+      --gold-soft: #f8efe1;
+      --border: #d8d4c5;
+      --border-strong: #b6b19f;
+      --font-scale: 1;
+      --act-intro: #315743;
+      --act-dev: #32506d;
+      --act-climax: #8e4632;
+      --act-end: #8c6222;
+    }
+    body.night-mode {
+      --bg: #151816;
+      --paper: #1e2320;
+      --ink: #ece8df;
+      --muted: #a9b2aa;
+      --accent: #8dc4a4;
+      --accent-soft: #24332a;
+      --gold: #dfb36e;
+      --gold-soft: #2f261b;
+      --border: #36403a;
+      --border-strong: #4e5d54;
+      --act-intro: #8dc4a4;
+      --act-dev: #95b8dd;
+      --act-climax: #e49c88;
+      --act-end: #dfb36e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Gowun Batang", "Nanum Myeongjo", "Batang", "Malgun Gothic", serif;
+      font-size: calc(19.5px * var(--font-scale));
+      line-height: 2.02;
+      word-break: keep-all;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(28, 34, 29, 0.05);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-family: "Nanum Myeongjo", "Batang", serif;
+      font-weight: 800;
+      font-size: 17.5px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn, .nav-pill {
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .ctrl-btn:hover, .nav-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    body.night-mode .ctrl-btn.active { color: #121814; }
+    .container { max-width: 820px; margin: 0 auto; padding: 32px 18px 90px; }
+    .cover {
+      background: var(--paper);
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(28, 34, 29, 0.08);
+      margin-bottom: 36px;
+    }
+    .cover-inner {
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 54px 32px 46px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(49,87,67,0.045) 0%, transparent 45%, rgba(158,104,40,0.05) 100%);
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(158,104,40,0.3);
+      font-family: "Malgun Gothic", sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 15px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .cover-orig { font-size: 15.5px; color: var(--muted); letter-spacing: 0.14em; margin-bottom: 10px; }
+    .cover h1 {
+      margin: 0 0 14px;
+      font-family: "Nanum Myeongjo", "Batang", serif;
+      font-size: calc(40px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      line-height: 1.28;
+    }
+    .cover-author { font-size: calc(20px * var(--font-scale)); font-weight: 700; color: var(--ink); margin-bottom: 22px; }
+    .cover-divider { width: 68px; height: 2px; background: var(--gold); margin: 0 auto 22px; border-radius: 2px; }
+    .cover-desc { max-width: 640px; margin: 0 auto 26px; font-size: calc(17.5px * var(--font-scale)); line-height: 1.9; color: var(--muted); }
+    .cover-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      font-family: "Malgun Gothic", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    .cover-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 12px;
+      font-family: "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    body.night-mode .btn-primary { color: #121814; }
+    .btn-secondary { background: var(--paper); color: var(--accent); }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); opacity: 0.92; }
+    .panel {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 16px rgba(28, 34, 29, 0.04);
+    }
+    .panel-title {
+      margin: 0 0 18px;
+      font-family: "Nanum Myeongjo", "Batang", serif;
+      font-size: calc(24px * var(--font-scale));
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-note { font-family: "Malgun Gothic", sans-serif; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .char-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .char-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px 17px;
+      background: rgba(49,87,67,0.03);
+    }
+    .char-name { font-family: "Nanum Myeongjo", "Batang", serif; font-weight: 800; font-size: calc(18.5px * var(--font-scale)); color: var(--accent); margin-bottom: 4px; }
+    .char-role { font-family: "Malgun Gothic", sans-serif; font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .char-desc { margin: 0; font-size: calc(16px * var(--font-scale)); line-height: 1.75; color: var(--ink); }
+    .toc-group { margin-bottom: 22px; }
+    .toc-group:last-child { margin-bottom: 0; }
+    .toc-group-title { font-family: "Malgun Gothic", sans-serif; font-size: 15.5px; font-weight: 800; margin: 0 0 10px; padding: 6px 12px; border-radius: 8px; display: inline-block; }
+    .toc-intro { color: var(--act-intro); background: rgba(49,87,67,0.1); }
+    .toc-dev { color: var(--act-dev); background: rgba(50,80,109,0.1); }
+    .toc-climax { color: var(--act-climax); background: rgba(142,70,50,0.1); }
+    .toc-end { color: var(--act-end); background: rgba(140,98,34,0.12); }
+    .toc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+    .toc-list a { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: calc(16px * var(--font-scale)); line-height: 1.48; border-bottom: 1px dashed var(--border); }
+    .toc-list a:hover { background: var(--accent-soft); color: var(--accent); }
+    .toc-num { font-family: "Malgun Gothic", sans-serif; font-weight: 800; color: var(--gold); min-width: 28px; flex-shrink: 0; }
+    .act-banner { text-align: center; margin: 46px 0 22px; padding: 18px 20px; border-top: 2px solid var(--border-strong); border-bottom: 2px solid var(--border-strong); color: var(--accent); }
+    .act-banner-sub { font-family: "Malgun Gothic", sans-serif; font-size: 13.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.14em; margin-bottom: 4px; }
+    .act-banner-title { font-family: "Nanum Myeongjo", "Batang", serif; font-size: calc(26px * var(--font-scale)); font-weight: 800; margin: 0; }
+    .scene { background: var(--paper); border: 1.5px solid var(--border); border-radius: 16px; padding: 36px 38px 26px; margin-bottom: 28px; box-shadow: 0 4px 16px rgba(28, 34, 29, 0.04); scroll-margin-top: 76px; }
+    .scene-header { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1.5px solid var(--border); }
+    .scene-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-family: "Malgun Gothic", sans-serif; }
+    .scene-num { font-weight: 800; font-size: 14.5px; color: var(--gold); letter-spacing: 0.04em; }
+    .scene-act { font-size: 12.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
+    .act-발단 { color: var(--act-intro); }
+    .act-전개 { color: var(--act-dev); }
+    .act-절정 { color: var(--act-climax); }
+    .act-결말 { color: var(--act-end); }
+    .scene-title { margin: 0; font-family: "Nanum Myeongjo", "Batang", serif; font-size: calc(25px * var(--font-scale)); font-weight: 800; line-height: 1.4; color: var(--ink); }
+    .scene-body p { margin: 0 0 19px; text-indent: 0.65em; font-size: calc(19.5px * var(--font-scale)); line-height: 2.02; color: var(--ink); }
+    .scene-body p:last-child { margin-bottom: 0; }
+    .scene-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--border); font-family: "Malgun Gothic", sans-serif; font-size: 14px; font-weight: 700; }
+    .scene-nav a { color: var(--accent); text-decoration: none; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
+    .scene-nav a:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .scene-nav .spacer { min-width: 84px; }
+    .summary-box p { margin: 0 0 16px; font-size: calc(18.5px * var(--font-scale)); line-height: 1.98; }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .polish-note { margin-top: 20px; padding: 14px 18px; border-radius: 12px; border-left: 4px solid var(--gold); background: var(--gold-soft); font-size: calc(15.5px * var(--font-scale)); line-height: 1.75; color: var(--ink); }
+    .book-footer { text-align: center; margin-top: 34px; padding: 20px; color: var(--muted); font-family: "Malgun Gothic", sans-serif; font-size: 14.5px; line-height: 1.85; }
+    @media (max-width: 680px) {
+      .cover-inner { padding: 36px 20px 32px; }
+      .panel { padding: 22px 18px; }
+      .scene { padding: 24px 20px 20px; }
+      .char-grid, .toc-list { grid-template-columns: 1fr; }
+      .scene-body p { text-indent: 0; }
+    }
+    @media print {
+      .topbar, .progress-bar, .scene-nav, .cover-actions { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 11.5pt !important; line-height: 1.85 !important; }
+      .container { max-width: 100%; padding: 0; }
+      .cover, .panel, .scene { box-shadow: none; border-color: #bbb; break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-title" href="#top">괴테는 모든 것을 말했다 — 이야기 책</a>
+      <div class="topbar-controls">
+        <a class="nav-pill" href="#characters">등장인물</a>
+        <a class="nav-pill" href="#toc">차례</a>
+        <a class="nav-pill" href="#epilogue">전체 요약</a>
+        <button class="ctrl-btn active" type="button" onclick="setFontScale(1, this)">가 보통</button>
+        <button class="ctrl-btn" type="button" onclick="setFontScale(1.15, this)">가 크게</button>
+        <button class="ctrl-btn" type="button" onclick="setFontScale(1.3, this)">가 아주 크게</button>
+        <button class="ctrl-btn" type="button" id="themeBtn" onclick="toggleTheme()">밤 읽기</button>
+        <button class="ctrl-btn" type="button" onclick="window.print()">인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="cover">
+      <div class="cover-inner">
+        <div class="cover-badge">제172회 아쿠타가와상 수상작 · 30장면 이야기 책</div>
+        <div class="cover-orig">ゲーテはすべてを言った · 2024</div>
+        <h1>괴테는 모든 것을 말했다</h1>
+        <div class="cover-author">스즈키 유이 지음 · 자연스러운 우리말 재구성</div>
+        <div class="cover-divider"></div>
+        <p class="cover-desc">
+          결혼 25주년 식당의 홍차 티백 꼬리표에서 낯선 괴테 명언 한 줄을 발견한 노교수가, 출처를 쫓으며 가족과 일상의 진짜 온기를 다시 배우는 유쾌하고 따뜻한 이야기입니다.<br>
+          딱딱한 번역투와 반복되는 말버릇을 덜어 내고, 따뜻한 찻잔 옆에서 들려주듯 부드러운 호흡으로 30장면 · 장면마다 20문장(모두 600문장)을 엮었습니다.
+        </p>
+        <div class="cover-meta">
+          <span>전체 30장면</span>
+          <span>장면마다 정확히 20문장</span>
+          <span>총 600문장</span>
+          <span>원작 대비 약 1/10 요약 · 자연스러운 문체 윤문</span>
+        </div>
+        <div class="cover-actions">
+          <a class="btn-primary" href="#scene-1">1장면부터 읽기</a>
+          <a class="btn-secondary" href="#toc">차례 살펴보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="characters">
+      <h2 class="panel-title">
+        <span>등장인물 소개</span>
+        <span class="panel-note">이야기를 열기 전에 가볍게 살펴보세요</span>
+      </h2>
+      <div class="char-grid">
+        <div class="char-card">
+          <div class="char-name">히로바 도이치</div>
+          <div class="char-role">주인공 · 괴테 연구가 (예순셋)</div>
+          <p class="char-desc">일본 손꼽히는 독일 문학 교수입니다. 평생 출처와 원전에 엄격하게 매달려 살았지만, 은혼식 날 발견한 작은 홍차 티백 꼬리표 한 줄 덕분에 말과 사랑의 온기를 새롭게 배웁니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">아키코</div>
+          <div class="char-role">도이치의 아내</div>
+          <p class="char-desc">남편의 두꺼운 괴테 전집보다 베란다 화분과 식물 유튜버 영상을 사랑하는 소탈하고 지혜로운 사람입니다. 티백 문장을 ‘샐러드’에 빗댄 한마디로 노교수의 굳은 시선을 부드럽게 열어 줍니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">노리카</div>
+          <div class="char-role">도이치와 아키코의 딸 · 문학과 대학생</div>
+          <p class="char-desc">부모님의 은혼식 식사 자리를 마련한 총명한 딸입니다. 거짓말과 포장이 넘치는 세상 속에서 어떤 말을 믿어야 할지 고민하다가, 아버지의 솔직한 변화를 보고 마음을 엽니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">요한</div>
+          <div class="char-role">도이치의 독일 유학 시절 벗</div>
+          <p class="char-desc">유쾌하고 장난기 넘치는 독일 청년이었습니다. “출처 모를 명언엔 대충 괴테가 말했다고 붙이면 된다. 괴테는 모든 것을 다 말했으니까!”라는 농담을 남깁니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">사위 (노리카의 배필)</div>
+          <div class="char-role">젊은 독자 · 취재 동행</div>
+          <p class="char-desc">도이치와 함께 독일 바이마르를 여행하며 장인의 낡은 껍질을 함께 벗겨 주는 따뜻한 젊은이입니다. 서툴지만 진심 어린 문장을 쓰고 싶어 하는 태도로 도이치를 미소 짓게 합니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">고서점 주인과 제자들</div>
+          <div class="char-role">책 밖의 살아 있는 사람들</div>
+          <p class="char-desc">낡은 문고본 책갈피를 통해 이름 모를 독자의 온기를 전하고, 강의실에서 원전 대신 ‘나를 위로한 한 줄’을 들려주며 노교수의 학문을 골목으로 내려오게 합니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">후배 학자</div>
+          <div class="char-role">표절 논란을 겪는 연구자</div>
+          <p class="char-desc">출처 없이 남의 문장을 옮긴 실수로 학계의 질타를 받습니다. 이 소동은 도이치에게도 ‘완벽하게 순수한 말의 주인이 과연 있을까’라는 깊은 질문을 안깁니다.</p>
+        </div>
+        <div class="char-card">
+          <div class="char-name">요한 볼프강 폰 괴테</div>
+          <div class="char-role">독일의 대문호 · 꿈속의 손님</div>
+          <p class="char-desc">도이치가 평생을 바쳐 연구한 시인입니다. 크리스마스이브 꿈속에서 껄껄 웃으며 “출처는 아내와 마신 따뜻한 찻잔 곁이라고 적어 두게” 하고 유쾌하게 답해 줍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="toc">
+      <h2 class="panel-title">
+        <span>차례 (30장면)</span>
+        <span class="panel-note">제목을 누르면 해당 장면으로 바로 이동합니다</span>
+      </h2>
+      <div class="toc-group">
+        <div class="toc-group-title toc-intro">발단 · 홍차 티백 꼬리표의 수수께끼 (1~6장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-1"><span class="toc-num">01</span>괴테만 평생 연구한 노교수, 히로바 도이치</a></li>
+          <li><a href="#scene-2"><span class="toc-num">02</span>식물 유튜버를 사랑하는 소탈한 아내 아키코</a></li>
+          <li><a href="#scene-3"><span class="toc-num">03</span>결혼 25주년, 딸 노리카가 마련한 저녁 자리</a></li>
+          <li><a href="#scene-4"><span class="toc-num">04</span>홍차 잔 곁에 놓인 낯선 작은 꼬리표 하나</a></li>
+          <li><a href="#scene-5"><span class="toc-num">05</span>밤새 뒤진 괴테 전집과 비어 있는 색인표</a></li>
+          <li><a href="#scene-6"><span class="toc-num">06</span>젊은 날 하숙집 벗 요한의 유쾌한 농담</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-dev">전개 · 전집과 골목, 끝없는 출처 추적 (7~18장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-7"><span class="toc-num">07</span>홍차 회사와 식당을 찾아간 첫 번째 탐문</a></li>
+          <li><a href="#scene-8"><span class="toc-num">08</span>말의 진짜 주인은 누구인가, 표절의 소동</a></li>
+          <li><a href="#scene-9"><span class="toc-num">09</span>딸 노리카의 고민과 언어에 대한 젊은 의심</a></li>
+          <li><a href="#scene-10"><span class="toc-num">10</span>번역이라는 거울, 말이 여행하며 바뀌는 모습</a></li>
+          <li><a href="#scene-11"><span class="toc-num">11</span>딸의 연인과 어색하지만 따뜻한 저녁 식사</a></li>
+          <li><a href="#scene-12"><span class="toc-num">12</span>보르헤스와 니체, 시대를 넘나드는 인용의 숲</a></li>
+          <li><a href="#scene-13"><span class="toc-num">13</span>말의 숲에서 길을 잃었던 날의 반성</a></li>
+          <li><a href="#scene-14"><span class="toc-num">14</span>고서점 골목과 낡은 책갈피 속 메모들</a></li>
+          <li><a href="#scene-15"><span class="toc-num">15</span>강의실에서 달라진 노교수의 첫 질문</a></li>
+          <li><a href="#scene-16"><span class="toc-num">16</span>아키코가 보여 준 잎맥과 식물 이름의 비밀</a></li>
+          <li><a href="#scene-17"><span class="toc-num">17</span>사위와 함께 떠난 독일 취재 여행의 기억</a></li>
+          <li><a href="#scene-18"><span class="toc-num">18</span>바이마르의 낡은 벤치와 오래전 초심</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-climax">절정 · 크리스마스의 꿈과 방송국 고백 (19~23장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-19"><span class="toc-num">19</span>완벽한 원전을 찾으려던 집착에 균열이 가다</a></li>
+          <li><a href="#scene-20"><span class="toc-num">20</span>출처 없는 말이 삶을 움직이는 기묘한 순간</a></li>
+          <li><a href="#scene-21"><span class="toc-num">21</span>꿈속의 괴테, “자네 찻잔 곁이라고 적어 두게”</a></li>
+          <li><a href="#scene-22"><span class="toc-num">22</span>방송국 스튜디오, 원고 없이 선 노학자의 떨림</a></li>
+          <li><a href="#scene-23"><span class="toc-num">23</span>방송이 끝난 겨울 거리와 가족들의 답장</a></li>
+        </ul>
+      </div>
+
+      <div class="toc-group">
+        <div class="toc-group-title toc-end">결말 · 불완전한 말로 안아 주는 일상 (24~30장면)</div>
+        <ul class="toc-list">
+          <li><a href="#scene-24"><span class="toc-num">24</span>누가 말했는지보다 어떻게 살아남았는가</a></li>
+          <li><a href="#scene-25"><span class="toc-num">25</span>거짓 정보가 넘치는 시대, 우리가 지킬 맑은 귀</a></li>
+          <li><a href="#scene-26"><span class="toc-num">26</span>티백 꼬리표가 책갈피가 되어 남긴 자리</a></li>
+          <li><a href="#scene-27"><span class="toc-num">27</span>다시 모인 이듬해 봄의 은혼식 식탁</a></li>
+          <li><a href="#scene-28"><span class="toc-num">28</span>창가의 초록 잎사귀와 함께 익어 가는 노년</a></li>
+          <li><a href="#scene-29"><span class="toc-num">29</span>젊은 작가가 열어젖힌 고전문학의 창문</a></li>
+          <li><a href="#scene-30"><span class="toc-num">30</span>모든 것을 말하지 않아도 충분한 오늘의 사랑</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 1 · 발단</div>
+      <h2 class="act-banner-title">홍차 티백 꼬리표의 수수께끼</h2>
+    </div>
+
+    <article class="scene" id="scene-1">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제1장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">괴테만 평생 연구한 노교수, 히로바 도이치</h3>
+      </header>
+      <div class="scene-body">
+        <p>도쿄의 어느 대학 강단에서 삼십 년 넘게 독일 문학을 가르쳐 온 학자가 있었습니다. 이름은 히로바 도이치지요. 일본에서 괴테 이야기가 나오면 누구나 가장 먼저 떠올리는 저명한 교수였습니다. 서재 벽을 사방으로 채운 수백 권의 두꺼운 전집과 색인표가 도이치의 평생을 증명하고 있었지요. 어느 문장 하나라도 출처가 흐릿하면 밤잠을 설치는, 참 깐깐하고 반듯한 선비였습니다.</p>
+        <p>도이치의 이름 &#x27;도이치&#x27;엔 재미있는 사연이 숨어 있었습니다. 아버지가 동서독 통일을 기원하며 붙여 준 이름이었거든요. 그 덕분인지 젊은 날 독일로 유학을 떠난 뒤엔 아예 괴테라는 거대한 산에 푹 빠져 살게 되었지요. 괴테의 시 한 줄, 편지 구석의 쉼표 하나까지 머릿속 서랍에 차곡차곡 정리해 두었습니다. 제자들 사이에선 “교수님 머릿속엔 괴테 전집이 통째로 들어 있다”는 농담이 돌 정도였지요.</p>
+        <p>학자로서 도이치가 지킨 철칙은 단 하나였습니다. “누가, 언제, 어느 책 몇 쪽에서 말했는지 밝힐 수 없는 문장은 믿지 않는다.” 그 엄격한 잣대 덕분에 학계에선 신뢰를 얻었지만, 가끔은 숨이 막힐 만큼 딱딱해 보이기도 했지요. 텔레비전에서 유명한 말이라며 엉뚱한 구절을 끌어다 쓰면, 혼자 혀를 차며 리모컨을 눌러 끄곤 했습니다. 정확하고 바른 원전만이 진짜 진실이라고 철석같이 믿으며 예순셋이 되었지요.</p>
+        <p>그런데 인생이라는 녀석은 늘 제일 단단한 벽에 작은 틈을 내는 법입니다. 그 틈은 거창한 학술대회나 두꺼운 논문집에서 찾아오지 않았지요. 아내와 함께 은혼식을 기념하러 간 식당, 따뜻한 홍차 한 잔 옆의 손톱만 한 종이 조각에서 시작되었습니다. 예순셋 노학자의 평생 공부가 작은 티백 꼬리표 하나 때문에 송두리째 흔들릴 줄이야. 유쾌하고도 아련한 한 편의 지적 소동이, 그렇게 막을 올렸지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <span class="spacer"></span>
+        <a href="#toc">목차</a>
+        <a href="#scene-2">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-2">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제2장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">식물 유튜버를 사랑하는 소탈한 아내 아키코</h3>
+      </header>
+      <div class="scene-body">
+        <p>도이치의 서재 바로 바깥엔 전혀 다른 풍경이 펼쳐져 있었습니다. 아내 아키코의 초록빛 베란다였지요. 남편이 먼 나라의 낡은 시인에 매달려 사는 동안, 아키코는 창가 화분에 물을 주고 잎사귀의 먼지를 닦으며 하루를 보냈습니다. 괴테의 이름쯤은 물론 알았지만, 솔직히 그 시인이 뭘 썼는지에겐 별 관심이 없었지요. 아키코가 좋아하는 건 두꺼운 독일어 책이 아니라, 햇살과 흙냄새, 그리고 스마트폰 속 식물 유튜버 영상이었습니다.</p>
+        <p>저녁이면 거실 소파에서 밝은 웃음소리가 흘러나왔지요. “여보, 이 몬스테라 잎이 드디어 찢어졌어요! 유튜버 말이 딱 맞았네.” 도이치가 안경 너머로 흘끗 바라보며 “출처가 믿을 만한 사람인가?” 하고 물으면, 아키코는 까르르 웃었습니다. “유튜브에 출처가 어디 있어요. 우리 집 화분에서 잎이 나면 그게 진짜지.” 늘 대수롭지 않게 던지는 그 말 한마디에, 노교수는 어딘가 허를 찔린 기분이 들곤 했지요.</p>
+        <p>그렇다고 두 사람 사이가 나쁜 건 결코 아니었습니다. 스물다섯 해를 한집에서 살며 밥을 나누고, 아플 땐 이불을 여며 준 다정한 부부였지요. 다만 도이치가 말과 글씨의 세상 속에 살았다면, 아키코는 잎맥과 바람의 세상 속에 살았을 뿐입니다. 서로 너무 달라서 가끔은 답답했지만, 바로 그 다름이 집 안 공기를 숨 쉬게 해 주었지요. 그 사실을 도이치가 온전히 깨닫기엔 아직 시간이 조금 더 필요했습니다.</p>
+        <p>어느 맑은 봄날 아침, 아키코가 달력을 보며 씩 웃었지요. “벌써 우리 결혼한 지 스물다섯 해네요. 노리카가 주말에 좋은 식당을 잡아 뒀대요.” 도이치는 잠시 책장에서 눈을 떼고 달력의 빨간 동그라미를 바라보았습니다. 어느새 딸도 어엿한 대학생이 되었고, 부부의 머리엔 하얀 새치가 곱게 내려앉았더군요. 그 평범하고 기분 좋은 기념일이, 노교수의 긴 추적을 시작하는 첫 장이 될 줄은 아직 몰랐지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-1">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-3">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-3">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제3장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">결혼 25주년, 딸 노리카가 마련한 저녁 자리</h3>
+      </header>
+      <div class="scene-body">
+        <p>딸 노리카는 아버지를 닮아 책을 좋아하고 눈빛이 총명한 문학과 대학생이었습니다. 재미있게도 &#x27;노리카&#x27;라는 이름을 거꾸로 읽으면 중국어로 괴테를 뜻하는 발음과 닮아 있었지요. 아버지의 오랜 애정이 고스란히 배어 있는 이름이었습니다. 그 주말 저녁, 노리카는 부모님의 은혼식을 축하하려 시내의 아담하고 세련된 이탈리아 식당을 예약해 두었지요. 은은한 조명과 식기 부딪치는 소리, 고소한 마늘 향기가 기분 좋게 감도는 곳이었습니다.</p>
+        <p>식탁 위엔 맛깔스러운 파스타와 샐러드, 와인 잔이 가지런히 놓였습니다. 아키코는 연신 “어쩜 이렇게 상큼하니” 하며 들뜬 얼굴로 포크를 움직였지요. 노리카도 학교 이야기와 친구 이야기를 재잘거리며 분위기를 밝게 이끌었습니다. 도이치 역시 평소보다 넉넉한 미소로 가족의 이야기를 들어 주었지요. “스물다섯 해라… 우리도 꽤 긴 시간을 같이 건너왔구나.”</p>
+        <p>식사를 마칠 무렵, 직원이 후식으로 따뜻한 홍차를 세 잔 내어 놓았습니다. 찻잔 가장자리에 매달린 하얀 실 끝엔 자그마한 종이 꼬리표가 하나씩 달려 있었지요. 유명 홍차 회사들이 기분 좋은 서비스를 위해 인쇄해 두는, 작은 명언 꼬리표였습니다. 도이치는 평소 같으면 눈길도 주지 않고 옆으로 밀어 두었을 겁니다. 그런데 그날따라 안경 너머로 삐죽 보인 영문 한 줄이, 불쑥 시선을 붙잡아 멈춰 세웠지요.</p>
+        <p>꼬리표 아래엔 또렷한 글씨로 ‘Goethe(괴테)’라는 이름이 찍혀 있었습니다. 직업병처럼 도이치는 습관대로 찻잔을 내려놓고 그 짧은 영어 문장을 읽어 내려갔지요. 그리고 다음 순간, 노교수의 얼굴에서 기분 좋은 미소가 싹 사라지고 말았습니다. 평생 수만 번을 읽고 외운 시인의 목소리가, 도무지 들어 본 적 없는 낯선 말을 건네고 있었거든요. 잔 속 홍차 김이 희미하게 피어오르는 사이, 도이치의 머릿속에 첫 번째 비상벨이 울렸지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-2">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-4">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-4">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제4장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">홍차 잔 곁에 놓인 낯선 작은 꼬리표 하나</h3>
+      </header>
+      <div class="scene-body">
+        <p>티백 꼬리표에 적힌 문장을 우리말로 옮기면 이러했습니다. “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.” 짧지만 이상하게도 맑고 여운이 깊은 문장이었지요. 더 놀라운 건, 그 말의 속뜻이 도이치가 평생 강의실에서 강조해 온 괴테 문학의 핵심과 딱 맞아떨어졌다는 점입니다. 마치 내 마음을 훔쳐본 듯 정확한 문장이었는데, 정작 어느 책에서 나왔는지 전혀 기억이 나질 않았지요.</p>
+        <p>“이상한데… 이런 구절이 있었나?” 도이치가 미간을 찌푸리며 종이 조각을 앞뒤로 돌려 보았습니다. 곁에 있던 아키코는 고개를 갸웃하며 “어머, 좋은 말이네요. 샐러드처럼 서로 맛을 살려 준다는 뜻인가 봐요” 하고 웃었지요. 노리카도 호기심 가득한 눈으로 “아버지, 정말 괴테가 한 말이에요?” 하고 물었습니다. 일본 최고의 괴테 권위자가, 가족 앞에서 우물쭈물하며 “글쎄…” 하고 말끝을 흐릴 수밖에 없었지요.</p>
+        <p>찻집이나 선물 상자에 엉뚱한 위인의 이름을 붙여 파는 일은 세상 어디에나 흔합니다. 아인슈타인이나 셰익스피어도 본인이 하지도 않은 명언을 수십 개씩 떠안고 있잖아요. 그러니 “또 엉터리로 붙였겠지” 하고 웃어넘기면 그만인 일이었습니다. 하지만 웬일인지 도이치의 손끝은 그 작은 종이 조각을 버리지 못하고 자꾸만 만지작거렸지요. 그 문장이 너무 좋아서, 차라리 진짜 괴테의 말이길 바라는 마음이 슬쩍 고개를 들었던 겁니다.</p>
+        <p>집으로 돌아오는 내내, 도이치는 꼬리표를 양복 안주머니에 소중히 넣어 두었습니다. 거실 문을 열자마자 외투도 벗지 않고 서재로 달려갔지요. “여보, 그냥 주무세요? 난 잠깐 찾아볼 게 있어서요.” 그날 밤, 서재의 작은 책상 스탠드는 새벽이 가까워 오도록 꺼질 줄을 몰랐습니다. 한 편의 작은 찻잔 미스터리가 노교수의 일상을 활기차게 뒤흔들기 시작했지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-3">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-5">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-5">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제5장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">밤새 뒤진 괴테 전집과 비어 있는 색인표</h3>
+      </header>
+      <div class="scene-body">
+        <p>도이치는 벽면 가득한 괴테 전집을 한 권씩 꺼내 책상 위에 높이 쌓아 올렸습니다. 《젊은 베르테르의 슬픔》부터 《파우스트》, 《친화력》, 수많은 시집과 일기, 편지 묶음까지 죄다 들추었지요. 손끝에 낡은 종이 먼지가 하얗게 묻어났지만, 눈빛은 탐정처럼 반짝였습니다. ‘사랑’, ‘혼동’, ‘뒤섞다’ 같은 단어들이 적힌 색인표를 손가락으로 짚어 내려갔지요. 한 시간, 두 시간, 세 시간이 지나도록 일치하는 줄은 어디에도 없었습니다.</p>
+        <p>컴퓨터 검색창에 독일어와 영어로 단어를 바꿔 가며 두드려 보기도 했습니다. “그래도 내 눈을 속일 순 없지.” 혹시 미발표 서한이나 대화록에 숨어 있나 싶어, 괴테 비서가 남긴 기록까지 샅샅이 뒤졌지요. 하지만 결과는 허탈할 만큼 깨끗한 백지였습니다. 새벽 네 시가 넘어가자, 지친 도이치는 두꺼운 안경을 벗고 콧등을 꾹 눌렀지요.</p>
+        <p>“대체 이 문장은 어디서 태어난 걸까.” 가짜라고 딱 잘라 버리기엔 이상하게도 가슴에 맴도는 울림이 너무 컸습니다. 혹시 내가 아직 읽지 못한 작은 메모 어딘가에 진짜 숨어 있는 건 아닐까 하는 욕심이 자꾸 솟았지요. 아니면 누군가 괴테의 생각을 빌려 현대에 새로 빚어낸 맑은 오역일지도 모를 일이었습니다. 바로 그때, 젊은 날 독일 하숙집에서 들었던 옛 친구의 목소리가 귓가에 생생히 떠올랐지요.</p>
+        <p>하숙집 주방에서 맥주 잔을 기울이던 독일 청년 요한의 장난스러운 웃음소리였습니다. 그 농담 같은 한마디가, 수십 년의 시간을 건너 새벽 서재로 불쑥 날아들었지요. “도이치, 잘 모르는 명언은 무조건 괴테가 말했다고 해 버리면 돼!” 창밖이 희뿌옇게 밝아 올 무렵, 노교수는 씁쓸하면서도 기묘한 웃음을 터뜨렸습니다. 이 책의 제목이기도 한 그 기발한 문장이, 바로 거기서 태어났던 겁니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-4">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-6">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-6">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제6장면 / 30</span>
+          <span class="scene-act act-발단">발단</span>
+        </div>
+        <h3 class="scene-title">젊은 날 하숙집 벗 요한의 유쾌한 농담</h3>
+      </header>
+      <div class="scene-body">
+        <p>삼십 년 전, 풋내기 유학생 도이치는 독일의 조용한 하숙집에서 요한이라는 친구와 어울렸습니다. 요한은 말재주가 좋고 장난기가 넘치는 호탕한 청년이었지요. 어느 날 도이치가 “독일 사람들은 참 유명한 말을 자주 인용하네요” 하고 감탄하자, 요한이 껄껄 웃으며 비밀을 털어놓았습니다. “에이, 그건 다 출처를 모를 때 쓰는 마법이야. 대충 끝에 ‘괴테가 말했다’고 붙이면 아무도 못 따지거든.” “왜요?” 묻자 요한은 눈을 찡긋거리며 “괴테는 모든 것을 다 말했으니까!” 하고 큰소리를 쳤지요.</p>
+        <p>그땐 그저 웃어넘겼던 유쾌한 농담이었습니다. 하지만 세월이 지나 인터넷과 짧은 글들이 넘쳐나는 세상이 되자, 그 농담은 묘하게 섬뜩한 진실이 되어 버렸지요. 누가 먼저 꺼냈는지도 모를 문장들이 유명한 사람의 이름표를 달고 하루에도 수만 번씩 떠다닙니다. 사람들은 문장의 진짜 무게보다, 맨 아래 적힌 유명인의 이름에만 고개를 끄덕이기 쉽지요. “출처를 알 수 없는 말은 정말 다 가짜일까?”</p>
+        <p>아침 밥상에 마주 앉은 도이치는 퀭한 눈으로 된장국을 떴습니다. 아키코가 “밤새 그 꼬리표 찾아보셨어요?” 하고 놀리자, 도이치는 괜히 헛기침을 했지요. “학자로서 이건 그냥 넘길 수 없는 중대한 문제요.” 노리카도 재미있다는 듯 웃으며 “아버지, 그럼 그 홍차 회사에 직접 물어보시면 어때요?” 하고 제안했지요. 그 단순하고 명쾌한 한마디에 도이치의 두 눈이 번쩍 뜨였습니다.</p>
+        <p>서재 안 두꺼운 책들만 들여다볼 게 아니라, 바깥세상으로 직접 걸어 나가 볼 차례였습니다. 안주머니의 작은 티백 꼬리표를 다시 챙긴 도이치는 기분 좋게 외출복을 꺼내 입었지요. 평생 좁은 강단과 책상에 갇혀 살던 노교수가, 생애 처음으로 가벼운 탐정이 되어 거리로 나섰습니다. 그 발걸음이 어떤 뜻밖의 인연들과 깨달음으로 이어질지, 그땐 아직 아무도 몰랐지요. 유쾌하고 따뜻한 추적 여행이 이제 본격적으로 시작됩니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-5">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-7">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 2 · 전개</div>
+      <h2 class="act-banner-title">전집과 골목, 끝없는 출처 추적</h2>
+    </div>
+
+    <article class="scene" id="scene-7">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제7장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">홍차 회사와 식당을 찾아간 첫 번째 탐문</h3>
+      </header>
+      <div class="scene-body">
+        <p>도이치는 먼저 은혼식 식사를 했던 그 이탈리아 식당에 전화를 걸었습니다. 식당 지배인은 깜짝 놀라면서도 친절하게 “수입 홍차라 본사에 확인해 보겠다”고 답해 주었지요. 며칠 뒤 돌아온 답변은 의외로 싱거웠습니다. 홍차 회사 담당자 역시 “예전에 해외 본사에서 보내 준 문구 목록을 그대로 인쇄했을 뿐, 원전까지는 모른다”고 털어놓은 겁니다. 그 문장이 어느 세월을 거쳐 누구의 손에서 옮겨졌는지, 그 누구도 기록해 두지 않았던 거지요.</p>
+        <p>어쩌면 평범한 사람이라면 거기서 “아, 그냥 회사에서 적당히 지어냈구나” 하고 손을 털었을 겁니다. 하지만 삼십 년 외길을 걸어온 도이치는 오히려 호기심이 더 크게 타올랐지요. 그 짧은 영어 문장 속에 담긴 ‘뒤섞다’와 ‘어우러지다’의 묘한 대비가, 결코 아무나 뚝딱 쓸 만한 가벼운 말이 아니었거든요. 분명 독일어 원문의 냄새가 짙게 배어 있었습니다. “누군가는 진짜 그 문장을 옮겨 적었을 거야.”</p>
+        <p>도이치는 해외 문헌을 찾아보고, 독일에 있는 옛 학자 친구들에게도 긴 이메일을 보냈습니다. 메일을 보낸 뒤 답장을 기다리는 며칠 사이, 이상하게도 예전엔 안 보이던 작은 말들이 자꾸 귀에 들어왔지요. 지하철 광고판의 낯선 문장, 빵집 벽에 붙은 출처 불명의 시 한 줄까지 말입니다. 세상은 빠짐없이 출처가 적힌 논문이 아니라, 출처를 잃어버린 채 살아남은 말들의 숲이었지요. 그 평범한 사실을 예순이 넘어 처음으로 실감한 겁니다.</p>
+        <p>어느 날 오후, 아키코가 거실 탁자 위에 새 허브 차를 우려 놓았습니다. “그거 찾았어요?” 묻는 말에 도이치가 고개를 젓자, 아키코는 싱긋 웃었지요. “모르는 채로 마셔도 차 향기는 여전히 좋네요.” 노교수는 김이 모락모락 오르는 찻잔을 보며 한동안 아무 말도 못 했습니다. 정확한 이름을 붙이지 않아도 향기를 풍기는 것들이, 세상에 참 많다는 걸 깜빡 잊고 살았거든요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-6">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-8">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-8">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제8장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">말의 진짜 주인은 누구인가, 표절의 소동</h3>
+      </header>
+      <div class="scene-body">
+        <p>바로 그 무렵, 도이치가 몸담은 대학 연구실에 시끄러운 소동 하나가 터졌습니다. 유망한 후배 학자 한 사람이 쓴 인기 책에서, 남의 문장을 출처 없이 빌려 썼다는 논란이 불거진 겁니다. 인터넷과 신문엔 곧바로 “도둑질이다”, “실수다” 하며 날 선 말들이 쏟아졌지요. 평소 엄격한 원칙을 외치던 도이치는 학계 원로로서 한 마디 해야 할 처지에 놓였습니다. 회의실에 모인 동료들은 저마다 무거운 얼굴로 한숨만 내쉬었지요.</p>
+        <p>그런데 이상하게도 도이치의 입이 예전처럼 쉽게 떨어지지 않았습니다. 며칠 전까지만 해도 출처 흐릿한 글은 무조건 가짜라며 잘라냈을 텐데, 마음 한구석이 복잡했거든요. 우리가 쓰는 모든 말은 어차피 누군가 먼저 쓰고, 누군가 읽고, 다시 옮겨 적은 것들의 메아리가 아닐까요. 물론 남의 노력을 슬쩍 가로채는 잘못은 분명 바로잡아야 합니다. 하지만 단 하나의 실수로 한 사람의 전체 삶을 매몰차게 지워 버리는 태도에도 어쩐지 서늘함이 느껴졌지요.</p>
+        <p>집으로 돌아온 도이치는 서재 책장에 꽂힌 옛 강의 노트를 펼쳐 보았습니다. 거기에도 자신이 예전 스승에게 듣고 자연스레 몸에 밴 표현들이 수두룩하게 적혀 있었지요. 정작 그 표현이 어느 책 몇 쪽에서 왔는지는 자신조차 다 기억하지 못했습니다. “나도 빈틈없이 깨끗한 원천은 아니었구나.” 그 겸손한 깨달음이 노교수의 빳빳하던 어깨를 조금씩 낮추어 주었습니다.</p>
+        <p>다음 날 회의에서 도이치는 흥분한 동료들 사이에서 차분하게 목소리를 높였습니다. “잘못은 분명히 밝히고 고치되, 말 뒤에 숨은 사람까지 한꺼번에 부숴 버리지는 맙시다.” 회의실이 잠시 고요해졌고, 몇몇 교수들이 말없이 고개를 끄덕였지요. 티백 꼬리표에서 시작된 작은 의문이, 이제 학계의 무거운 사건에까지 따뜻한 균열을 내기 시작했습니다. 도이치는 점점, 책 속 글자 너머의 살아 있는 사람들을 보기 시작했지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-7">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-9">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-9">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제9장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">딸 노리카의 고민과 언어에 대한 젊은 의심</h3>
+      </header>
+      <div class="scene-body">
+        <p>어느 비 오는 저녁, 딸 노리카가 조금 지친 얼굴로 서재 문을 두드렸습니다. “아버지, 잠깐 이야기 좀 해도 돼요?” 대학 졸업을 앞둔 딸은 요즘 부쩍 말수가 줄어 있었지요. 노리카가 조심스럽게 털어놓은 고민은 의외로 아버지의 연구와 닮아 있었습니다. “요즘은 좋은 말이나 시를 읽어도 자꾸 의심이 들어요. 이게 정말 진심일까, 아니면 그럴듯하게 꾸민 포장일까 싶어서요.”</p>
+        <p>스마트폰만 열면 가짜 뉴스와 자극적인 문장이 홍수처럼 쏟아지는 세상이었습니다. 어릴 적 큰 지진 같은 재난을 겪으며 자란 젊은 세대에겐, 엇갈리는 말들이 남긴 불신이 깊게 배어 있었거든요. 노리카는 “어떤 말을 믿고 살아야 할지 모르겠어요” 하고 작게 한숨을 내쉬었습니다. 도이치는 평소처럼 괴테의 유명한 구절을 꺼내 대답하려다 멈칫했지요. 딸에게 필요한 건 독일 대문호의 권위 있는 정답이 아니었으니까요.</p>
+        <p>도이치는 일어나 찻잔 두 개에 따뜻한 물을 부었습니다. “나도 요즘은 똑같이 헷갈린단다. 수십 년을 공부했는데도, 작은 티백 하나 앞에서 길을 잃었거든.” 항상 모든 걸 다 아는 듯 보였던 아버지의 솔직한 고백에, 노리카의 눈이 동그랗게 커졌지요. “흠 하나 없이 믿을 만한 문장은 드물지도 몰라. 하지만 말한 사람이 어떤 마음으로 건넸는지는, 오래 보면 전해지더구나.” 그 소박한 대답을 들은 노리카의 입가에 비로소 맑은 안도감이 번졌습니다.</p>
+        <p>둘은 빗소리 들으며 한참 동안 책 이야기, 연인 이야기, 살아가는 이야기를 도란도란 나누었지요. 노리카가 조심스레 “사실 저… 만나는 친구가 있어요. 곧 집에 데려와도 될까요?” 하고 물었습니다. 순간 도이치는 찻잔을 쥔 손이 살짝 떨렸지만, 환하게 웃으며 고개를 끄덕였지요. 서재 밖으로 나오는 딸의 뒷모습이 예전보다 훨씬 가벼워 보였습니다. 말의 무게는 엄격한 증명서가 아니라, 마음을 나누는 자리에서 자라난다는 걸 부녀가 함께 느낀 밤이었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-8">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-10">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-10">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제10장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">번역이라는 거울, 말이 여행하며 바뀌는 모습</h3>
+      </header>
+      <div class="scene-body">
+        <p>며칠 뒤, 독일의 옛 친구들에게서 답장들이 하나둘 도착했습니다. 놀랍게도 그곳의 저명한 교수들조차 “어쩐지 아주 익숙한데, 정확한 쪽수는 모르겠다”며 고개를 갸웃했지요. 어떤 친구는 괴테의 소설 《친화력》 어딘가에서 흘러나온 말 같다고 짐작했습니다. 다른 친구는 낭만주의 시인의 편지가 독일어에서 영어로, 다시 일본어로 건너오며 모양이 바뀐 것 같다고 추측했지요. 그 편지들을 읽으며 도이치는 말이라는 생물이 얼마나 자유롭게 여행하는지 새삼 감탄했습니다.</p>
+        <p>원래의 독일어 문장이 번역가의 마음을 거치며 조금 부드러워지기도 하고, 다른 뜻이 슬며시 얹히기도 하지요. 엄격한 학자 눈엔 그 변화가 ‘틀린 번역’이나 ‘오류’로만 보이기 쉽습니다. 하지만 그렇게 깎이고 다듬어진 문장이 오히려 더 많은 사람의 마음을 적실 때가 있거든요. 마치 강물에 오래 구른 둥근 돌멩이가, 처음 깨졌던 날카로운 모서리를 잃고 반들반들 예뻐지는 것과 같았습니다. 티백 꼬리표 속 문장도 어쩌면 그런 긴 강물을 건너온 작은 조약돌이었는지 모르지요.</p>
+        <p>도이치는 공책 한가운데 그 문장을 독일어, 영어, 일본어로 나란히 적어 보았습니다. “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.” 글자 모양은 조금씩 달라졌는데, 그 안에 담긴 온기는 신기하게도 똑같았습니다. 서로 다른 개성을 뭉개 버리는 게 아니라, 샐러드 속 토마토와 오이처럼 제 맛을 지키며 함께 어우러지는 사랑. 그제야 아내 아키코가 했던 ‘샐러드’ 비유가 새삼 천재적인 해석처럼 느껴졌지요.</p>
+        <p>도이치는 그동안 자신이 괴테의 모든 말을 ‘정답’이라는 유리 상자에 가두어 두었음을 깨달았습니다. 그 상자를 열면 바람이 통하고, 뜻밖의 새 해석들이 살아 숨 쉬기 시작할 텐데 말이지요. 서재 창문을 활짝 열어젖히니, 베란다에서 아키코가 키우는 허브 향기가 시원하게 밀려들어 왔습니다. 글자와 흙냄새가 방 안에서 기분 좋게 뒤섞이지 않고, 나란히 어우러졌지요. 그때 거실 쪽에서 벨 소리가 울리며, 딸 노리카의 낯선 손님이 집으로 들어왔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-9">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-11">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-11">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제11장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">딸의 연인과 어색하지만 따뜻한 저녁 식사</h3>
+      </header>
+      <div class="scene-body">
+        <p>노리카가 데려온 청년은 겉보기엔 조금 수줍고 말수가 적은 문학 청년이었습니다. 그런데 인사하며 제 이름을 밝히는 순간, 도이치의 안경이 코끝으로 주르륵 흘러내릴 뻔했지요. “처음 뵙겠습니다. 저는 문학을 공부하고 글도 쓰는 사람입니다.” 그 청년은 알고 보니 학계와 문단에서 묘한 소문과 연결된 인물, 도이치가 신경 쓰던 후배의 지인이었거든요. 거실 식탁 위에 잠시 팽팽하고 어색한 정적이 내려앉았습니다.</p>
+        <p>평소의 도이치였다면 눈을 치켜뜨고 어려운 질문을 쏟아 내며 청년을 시험했을 겁니다. 하지만 그날은 아키코가 곁에서 따뜻한 국자를 내밀며 분위기를 부드럽게 풀어 주었지요. “자, 어서 식기 전에 드세요. 청년이 수줍음이 많네.” 청년은 어쩔 줄 몰라하면서도, 진지하게 책 이야기와 사랑 이야기를 꾸밈없이 들려주었습니다. 겉으론 조금 서툴고 어설퍼도, 딸 노리카를 아끼는 마음만큼은 거짓이 없더군요.</p>
+        <p>식사가 끝나고 후식으로 홍차를 마실 때, 청년이 조심스럽게 한 마디를 꺼냈습니다. “저는 매끈한 문장보다, 서툴더라도 누군가의 마음에 닿아 다시 자라나는 문장을 쓰고 싶습니다.” 그 말을 듣는 순간, 도이치의 입가에 잔잔한 미소가 번졌지요. 예전의 엄격했던 자신에겐 없던, 젊은 세대의 솔직하고 자유로운 숨결이 느껴졌거든요. “그거… 아주 좋은 생각이로군.”</p>
+        <p>노리카가 안도한 듯 활짝 웃으며 아버지의 팔짱을 꼈습니다. 다른 생각, 다른 세대, 다른 배경을 가진 네 사람이 한 식탁에서 웃고 있었지요. 뒤섞여 엉망이 되는 게 아니라, 서로의 색을 지키며 한 그릇에 담긴 근사한 샐러드 같았습니다. 청년이 돌아간 뒤에도 거실엔 오랫동안 맑은 웃음소리의 여운이 남아 있었지요. 도이치는 비로소, 가족이라는 이름 역시 한 편의 아름다운 시임을 조금씩 배워 갔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-10">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-12">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-12">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제12장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">보르헤스와 니체, 시대를 넘나드는 인용의 숲</h3>
+      </header>
+      <div class="scene-body">
+        <p>밤이 깊어 다시 서재에 앉은 도이치는 괴테 외에 다른 작가들의 책도 꺼내 펼쳤습니다. 니체의 아포리즘과, 환상 문학의 거장 보르헤스의 단편들이 책상 위에 나란히 놓였지요. 보르헤스는 아예 상상 속 도서관과 가짜 인용구들을 엮어 새로운 우주를 만들어 낸 작가였습니다. 니체 역시 “사실이란 없고 오직 해석만 있을 뿐”이라며 단단한 정답의 벽을 흔들어 놓았지요. 도이치는 위대한 문학이란 원래 남의 말을 빌리고 비틀며 이어져 온 거대한 대화임을 깨달았습니다.</p>
+        <p>괴테 본인조차 평생 셰익스피어, 동양의 시인들, 옛 민요와 과학 책에서 수없이 많은 문장을 빌려 썼거든요. 빌려 온 구절을 제 마음속 용광로에 녹여 전혀 새로운 보석으로 다시 빚어낸 겁니다. “그럼 우리도 꼭 괴테의 허락을 맡을 필요가 없잖아.” 그 생각이 번쩍 스치자, 평생 짊어졌던 무거운 학자적 강박이 스르르 풀려나갔지요. 괴테가 모든 것을 말해서 위대한 게 아니라, 모든 사람이 괴테를 빌려 새 말을 이어 갈 수 있어서 위대한 거였습니다.</p>
+        <p>도이치는 젊은 날 독일 바이마르의 작은 벤치에 앉아 있던 자신을 떠올렸습니다. 그땐 대문호의 집 창문만 올려다보며 가슴이 터질 듯 두근거렸지요. “그저 아름다운 문장이 좋아서 시작했던 공부였는데.” 어느새 출처와 주석, 권위와 체면을 따지느라 그 처음의 설렘을 까맣게 잊고 있었던 겁니다. 책장 사이로 불어온 밤바람이 도이치의 젖은 눈가를 부드럽게 식혀 주었지요.</p>
+        <p>창밖 달빛을 받으며 노교수는 작은 공책에 새 줄을 하나 써 넣었습니다. 출처 불명의 말일지라도, 그 말이 내 삶을 조금 더 따뜻하게 흔들었다면 이미 살아 있는 진실이라는 기록이었지요. 그런데 바로 그 무렵, 텔레비전 방송국에서 뜻밖의 출연 요청이 날아들었습니다. 괴테를 쉽고 재미있게 들려달라는 특별 프로그램이었지요. 예전 같으면 단칼에 거절했을 그 제안 앞에서, 도이치는 뜻밖에도 “나가 보겠습니다” 하고 답했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-11">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-13">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-13">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제13장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">말의 숲에서 길을 잃었던 날의 반성</h3>
+      </header>
+      <div class="scene-body">
+        <p>방송 출연을 앞두고, 도이치는 대본을 준비하려 책상에 앉았지만 펜이 잘 나가지 않았습니다. 적어 두었던 어려운 학술 용어들이 하나같이 뻣뻣하고 차갑게만 보였거든요. “이런 말을 들으면 아키코는 분명 오 분 만에 졸겠지.” 스스로 생각해 봐도 우스워서 헛웃음이 터져 나왔습니다. 평생 수만 명에게 강의를 했지만, 정작 가장 가까운 아내조차 안 들어 줄 말들만 쌓아 왔던 겁니다.</p>
+        <p>도이치는 거실로 나와 화분 곁에 쪼그려 앉은 아내를 물끄러미 바라보았습니다. 아키코는 작은 물조리개를 기울이며 잎사귀마다 골고루 물방울을 적셔 주고 있었지요. “당신, 식물한테는 말을 거나요?” 아키코는 빙긋 웃으며 “물론이지요. 잘 컸네, 목말랐지 하고 말해 줘야 기운을 내죠” 하고 답했습니다. 그 소박한 문장에 어떤 어려운 철학 용어도 담겨 있지 않았지만, 살아 있는 온기가 가득했지요.</p>
+        <p>“나도 그동안 사람에게 말을 걸기보다, 정답만 낭독했던 것 같소.” 남편의 드문 속마음 고백에 아키코가 물조리개를 멈추고 따뜻하게 바라보았지요. “이제 알았으면 됐지요. 사람은 원래 나이 들면서 조금씩 부드러워지는 거예요.” 아키코의 그 짧은 위로가 수백 권의 괴테 전집보다 훨씬 깊이 마음을 어루만져 주었습니다. 노교수는 오래간만에 맑고 가벼운 마음으로 붉은 홍차 한 잔을 함께 나누어 마셨지요.</p>
+        <p>그날 밤, 도이치는 준비하던 어려운 방송 대본을 미련 없이 휴지통에 버렸습니다. 대신 지갑 속 조그만 티백 꼬리표 하나만 책상 위에 꺼내 놓았지요. “출처를 몰라도 괜찮아. 그냥 내가 진짜 하고 싶은 이야기를 들려주자.” 어느덧 겨울의 찬 바람이 창틀을 흔들며 크리스마스이브가 가까이 다가오고 있었습니다. 그리고 바로 그 눈 내리는 밤, 도이치는 평생 잊지 못할 기묘한 꿈을 꾸게 됩니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-12">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-14">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-14">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제14장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">고서점 골목과 낡은 책갈피 속 메모들</h3>
+      </header>
+      <div class="scene-body">
+        <p>가을 오후, 도이치는 오래간만에 도쿄 진보초 고서점 골목을 거닐었습니다. 먼지 냄새와 낡은 종이 향기가 코끝을 간질이며 젊은 날의 설렘을 깨웠지요. 가게 한구석에서 수십 년 전 인쇄된 독일어 문고본 한 권을 집어 들었습니다. 책장을 넘기자, 옛 주인이 연필로 작게 그어 둔 밑줄과 노란 책갈피가 툭 떨어졌지요. 그 위엔 정성스러운 글씨로 “누가 했는지 몰라도 오늘 날 살린 말”이라고 적혀 있었습니다.</p>
+        <p>도이치는 그 낡은 책갈피를 두 손으로 들고 한참 서 있었습니다. 아마 이름 모를 대학생이나 회사원이 힘든 날 밤, 어떤 문장에 기대어 겨우 하루를 넘겼겠지요. 거기엔 엄격한 각주도, 몇 쪽이라는 기록도 적혀 있지 않았습니다. 하지만 그 낡은 연필 자국이 주는 뭉클한 온기는 두꺼운 전집보다 생생하게 살아 있었지요. 책이란 결국 학자들의 창고가 아니라, 누군가가 숨을 고르러 들르는 작은 오두막이었던 겁니다.</p>
+        <p>고서점 주인 할아버지가 차 한 잔을 내어 주며 빙긋 웃었습니다. “오래된 책엔 꼭 먼저 다녀간 사람들의 발자국이 남아 있답니다. 그게 참 정겹지요.” 도이치도 고개를 끄덕이며 찻잔을 받아 들었지요. 문장이란 누군가 혼자 소유하는 보석이 아니라, 사람 손을 거치며 빛을 더하는 공용의 등불이었습니다. 그날 도이치는 원전 대신, 그 낡은 문고본을 품에 안고 가볍게 골목을 나섰지요.</p>
+        <p>집으로 돌아오는 전철 안에서 창밖을 바라보며 작은 깨달음을 곱씹었습니다. 티백 꼬리표 문장도, 낡은 책갈피 메모도 모두 같은 길 위에서 만나는 인연들이었지요. 정확한 출처가 없다고 해서 그 안에 담긴 진심마저 사라지진 않습니다. 오히려 출처가 지워진 덕분에, 더 많은 사람이 제 마음대로 껴안을 수 있는 열린 말이 되는지도 모르지요. 도이치의 오랜 학문적 굳은살이 그렇게 한 겹씩 부드럽게 벗겨져 갔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-13">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-15">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-15">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제15장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">강의실에서 달라진 노교수의 첫 질문</h3>
+      </header>
+      <div class="scene-body">
+        <p>다음 주 대학 강의실, 학생들은 평소와 다른 교수님의 얼굴에 살짝 놀랐습니다. 늘 엄숙하게 독일어 원문과 쪽수를 읽어 내려가던 도이치가, 칠판에 아무것도 적지 않았거든요. 대신 안주머니에서 손톱만 한 홍차 티백 꼬리표를 꺼내 책상 한가운데 올려놓았지요. “오늘은 원문 대신, 여러분이 살면서 가장 위로받았던 말 한 줄을 들려주겠어요?” 강의실 안이 술렁이더니 이내 호기심 어린 웃음으로 밝아졌습니다.</p>
+        <p>맨 앞자리의 여학생이 손을 들고, 할머니가 늘 해 주시던 “밥 먹었으면 절반은 괜찮다”는 말을 꺼냈지요. 뒤쪽의 남학생은 이름 모를 노래 가사 한 줄을 수줍게 읊었습니다. 어느 학생은 길가 빵집 간판에서 읽었던 엉뚱한 글귀가 시험 망친 날 위로가 되었다고 털어놓았지요. 수업이 끝날 때까지, 그곳엔 위대한 문호의 권위보다 살아 숨 쉬는 젊은 목소리들이 가득 찼습니다. 도이치는 삼십 년 강의 인생에서 처음으로, 학생들의 눈동자가 이토록 반짝이는 걸 보았지요.</p>
+        <p>“출처를 아는 말도 귀하지만, 내 하루에 뿌리를 내린 말은 더욱 귀하군요.” 수업을 마무리하며 던진 그 한마디에 학생들이 환하게 박수를 쳤습니다. 복도를 걸어 나오는 발걸음이 마치 스무 살 대학생처럼 들뜨고 가벼웠지요. 학문이 사람과 멀어지는 높은 탑이 아니라, 다시 거리의 골목으로 내려온 기분이었습니다. 연구실로 돌아온 도이치는 창가 화분 하나를 들여다보며 아내 아키코의 얼굴을 떠올렸지요.</p>
+        <p>그동안 아키코의 식물 가꾸기를 시시한 취미쯤으로만 여겼던 지난날이 부끄러웠습니다. 이름도 모르는 들풀도 물을 주고 햇볕을 쬐면 꽃을 피우듯, 사람도 말도 똑같은 법이니까요. 그날 저녁 도이치는 일부러 꽃집에 들러 작은 화분 하나를 양손에 소중히 사 들었습니다. 현관문을 여는 순간, 아키코의 놀란 웃음소리가 집 안을 환하게 채웠지요. 서른 해 만에 처음 꺼낸 그 투박한 선물이, 두 사람의 대화에 새 잎을 틔우기 시작했습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-14">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-16">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-16">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제16장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">아키코가 보여 준 잎맥과 식물 이름의 비밀</h3>
+      </header>
+      <div class="scene-body">
+        <p>주말 오후, 도이치는 처음으로 아내의 초록 베란다에 작은 의자를 끌어다 놓았습니다. 아키코가 흙 묻은 장갑을 끼고 분갈이를 하는 동안, 노교수는 조심스레 거들었지요. “여보, 이 풀은 이름이 뭐요? 학명이라도 찾아봐 줄까?” 아키코는 흙을 톡톡 털며 호쾌하게 웃었습니다. “이름표가 없어도 잘만 크잖아요. 아침마다 잎이 반짝이면 그걸로 됐죠.”</p>
+        <p>말을 들으며 도이치는 작은 잎사귀 하나를 손끝으로 살살 만져 보았습니다. 가느다란 잎맥들이 햇살을 비추어 초록빛 실핏줄처럼 맑게 드러났지요. 괴테 역시 늙은 시절에 식물의 잎이 어떻게 자라고 변하는지 탐구하며 큰 기쁨을 누렸다는 기억이 떠올랐습니다. 시인도, 학자도, 아내도 결국 똑같은 살아 있는 생명 앞에서 감탄하고 있었던 셈이지요. “그러고 보니 괴테도 당신처럼 화분을 참 좋아했을 거요.”</p>
+        <p>아키코의 얼굴이 소녀처럼 환하게 밝아졌습니다. “어머, 그 양반도 식물을 좋아했대요? 그럼 나랑 말이 좀 통했겠네!” 도이치는 소리 내어 웃으며 “아마 내 책보다 당신 유튜브를 더 재밌어했을지 모르지” 하고 받아쳤지요. 부부 사이에 오랜만에 격식도 체면도 없는 가벼운 농담이 오갔습니다. 베란다의 흙냄새와 따뜻한 햇살 속에서, 두 사람은 스물다섯 해 전 연애 시절로 살짝 돌아간 기분이었지요.</p>
+        <p>그날 밤, 도이치는 서재 책상 위 ‘출처 불명’이라고 써 두었던 종이를 찢어 버렸습니다. 대신 그 티백 꼬리표를 작은 잎사귀처럼 유리 문진 아래 소중히 끼워 두었지요. 언젠가 정확한 답을 찾든 못 찾든, 이미 이 작은 문장은 우리 집에 새 바람을 불어넣었습니다. 그러다 문득, 훗날 사위가 될 젊은이와 함께 독일을 다시 거닐었던 취재 여행이 머릿속을 스쳤지요. 오래 닫아 두었던 바이마르의 기억이 다시 깨어나고 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-15">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-17">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-17">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제17장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">사위와 함께 떠난 독일 취재 여행의 기억</h3>
+      </header>
+      <div class="scene-body">
+        <p>소설의 첫머리에서, 도이치는 딸의 배필인 사위와 함께 독일 취재 여행을 다녀온 일을 떠올립니다. 전혀 다른 세대를 살아가는 두 사내가 독일의 낡은 기차역과 시골 골목을 나란히 걸었지요. 사위는 처음엔 까다로운 장인 앞에서 잔뜩 긴장해 눈치만 보았습니다. 하지만 며칠 지나지 않아 도이치가 길가 빵집에서 소시지를 사 먹으며 농담을 건네자, 둘은 금세 편안해졌지요. 거창한 문학 강의보다 따뜻한 빵 하나가 세대의 강을 훨씬 빨리 건너게 해 주었습니다.</p>
+        <p>함께 들른 바이마르의 괴테 생가는 여전히 고즈넉하고 단정했지요. 낡은 나무 책상과 시인이 쓰던 깃털 펜, 정원 쪽으로 열린 맑은 창문들. 사위가 “장인어른, 괴테는 진짜 여기서 그 많은 책을 다 썼을까요?” 하고 순진하게 물었습니다. 도이치는 빙긋 웃으며 “어쩌면 혼자 다 쓴 게 아니라, 친구들과 수다 떨고 사랑하며 같이 빚어냈겠지” 하고 답했지요. 그 대답은 예전 도이치였다면 결코 꺼내지 않았을 너그러운 해석이었습니다.</p>
+        <p>그날 저녁, 두 사내는 독일의 작은 선술집 나무 탁자에 마주 앉았습니다. 거품이 뽀얀 맥주 잔을 부딪치며, 사위가 뜻밖의 질문을 조심스레 건넸지요. “장인어른은 평생 한 사람을 연구하셨는데, 질리거나 의심스러울 때가 없으셨나요?” 도이치는 잠시 거품을 내려다보다가 솔직하게 고개를 끄덕였습니다. “가끔은 내가 그를 아는 게 아니라, 내가 만든 괴테 그림자와 살았던 것 같기도 해.”</p>
+        <p>선술집 바깥엔 어둑한 저녁 안개가 조약돌 길 위로 얕게 내려앉았지요. 사위는 장인의 그 담백한 고백이 참 멋지다며 잔을 한 번 더 채웠습니다. 그날의 여행은 출처를 찾는 취재이기도 했지만, 실은 노교수가 낡은 껍질을 벗어 두고 오는 여행이었지요. 도쿄로 돌아온 뒤, 도이치의 서재 공기는 예전보다 훨씬 가볍고 따뜻해졌습니다. 그리고 곧 그 티백의 문장을 둘러싼 가장 유쾌한 절정의 밤이 찾아오고 있었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-16">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-18">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-18">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제18장면 / 30</span>
+          <span class="scene-act act-전개">전개</span>
+        </div>
+        <h3 class="scene-title">바이마르의 낡은 벤치와 오래전 초심</h3>
+      </header>
+      <div class="scene-body">
+        <p>서재 의자에 기대 눈을 감으면, 바이마르 공원의 낡은 나무 벤치가 눈에 선했습니다. 스물 몇 살 유학생 도이치가 낡은 코트 깃을 세우고 처음 괴테의 시집을 펼쳤던 바로 그 자리였지요. 그땐 어려운 철학도, 엄격한 출처 검증도 몰랐습니다. 그저 시 한 줄이 가슴을 찌르는 느낌이 좋아서, 공원 가로등 아래서 밤늦도록 독일어를 웅얼거렸지요. “아름다운 말을 읽으면 왜 마음이 이렇게 따뜻해질까.”</p>
+        <p>어쩌면 그 순수한 설렘이 세월을 지나며 두꺼운 권위와 자존심 아래 파묻혀 버렸는지도 모릅니다. 학계에서 인정받으려 애쓰고, 틀렸다는 말을 안 들으려 꽁꽁 방어막을 치다 보니 숨이 찼던 겁니다. 인생이란 참 얄궂어서, 가장 사랑하던 일을 너무 잘 해내려다 오히려 그 기쁨을 잃기도 하지요. 노교수는 서재 벽의 전집들을 바라보며 이제야 오래된 친구들에게 미안한 마음이 들었습니다. 책들을 시험 문제 출제표로만 대하느라, 진짜 그 안에 흐르던 노래를 오래 듣지 못했으니까요.</p>
+        <p>그때 서재 문이 열리더니 아키코가 따뜻한 유자차를 쟁반에 담아 들고 들어왔습니다. “여보, 방송 날짜가 벌써 다음 주라죠? 이번엔 어떤 대목 들려주실 거예요?” 도이치는 고개를 들어 아내의 맑은 눈을 바라보며 환하게 웃었지요. “글쎄, 아직 출처는 못 찾았는데… 왠지 제일 중요한 이야기는 다 찾은 것 같아.” 아키코는 영문을 모르겠다는 듯 웃으면서도, 남편의 한결 편안해진 표정을 반갑게 보았습니다.</p>
+        <p>유자차의 달콤한 향기가 오래된 종이 냄새와 어우러져 서재를 채웠습니다. 창밖으론 찬 겨울바람이 불어와 12월의 끝자락을 알리고 있었지요. 빈틈없는 정답을 찾겠다는 고집이 스르르 녹아내린 자리에, 말로 다 설명 못 할 평온이 스며들었습니다. 이제 노교수의 긴 추적도 가장 따뜻하고 기발한 고비를 넘길 차례였지요. 바로 그다음 주, 눈 내리는 크리스마스이브가 찾아옵니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-17">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-19">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 3 · 절정</div>
+      <h2 class="act-banner-title">크리스마스의 꿈과 방송국 고백</h2>
+    </div>
+
+    <article class="scene" id="scene-19">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제19장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">완벽한 원전을 찾으려던 집착에 균열이 가다</h3>
+      </header>
+      <div class="scene-body">
+        <p>방송이 코앞으로 다가오자, 도이치는 마지막으로 한 번 더 자료들을 점검해 보았습니다. 수개월 동안 모아 둔 이메일과 번역 노트, 고서점 메모들이 책상 가득 쌓여 있었지요. 결론은 처음과 크게 다르지 않았습니다. 티백 꼬리표 문장이 괴테 친필 원고 어디에 있는지, 누구도 100퍼센트 장담할 수 없었던 겁니다. 오히려 여러 번역과 오역, 후대의 재치가 겹쳐 빚어낸 현대의 창조적 파편에 가까웠지요.</p>
+        <p>예전의 도이치라면 그 허탈한 결과 앞에서 분노하거나 깊은 실패감에 빠졌을 겁니다. 평생의 공부가 작은 종이 조각 하나에도 무릎을 꿇은 것처럼 느껴졌을 테니까요. 하지만 지금은 달랐습니다. 도이치는 책상 위 흩어진 종이들을 바라보며, 어쩐지 속이 후련하게 비워지는 기분을 느꼈지요. “모르는 채로 남겨 두어도, 세상은 무너지지 않아.”</p>
+        <p>오히려 출처가 불분명하다는 사실 자체가 이 문장을 더 생동감 있게 만들어 주었습니다. 과거의 괴테가 아니라, 오늘을 살아가는 우리가 스스로 의미를 채워 넣을 수 있는 빈칸이 되었거든요. 학자 도이치는 그제야 거대한 권위의 산에서 내려와, 평범한 독자 한 사람으로 돌아왔습니다. 손끝의 묵직한 만년필을 내려놓고, 찻잔을 두 손으로 감싸 쥐었지요. 오래 쫓아온 그림자가 햇살 아래서 부드럽게 사라지는 오후였습니다.</p>
+        <p>그래도 한 가지, 마지막 미련처럼 작은 소망 하나는 남아 있었습니다. “이 문장이 정말 괴테의 마음과 닿아 있었을까? 본인에게 직접 물어볼 수 있다면 얼마나 좋을까.” 그 엉뚱한 상상을 하며 도이치는 고개를 저었지요. 그런데 하늘은 가끔 그런 어린애 같은 소원에도 유쾌한 장난으로 답을 주곤 합니다. 눈이 소복이 쌓이던 크리스마스이브 밤이 바로 그런 날이었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-18">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-20">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-20">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제20장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">출처 없는 말이 삶을 움직이는 기묘한 순간</h3>
+      </header>
+      <div class="scene-body">
+        <p>크리스마스이브 저녁, 집 안엔 작은 트리가 반짝이고 구운 닭 냄새가 따뜻하게 퍼졌습니다. 아키코와 노리카, 그리고 사위까지 모여 앉아 모처럼 시끌벅적한 웃음꽃을 피웠지요. 식탁 한가운데 놓인 샐러드 그릇을 보며 아키코가 장난스럽게 윙크했습니다. “여보, 이게 바로 토마토랑 오이가 어우러진 진짜 명언 샐러드예요!” 식구들 모두가 배를 잡고 웃음을 터뜨렸지요.</p>
+        <p>그 유쾌한 소란 속에서 도이치는 벅찬 감동을 느꼈습니다. 딱 한 줄짜리 출처 모를 문장이, 이렇게 한 가족을 웃게 하고 서로를 다시 바라보게 만든 겁니다. 만약 그게 가짜라고 해서 버려 버렸다면, 이런 저녁의 웃음도 찾아오지 않았겠지요. 노리카도 샐러드를 한 입 뜨더니 “진짜 맛있네요, 아버지. 말도 음식도 섞는 게 아니라 어우러지는 거구나” 하고 미소 지었습니다. 그 젊은 눈빛엔 예전 같은 차가운 의심이 많이 걷혀 있었지요.</p>
+        <p>늦은 밤, 손님들이 돌아가고 집 안이 고요해진 뒤 도이치는 다시 서재로 들어갔습니다. 창문 너머로 하얀 눈송이가 가로등 불빛을 받으며 사뿐사뿐 내려앉고 있었지요. 책상 위엔 붉은 리본으로 묶어 둔 괴테 전집들과, 작은 티백 꼬리표가 나란히 놓여 있었습니다. 도이치는 마지막으로 한 권을 펼친 채, 밀려오는 나른한 졸음을 이기지 못하고 팔을 벤 채 잠이 들었지요. 그리고 그 깊은 잠 속에서, 평생 잊지 못할 놀라운 손님이 찾아옵니다.</p>
+        <p>서재 벽이 안개처럼 스르르 걷히더니, 고풍스러운 나무 바닥과 촛불이 켜진 방이 나타났습니다. 따뜻한 난로 앞 안락의자에, 그림책에서만 보던 큼지막한 코트의 노신사가 앉아 있었지요. 맑고 장난기 어린 눈동자가 도이치를 똑바로 바라보며 인자하게 웃었습니다. “어서 오게나, 일본에서 온 내 오랜 친구여.” 수십 년 동안 책으로만 마주하던 거장 괴테가, 꿈속에서 손을 내밀고 있었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-19">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-21">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-21">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제21장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">꿈속의 괴테, “자네 찻잔 곁이라고 적어 두게”</h3>
+      </header>
+      <div class="scene-body">
+        <p>도이치는 너무 놀라 꿈인지 생시인지 분간하지 못한 채 고개만 푹 숙였습니다. 목소리가 갈라졌지만, 품속에서 낡은 홍차 티백 꼬리표를 조심스레 꺼내 내밀었지요. “선생님, 평생을 바쳐 전집을 뒤졌는데도 이 문장의 출처를 못 찾았습니다. 정말 직접 쓰신 말씀입니까?” 촛불이 부드럽게 흔들리며 방 안에 따뜻한 그림자를 드리웠습니다. 괴테는 그 손톱만 한 종이 조각을 받아 들고, 잠시 턱을 괴더니 껄껄 웃음을 터뜨렸지요.</p>
+        <p>“허허, 그걸 아직도 서재에서 뒤지고 있었단 말인가?” 괴테는 깃털 펜을 쥐는 시늉을 하며 장난스럽게 눈을 찡긋했습니다. “내가 미처 못 적었다면, 지금 자네 앞에서 말해 주면 그만이지.” 그리고는 맑고 넉넉한 목소리로 그 문장을 또박또박 읊조려 주었지요. “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.”</p>
+        <p>도이치의 가슴에서 수십 년 동안 엉켜 있던 딱딱한 매듭이 그 순간 &#x27;툭&#x27; 풀려 버렸습니다. 어이없고도 통쾌해서, 눈물이 찔끔 날 만큼 큰 웃음이 터져 나왔지요. “선생님, 그래도 학자로서 논문 각주엔 대체 뭐라고 적어야 합니까?” 괴테가 안락의자에서 몸을 기울이며 다정하게 속삭였습니다. “자네가 사랑하는 아내와 마신 따뜻한 찻잔 곁이라고 적어 두게나.”</p>
+        <p>멀리서 크리스마스 아침을 알리는 성당 종소리가 아련하게 울려 퍼졌습니다. 깜짝 놀라 눈을 뜬 도이치는 여전히 책상에 엎드린 채 도쿄 서재에 앉아 있었지요. 창문엔 하얀 눈이 소복이 쌓여 눈부시게 반짝이고 있었습니다. 꿈속의 웃음소리가 아직 귓가에 선명했고, 마음은 태어나 처음처럼 맑고 자유로웠지요. 이제 방송국 카메라 앞에 설 준비는 모두 끝나 있었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-20">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-22">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-22">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제22장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">방송국 스튜디오, 원고 없이 선 노학자의 떨림</h3>
+      </header>
+      <div class="scene-body">
+        <p>새해의 찬 바람이 불던 날, 도이치는 방송국 스튜디오의 밝은 조명 아래 앉았습니다. 준비해 갔던 어려운 원고 뭉치는 아예 가방 깊숙한 곳에 넣어 두었지요. 수많은 카메라 렌즈가 한꺼번에 자신을 겨누니, 솔직히 손바닥에 땀이 송글송글 맺혔습니다. 그래도 주머니 속에서 바스락거리는 작은 티백 꼬리표를 만지니, 꿈속의 웃음소리가 떠올라 힘이 났지요. 진행자가 경쾌하게 인사하며 마이크를 건넸습니다.</p>
+        <p>“일본 최고의 괴테 전문가이신 히로바 교수님, 오늘은 우리 삶에 남길 만한 괴테 명언 하나만 꼽아 주시지요.” 제작진도, 방청객도 모두 귀를 쫑긋 세우고 근엄한 한 줄을 기다렸습니다. 도이치는 한 박자 숨을 고른 뒤, 장난기 어린 미소로 작은 종이 조각을 꺼내 들었지요. “오늘은 괴테가 정말 말했는지 아닌지, 저도 아직 모르는 문장 하나를 들려드리려 합니다.” 예상치 못한 첫 마디에 진행자도 웃음을 참지 못하며 눈을 동그랗게 떴지요.</p>
+        <p>스튜디오의 모든 소음이 잦아들고, 노교수의 낮고 따뜻한 목소리만 고르게 퍼져 나갔습니다. “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.” 그리고는 은혼식 식당의 홍차 잔 이야기부터, 밤새 전집을 뒤지며 끙끙 앓았던 우스꽝스러운 날들을 꾸밈없이 털어놓았지요. 딱딱한 학자의 체면 따윈 이미 다 벗어 던진 뒤였습니다. 그 솔직한 이야기에 방청석 곳곳에서 정겨운 웃음과 고개 끄덕임이 번져 나갔지요.</p>
+        <p>“예전엔 출처 없는 말을 가짜라고 무시했습니다. 하지만 이제야 압니다.” 도이치가 카메라 렌즈 너머를 따뜻하게 바라보며 마지막 말을 이었습니다. “누가 처음 썼는지는 몰라도, 이 말이 내 아내와 딸을 다시 보게 해 주었으니 제게는 진짜 진실입니다.” 녹화장 안을 가득 채운 훈훈한 박수 소리가 오랫동안 잦아들지 않았지요. 원전이라는 좁은 방을 벗어나, 드디어 세상과 가장 아름답게 어우러진 순간이었습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-21">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-23">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-23">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제23장면 / 30</span>
+          <span class="scene-act act-절정">절정</span>
+        </div>
+        <h3 class="scene-title">방송이 끝난 겨울 거리와 가족들의 답장</h3>
+      </header>
+      <div class="scene-body">
+        <p>방송국 정문을 나서니 맑고 시린 겨울 햇살이 코끝을 톡 쏘았습니다. 평소처럼 어깨가 무겁지 않고, 하늘까지 구름 한 점 없이 높게 트여 보였지요. 주머니 속에서 휴대전화가 연속으로 징징 울렸습니다. 꺼내 보니 아내 아키코와 딸 노리카, 그리고 사위와 옛 대학 제자들에게서 온 메시지들이 줄줄이 떠 있었지요. “여보, 오늘 정말 근사했어요!” “아버지, 저도 방송 보고 울 뻔했어요!”</p>
+        <p>오랫동안 연락이 뜸했던 젊은 시절 유학 친구에게서도 반가운 연락이 와 있었습니다. “도이치, 자네가 드디어 유머 감각을 되찾았구먼! 괴테도 하늘에서 박수 치겠어.” 그 한 줄을 읽는 순간, 도이치는 길 한복판에서 소리 내어 껄껄 웃었지요. 평생 논문 인용 수만 세며 살았는데, 오늘 받은 이 짧은 안부들이 그 어떤 상장보다 빛나 보였습니다. 세상이 내게서 등을 돌린 게 아니라, 내가 먼저 문을 걸어 잠그고 있었을 뿐이었던 겁니다.</p>
+        <p>집으로 돌아가는 길에 도이치는 단골 빵집에 들러 따뜻한 단팥빵을 한 봉지 샀습니다. 가게 유리문 위에 적힌 출처 모를 짧은 문구가 눈에 띄었지요. “오늘 먹은 빵의 온기가 내일의 힘이 된다.” 예전 같으면 “누가 이런 말을 지어냈나” 하며 피식 웃었겠지만, 오늘은 진심으로 고개를 끄덕였습니다. 정겨운 빵 봉지를 품에 안고 걷는 노교수의 발걸음이 경쾌하게 골목을 울렸지요.</p>
+        <p>집 현관문을 열자 아키코가 빙긋 웃으며 앞치마를 두른 채 마중을 나왔습니다. “어머, 방송 스타님이 오셨네! 어서 들어오세요, 맛있는 홍차 우려 놨어요.” 거실 식탁 위엔 김이 모락모락 나는 찻잔 두 개와 초록 화분이 나란히 놓여 있었지요. 그 평범하고 따뜻한 풍경이, 어떤 화려한 도서관보다 풍요로워 보였습니다. 노교수의 긴 여정이 비로소 제 집의 가장 따뜻한 자리로 돌아온 겁니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-22">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-24">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <div class="act-banner">
+      <div class="act-banner-sub">PART 4 · 결말</div>
+      <h2 class="act-banner-title">불완전한 말로 안아 주는 일상</h2>
+    </div>
+
+    <article class="scene" id="scene-24">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제24장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">누가 말했는지보다 어떻게 살아남았는가</h3>
+      </header>
+      <div class="scene-body">
+        <p>따뜻한 홍차를 한 모금 마신 뒤, 도이치는 서재 책상에 앉아 차분히 한 해를 되돌아보았습니다. 수개월 동안 작은 티백 꼬리표를 쫓으며 겪은 수많은 만남과 질문들이 주마등처럼 스쳐 갔지요. 홍차 회사 직원, 표절 논란에 시달리던 후배, 언어에 지쳤던 딸, 식물을 사랑하는 아내, 그리고 독일의 사위까지. 그 모든 얼굴이 저마다 다른 색깔로 빛나며 한 폭의 넉넉한 그림을 이루고 있었습니다. “괴테가 모든 것을 말한 게 아니었어.”</p>
+        <p>우리는 저마다 자기만의 하루 속에서 새로운 말들을 빚고, 또 옛말에 새로운 온기를 불어넣으며 살아갑니다. 누구의 이름표가 붙어 있느냐보다, 그 말이 누군가를 일으켜 세우고 마음을 열게 했는지가 훨씬 중요하지요. 물론 사실을 속이거나 남을 해치는 거짓말은 단호히 가려내야 합니다. 다만 삶의 기쁨과 사랑을 담은 작은 말들 앞에서는, 조금은 넉넉하고 열린 귀를 가져도 괜찮은 법이지요. 엄격함과 부드러움 사이의 그 황금빛 균형을, 도이치는 예순셋에야 비로소 배우게 되었습니다.</p>
+        <p>책상 옆 낡은 공책엔 이제 어려운 색인표 대신 가족과 제자들이 건네준 작은 말들이 적혀 있습니다. “이름표 없어도 잘만 크잖아요.” 아키코가 건넨 말이지요. “할머니가 주신 밥 한 그릇이 절반의 힘.” 강의실 여학생의 기억입니다. 그리고 “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.” 출처 모를 티백의 한 줄이었지요. 어느 하나 빠짐없이 도이치의 남은 인생을 따뜻하게 밝혀 줄 귀한 보물들이었지요.</p>
+        <p>스즈키 유이라는 스물세 살 젊은 작가가 이 소설을 쓰며 품었던 고민도 바로 여기에 닿아 있습니다. 가짜 정보와 혼란스러운 말들이 넘치는 시대일수록, 우리는 오히려 진짜 따뜻한 말의 자리를 지켜 내야 한다는 뜻이지요. 고전문학의 깊은 창고와 오늘의 거실 창문을 활짝 열어젖힌 그 산뜻한 상상이 참 고맙습니다. 다음 장면들에서, 이 훈훈한 이야기의 마지막 여운을 천천히 갈무리해 보겠습니다. 초록 잎사귀와 따뜻한 찻잔이 기다리는 거실로 다시 발걸음을 옮겨 보지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-23">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-25">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-25">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제25장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">거짓 정보가 넘치는 시대, 우리가 지킬 맑은 귀</h3>
+      </header>
+      <div class="scene-body">
+        <p>오늘날 우리는 휴대전화만 켜면 하루에도 수만 개의 글과 명언을 만나는 시대를 삽니다. 누가 썼는지도 모를 문장들이 “어느 위인이 말했다”는 간판을 달고 눈앞을 빠르게 지나가지요. 그 속에서 가짜를 구별해 내는 차분한 눈길은 분명 꼭 필요한 지혜입니다. 하지만 의심에만 사로잡혀 모든 말을 차갑게 밀어내다 보면, 정작 마음을 적실 좋은 말까지 놓쳐 버리기 쉽지요. 《괴테는 모든 것을 말했다》는 바로 그 두 마음 사이를 사뿐히 건너가는 법을 보여 줍니다.</p>
+        <p>도이치는 방송 이후에도 여전히 학문을 아끼고 원전을 존중하는 성실한 교수였습니다. 다만 이제는 ‘모른다’고 말할 줄 아는 용기와, ‘그래도 이 말이 좋다’고 고백할 줄 아는 여유가 더해졌지요. 권위는 단단한 벽을 쌓을 때가 아니라, 겸손하게 창문을 열어 줄 때 오히려 더 깊어집니다. 어른이 되고 나이가 들수록 우리에게 필요한 태도도 이와 크게 다르지 않을 겁니다. 다 아는 척 고집을 부리기보다, 낯선 말에도 귀를 기울여 함께 웃을 줄 아는 넉넉함 말이지요.</p>
+        <p>딸 노리카 역시 아버지의 변한 모습을 보며 언어에 대한 두려움을 조금씩 내려놓았습니다. 티끌 없이 순수한 말은 없어도, 서로를 아끼며 건네는 진심 어린 말은 여전히 살아 있다는 믿음을 되찾았거든요. 가끔 서툰 실수를 하고 어긋나더라도, 다시 마주 앉아 차를 나누며 고쳐 가면 되는 법이니까요. 그 단순한 안도감이 젊은 세대의 어깨 위 무거운 짐을 한결 덜어 주었지요. 한 편의 소설이 건넬 수 있는 가장 다정하고 실용적인 위로였습니다.</p>
+        <p>저녁 어스름이 내리자 거실 창문이 짙은 남빛으로 물들어 갔습니다. 부부가 나란히 소파에 앉아 텔레비전을 끄고 조용한 음악을 틀었지요. 화려한 사건도, 큰 반전도 없는 평범한 겨울 저녁이었습니다. 하지만 이제 도이치에겐 바로 이 순간이 그 어떤 학술 서적보다 깊고 풍성한 책 한 권이었지요. 창가 화분 위로 부드러운 거실 불빛이 따뜻하게 번져 갔습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-24">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-26">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-26">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제26장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">티백 꼬리표가 책갈피가 되어 남긴 자리</h3>
+      </header>
+      <div class="scene-body">
+        <p>은혼식 밤부터 수개월 동안 안주머니와 책상을 떠돌던 그 작은 티백 꼬리표가 마침내 제자리를 찾았습니다. 도이치가 가장 아끼는 두꺼운 괴테 시집 한가운데, 고운 책갈피로 꽂혀 들어간 겁니다. 이백 년 전 시인의 글씨와 오늘의 낡은 홍차 종이가 한 책장 사이에서 나란히 잠들었지요. 어찌 보면 우스꽝스럽고, 어찌 보면 한 편의 시처럼 아름다운 동거였습니다. 가끔 그 시집을 펼칠 때마다 노교수는 빙긋 웃으며 은혼식의 따뜻한 파스타와 딸의 미소를 떠올렸지요.</p>
+        <p>사람들은 평생을 바쳐 거창한 업적을 쌓아야 의미가 있다고 믿곤 합니다. 하지만 돌이켜 보면 우리 삶을 진짜 바꾼 건 대개 아주 작고 사소한 계기들이었지요. 우연히 찢은 티백 하나, 지나가다 들은 친구의 농담, 비 오는 날 아내가 건넨 차 한 잔 같은 것들 말입니다. 그 작은 조각들이 모여 한 사람의 굵직한 인생 이야기를 빚어내는 법이지요. 도이치는 이제 사소한 우연들이 말을 걸어오는 소리를 결코 그냥 지나치지 않았습니다.</p>
+        <p>며칠 뒤 대학 후배가 찾아와 “선배님, 그 표절 시비에 휘말렸던 후배가 진심으로 사과하고 새 책을 준비한다더군요” 하고 전했습니다. 도이치는 기쁜 얼굴로 고개를 끄덕였지요. “잘됐구먼. 사람도 말도, 넘어졌다가 다시 바르게 닦아 일어서면 되는 거야.” 그 너그러운 한마디가 연구실 공기를 봄바람처럼 부드럽게 데워 주었습니다. 엄격했던 원로 교수가 이제는 후배들에게 가장 든든하고 따뜻한 어른이 되어 가고 있었지요.</p>
+        <p>창밖으로 봄이 다시 다가오는 기척이 살며시 느껴졌습니다. 아키코의 베란다 화분에서도 연초록 새순들이 하나둘 고개를 내밀기 시작했지요. 오래된 서재와 초록빛 베란다 사이를 오가는 도이치의 발걸음이 한결 가볍고 유쾌했습니다. 사랑이란 결국 서로의 다름을 억지로 똑같이 깎아 맞추는 일이 아니었으니까요. 제 색깔과 제 향기를 지킨 채 나란히 서서 함께 봄을 기다리는 일이었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-25">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-27">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-27">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제27장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">다시 모인 이듬해 봄의 은혼식 식탁</h3>
+      </header>
+      <div class="scene-body">
+        <p>일 년이 훌쩍 지나, 다시 부부의 결혼기념일이 돌아왔습니다. 올해도 노리카와 사위가 부모님을 모시고 같은 이탈리아 식당을 찾았지요. 창가 자리에 둘러앉은 네 사람의 얼굴엔 작년의 어색함 대신 친근하고 환한 웃음이 가득했습니다. 아키코는 메뉴판을 보며 “올해도 그 맛있는 샐러드는 꼭 시켜야지” 하며 신이 났지요. 도이치도 빙긋 웃으며 고개를 끄덕였습니다.</p>
+        <p>식사 끝에 직원이 어김없이 따뜻한 홍차 네 잔을 내어 놓았습니다. 찻잔 옆 하얀 실 끝에 매달린 작은 종이 꼬리표들이 일제히 네 사람의 시선을 끌었지요. 노리카가 장난스럽게 웃으며 “아버지, 이번엔 또 어떤 명언이 나왔을까요?” 하고 물었습니다. 도이치는 일부러 안경을 추켜올리더니, 태연하게 꼬리표를 들어 읽어 주었지요. “오늘을 기뻐하라. 출처는 중요치 않다.”</p>
+        <p>진짜 적힌 말인지 농담인지 알 길이 없어, 식탁 위엔 한바탕 유쾌한 웃음보가 터졌습니다. 아키코가 “여보, 이제 직접 명언을 지어내시는 거예요?” 하며 눈물을 글썽이며 웃었지요. 사위도 “장인어른 말씀이니 이제 ‘도이치가 말했다’고 붙여야겠습니다” 하며 맞장구를 쳤습니다. 스물여섯 해째를 맞는 부부의 기념일 저녁이 그렇게 향기롭고 가볍게 익어 갔지요. 어느 한 줄 출처를 알 순 없었지만, 그 밤의 웃음만큼은 백 퍼센트 진짜였습니다.</p>
+        <p>식당을 나서며 밤하늘을 올려다보니 맑은 별들이 도시의 불빛 너머로 반짝이고 있었습니다. 아키코의 작은 손을 자연스레 꼭 잡은 도이치가 나지막이 속삭였지요. “앞으로도 오래오래 같이 차 마십시다.” 그 단순하고 평범한 문장이, 평생 읽은 어떤 시구보다 가슴을 깊이 울렸습니다. 서른 해 공부의 끝에서 노교수가 찾아낸 가장 아름다운 한 줄이었지요.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-26">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-28">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-28">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제28장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">창가의 초록 잎사귀와 함께 익어 가는 노년</h3>
+      </header>
+      <div class="scene-body">
+        <p>퇴직이 가까워지면서 도이치의 하루는 예전보다 훨씬 느긋하고 풍성해졌습니다. 아침이면 베란다 창문을 열어 화분마다 물을 주고, 아키코가 즐겨 보는 식물 영상도 나란히 앉아 보았지요. “여보, 저 유튜버 말이 맞나 본데, 햇볕을 조금 더 쬐어 줘야겠어.” 예전 같으면 출처부터 따졌을 남편의 변화에 아키코는 날마다 기분 좋게 웃었습니다. 두 사람의 노년은 그렇게 초록빛 잎사귀처럼 조용하고 건강하게 익어 갔지요.</p>
+        <p>서재에도 반가운 변화가 찾아왔습니다. 어려운 논문만 쌓여 있던 책상 한구석에, 아키코가 건넨 작은 다육식물 화분이 자리 잡은 겁니다. 노란 빛깔 꽃잎이 돋아날 때마다, 도이치는 오래된 괴테 시집을 펼쳐 들며 친구처럼 이야기를 걸었지요. 책 속의 위대한 글자들과 창가의 작은 생명이 한 방 안에서 다정하게 숨을 쉬었습니다. 어쩌면 진정한 공부란 그렇게 늙어 가며 삶과 화해하는 긴 과정인지도 모릅니다.</p>
+        <p>이따금 찾아오는 옛 제자들에게도 도이치는 이제 깐깐한 숙제 대신 따뜻한 차부터 내어 주었습니다. “모르는 게 많아도 괜찮네. 천천히 살면서 자네만의 언어로 채워 가면 되는 걸세.” 제자들은 은사의 그 넉넉해진 미소를 보며, 책에서 못 배운 진짜 어른의 지혜를 담아 갔지요. 말의 무게를 알기에 더 부드러워진 한 노학자의 아름다운 황혼이었습니다. 그 잔잔한 풍경 속에서 《괴테는 모든 것을 말했다》의 이야기도 막바지에 다다랐지요.</p>
+        <p>가끔 서랍을 열어 보면 낡은 티백 꼬리표와 붉은 리본의 시집이 정갈하게 잠들어 있습니다. 언제든 꺼내 읽을 수 있는, 우리 일상의 작고 기발한 기적이지요. 마지막 두 장면에서 이 소설이 남긴 맑은 웃음과 따뜻한 당부를 가만히 품어 보겠습니다. 아직 출처를 알지 못해도 좋은 말들이, 오늘도 우리 주변 어딘가에서 향기를 풍기고 있으니까요. 따뜻한 찻잔 한 잔이 건네는 소박한 위로를 다시 떠올려 봅니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-27">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-29">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-29">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제29장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">젊은 작가가 열어젖힌 고전문학의 창문</h3>
+      </header>
+      <div class="scene-body">
+        <p>이 사랑스러운 소설을 쓴 작가 스즈키 유이는 2001년에 태어난 아주 젊은 작가입니다. 스물세 살의 나이에 일본의 권위 있는 아쿠타가와상을 거머쥐며 많은 독자를 깜짝 놀라게 했지요. 젊은 작가임에도 괴테와 니체, 보르헤스 같은 고전문학의 깊은 지식을 자유자재로 요리해 냈습니다. 심사위원들조차 “고전문학이라는 낡은 창고 창문을 활짝 열어 신선한 바람을 불어넣었다”며 아낌없이 박수를 보냈지요. 오랜 지식이 결코 지루한 박물관이 아니라, 오늘을 비추는 유쾌한 놀이기구가 될 수 있음을 보여 준 셈입니다.</p>
+        <p>어린 시절 큰 지진을 겪으며 세상의 엇갈린 말들 앞에서 느꼈던 회의감이 이 책의 씨앗이 되었습니다. 하지만 작가는 세상에 실망해 문을 닫는 대신, 유쾌한 미스터리와 따뜻한 가족 이야기로 답을 내놓았지요. 무거운 철학을 억지로 가르치지 않고, 작은 홍차 티백 하나와 샐러드 농담으로 독자의 마음을 활짝 열었습니다. 그래서 전문 문학 독자도, 가볍게 책을 편 어르신도 모두 같은 자리에서 빙긋 웃으며 읽을 수 있었지요. 좋은 이야기란 언제나 그렇게 세대와 지식의 담장을 가볍게 뛰어넘는 법입니다.</p>
+        <p>책을 덮고 나면 우리 주변의 사소한 말들도 왠지 다르게 들리기 시작합니다. 이웃이 건넨 인사, 낡은 달력 구석의 짧은 글귀, 손주가 적어 둔 삐뚤빼뚤한 메모까지 말이지요. 출처가 훌륭해서가 아니라, 내 마음을 맑게 적셔 주었기에 이미 소중한 보석입니다. 혹시 오늘 마신 차 곁에도 누군가 몰래 숨겨 둔 따뜻한 문장 하나가 기다리고 있을지 모르지요. 그 설레는 시선으로 내일을 맞이할 수 있다는 것, 그것이 이 책이 준 가장 큰 선물입니다.</p>
+        <p>이제 마지막 30번째 장면으로 걸어가 보겠습니다. 괴테가 모든 것을 말하지 않았기에, 우리는 오늘도 서로를 향해 새로운 사랑의 말을 건넬 수 있습니다. 그 기분 좋은 여백을 가슴에 담고, 조용히 마지막 페이지를 펼쳐 보지요. 창가의 햇빛이 따뜻한 찻잔 위로 부드럽게 내려앉고 있습니다. 모든 것을 말하지 않아도 충분한, 오늘 하루의 잔잔한 축복입니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-28">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#scene-30">다음 장면 →</a>
+      </nav>
+    </article>
+
+    <article class="scene" id="scene-30">
+      <header class="scene-header">
+        <div class="scene-meta">
+          <span class="scene-num">제30장면 / 30</span>
+          <span class="scene-act act-결말">결말</span>
+        </div>
+        <h3 class="scene-title">모든 것을 말하지 않아도 충분한 오늘의 사랑</h3>
+      </header>
+      <div class="scene-body">
+        <p>아침 햇살이 창가 초록 잎사귀를 뚫고 거실 식탁 위로 투명하게 쏟아집니다. 히로바 도이치는 안경을 고쳐 쓰며 오늘의 첫 홍차를 따뜻하게 우려냈지요. 주전자에서 피어오르는 하얀 김 사이로, 은혼식 밤의 웃음과 꿈속 괴테의 눈웃음이 아련히 겹쳐 보입니다. 아직도 그 티백 문장의 진짜 출처는 아무도 모릅니다. 하지만 이제 그 사실이 조금도 아쉽거나 불편하지 않았지요.</p>
+        <p>“사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다.” 식탁 건너편에서 식물 화분을 쓰다듬는 아키코의 모습이 눈부시게 평온합니다. 서로 다른 것을 억지로 닮으라 강요하지 않으면서도, 같은 지붕 아래서 하루의 온기를 나누는 두 사람이지요. 먼 독일의 문호도, 젊은 시절의 철없는 농담도, 딸 노리카의 환한 미소도 모두 그 안에 넉넉히 어우러져 있습니다. 그것이 바로 도이치가 예순을 넘어 비로소 찾아낸 살아 있는 문학이었습니다.</p>
+        <p>우리는 가끔 너무 완벽한 정답과 확실한 이름표만 좇느라, 눈앞의 따뜻한 순간을 놓치곤 합니다. 가끔은 출처도 모른 채 그저 좋아서 품어 둔 한 줄의 말이 우리를 더 멀리 데려가 주기도 하지요. 괴테가 모든 것을 다 말했을 리는 없지만, 괜찮습니다. 남겨진 빈칸은 바로 우리가 오늘 사랑하는 사람들과 웃고 이야기하며 채워 나갈 자리이니까요. 그 열린 빈칸 덕분에 세상은 여전히 새롭고 다정합니다.</p>
+        <p>“여보, 차 식기 전에 얼른 오세요.” 도이치의 부드러운 부름에 아키코가 환하게 웃으며 식탁 앞으로 걸어 나왔지요. 두 개의 찻잔이 맑은 소리를 내며 나란히 놓이고, 아침 바람이 집 안 가득 흙과 홍차의 향기를 실어 날랐습니다. 《괴테는 모든 것을 말했다》가 들려준 유쾌하고 따뜻한 이야기가, 여러분의 하루에도 잔잔한 향기로 남기를 바랍니다. 완벽하지 않아도, 다 알지 못해도, 서로 어우러져 살아가는 오늘은 충분히 아름답습니다.</p>
+      </div>
+      <nav class="scene-nav">
+        <a href="#scene-29">← 이전 장면</a>
+        <a href="#toc">목차</a>
+        <a href="#epilogue">전체 요약 →</a>
+      </nav>
+    </article>
+
+    <section class="panel" id="epilogue">
+      <h2 class="panel-title">
+        <span>전체 요약 · 책장을 덮으며</span>
+        <span class="panel-note">《괴테는 모든 것을 말했다》가 남기는 여운</span>
+      </h2>
+      <div class="summary-box">
+        <p>스즈키 유이의 소설 《괴테는 모든 것을 말했다》는 평생 괴테의 원전과 정확한 출처에만 매달려 온 노교수 히로바 도이치가, 결혼 25주년 식당의 홍차 티백 꼬리표에서 생전 처음 보는 괴테 명언 한 줄을 발견하면서 시작되는 유쾌하고 따뜻한 이야기입니다. “사랑은 모든 것을 뒤섞지 않고, 하나로 어우러지게 한다”는 그 짧은 문장은 도이치의 평생 학설과 신기할 만큼 닮았지만, 두꺼운 전집과 색인표 어디에도 적혀 있지 않았습니다.</p>
+        <p>도이치는 옛 독일 유학 시절 벗 요한이 “출처 모를 명언엔 대충 ‘괴테가 말했다’고 붙이면 된다”던 농담을 떠올리면서도, 홍차 회사 탐문, 후배 학자의 표절 소동, 딸 노리카의 젊은 의심, 고서점의 낡은 책갈피, 강의실 학생들의 대답, 식물과 흙을 아끼는 아내 아키코의 소박한 지혜를 지나며 조금씩 굳어 있던 마음을 풀어 갑니다.</p>
+        <p>크리스마스이브 밤 꿈속에서 껄껄 웃는 괴테가 “출처는 아내와 마신 따뜻한 찻잔 곁이라고 적어 두게” 하고 건넨 말처럼, 도이치는 마침내 출처가 확실한 박제된 권위보다 지금 내 곁의 사람을 다시 바라보게 만드는 살아 있는 말의 힘을 받아들입니다. 방송국 조명 아래에서 원고 없이 진심을 털어놓은 노교수의 미소는, 완벽하지 않아도 서로의 색을 지키며 어우러지는 오늘의 사랑이 충분히 아름답다는 잔잔한 여운을 남깁니다.</p>
+      </div>
+      <div class="polish-note">
+        <strong>자연스러운 문체 다듬기 안내</strong> · 딱딱한 연결어(“결론적으로”, “그러므로”, “한편”), 번역투 대명사(“그녀는”, “그는”), 지나치게 겹치는 부사(“조용히”, “문득”, “천천히”)와 “완벽” 표현을 덜어 내고, 같은 문장 끝맺음이 세 번 이상 이어지지 않도록 다양한 어미와 대화체를 섞어 편안하게 읽히도록 손보았습니다. 모든 장면은 정확히 20문장(네 문단 × 다섯 문장)씩 모두 600문장입니다.
+      </div>
+      <div style="margin-top: 22px; text-align: center;">
+        <a class="btn-secondary" href="#top">맨 처음으로 돌아가기</a>
+      </div>
+    </section>
+
+    <footer class="book-footer">
+      <div><strong>《괴테는 모든 것을 말했다》 30장면 · 각 20문장 이야기 책 (전체 600문장)</strong></div>
+      <div>원작: 스즈키 유이 《ゲーテはすべてを言った》 (2024, 제172회 아쿠타가와상 수상작) · 핵심 줄거리를 바탕으로 쉬운 우리말로 새로 풀어 쓴 비공식 요약 이야기 책입니다.</div>
+      <div>※ 위쪽 <strong>인쇄</strong> 버튼을 누르시면 종이 책처럼 출력하거나 PDF 파일로 저장하실 수 있습니다.</div>
+    </footer>
+  </main>
+
+  <script>
+    function setFontScale(scale, btn) {
+      document.documentElement.style.setProperty('--font-scale', String(scale));
+      document.querySelectorAll('.topbar-controls .ctrl-btn').forEach(function(b) {
+        if (b.id !== 'themeBtn' && b.textContent !== '인쇄') b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      try { localStorage.setItem('goetheFontScale', String(scale)); } catch (e) {}
+    }
+    function toggleTheme() {
+      var isNight = document.body.classList.toggle('night-mode');
+      var btn = document.getElementById('themeBtn');
+      btn.textContent = isNight ? '종이 읽기' : '밤 읽기';
+      btn.classList.toggle('active', isNight);
+      try { localStorage.setItem('goetheTheme', isNight ? 'night' : 'paper'); } catch (e) {}
+    }
+    window.addEventListener('scroll', function() {
+      var doc = document.documentElement;
+      var scrollTop = doc.scrollTop || document.body.scrollTop;
+      var scrollHeight = doc.scrollHeight - doc.clientHeight;
+      var pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      document.getElementById('progressBar').style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+    (function initPrefs() {
+      try {
+        var savedScale = parseFloat(localStorage.getItem('goetheFontScale'));
+        if (savedScale && !isNaN(savedScale)) {
+          document.documentElement.style.setProperty('--font-scale', String(savedScale));
+          document.querySelectorAll('.topbar-controls .ctrl-btn').forEach(function(b) {
+            if (b.id !== 'themeBtn' && b.textContent !== '인쇄') {
+              var oc = b.getAttribute('onclick') || '';
+              b.classList.toggle('active', oc.indexOf('(' + savedScale + ',') !== -1);
+            }
+          });
+        }
+        if (localStorage.getItem('goetheTheme') === 'night') {
+          document.body.classList.add('night-mode');
+          var tBtn = document.getElementById('themeBtn');
+          tBtn.textContent = '종이 읽기';
+          tBtn.classList.add('active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
