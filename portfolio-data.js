@@ -230,6 +230,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-20"
     },
     {
+        "file":  "stories/셜록홈즈의 모험_아서 코난 도일.html",
+        "date":  "2026-12-25"
+    },
+    {
         "file":  "stories/시대예보_경량문명의 탄생_송길영 이야기책.html",
         "date":  "2026-12-20"
     },
@@ -264,6 +268,14 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "study/세계를 움직인 도서 100선.pdf",
         "date":  "2026-11-09"
+    },
+    {
+        "file":  "study/셜록홈즈 단편 01 - 주요 단편 4선 (스토리보드).pdf",
+        "date":  "2026-12-25"
+    },
+    {
+        "file":  "study/셜록홈즈 단편 01 - 주요 단편 4선 (한국어 완역).pdf",
+        "date":  "2026-12-25"
     },
     {
         "file":  "study/일리아스와 오디세이아 (호메로스) 정리.md",
