@@ -133,6 +133,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-11-30"
     },
     {
+        "file":  "stories/High/AI 머니 전쟁_강정수 외 이야기책.html",
+        "date":  "2026-12-26"
+    },
+    {
         "file":  "stories/High/데미안_헤르만 헤세_H.html",
         "date":  "2026-11-16"
     },
