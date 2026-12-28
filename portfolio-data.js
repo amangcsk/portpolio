@@ -25,6 +25,14 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-11-22"
     },
     {
+        "file":  "gallery/MANGA 7080 로고 투명.png",
+        "date":  "2026-12-28"
+    },
+    {
+        "file":  "gallery/MANGA_7080_소개영상.mp4",
+        "date":  "2026-12-28"
+    },
+    {
         "file":  "gallery/mins-real.webp",
         "date":  "2026-12-07"
     },
@@ -53,6 +61,10 @@ window.PORTFOLIO_FILES = [
         "date":  "2026-12-17"
     },
     {
+        "file":  "gallery/나의_작품_전시관_소개영상.mp4",
+        "date":  "2026-12-22"
+    },
+    {
         "file":  "gallery/내소사 UP 1.png",
         "date":  "2025-11-26"
     },
@@ -65,8 +77,16 @@ window.PORTFOLIO_FILES = [
         "date":  "2025-11-05"
     },
     {
+        "file":  "gallery/부모님_생각_에세이_세로40초.mp4",
+        "date":  "2026-12-22"
+    },
+    {
         "file":  "gallery/숲속의 근육맨.png",
         "date":  "2025-11-05"
+    },
+    {
+        "file":  "gallery/트렌드코리아2027_이야기책_홍보영상.mp4",
+        "date":  "2026-12-22"
     },
     {
         "file":  "gallery/한강둔치.png",
@@ -248,6 +268,10 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "stories/일리아스와_오디세이아_이야기책.html",
         "date":  "2026-11-16"
+    },
+    {
+        "file":  "stories/재야의 고수들_이대호.html",
+        "date":  "2026-12-29"
     },
     {
         "file":  "stories/트렌드코리아2027_김난도 이야기책.html",
