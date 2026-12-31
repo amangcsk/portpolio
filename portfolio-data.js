@@ -134,7 +134,7 @@ window.PORTFOLIO_FILES = [
     },
     {
         "file":  "stories/High/AI 머니 전쟁_강정수 외 이야기책.html",
-        "date":  "2026-12-26"
+        "date":  "2026-12-29"
     },
     {
         "file":  "stories/High/데미안_헤르만 헤세_H.html",
@@ -369,6 +369,10 @@ window.PORTFOLIO_FILES = [
     {
         "file":  "storyboard/군주론_니콜로 마키아벨리.html",
         "date":  "2026-11-18"
+    },
+    {
+        "file":  "storyboard/나는 어떻게 뇌를 늙게 하는가_토미 우드.html",
+        "date":  "2026-12-31"
     },
     {
         "file":  "storyboard/난장이가 쏘아 올린 공_josehui.html",
